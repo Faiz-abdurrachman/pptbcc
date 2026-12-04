@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Study Jam Blockchain — Day 1 (Informatika Angkatan 2026)
 
-## Getting Started
+Deck presentasi web interaktif untuk sesi **Study Jam Blockchain — Day 1**: *"Bongkar Mitos Crypto, Pondasi Web3, dan Mesin di Balik Blockchain"*.
 
-First, run the development server:
+Dibangun menggunakan **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, dan **Lucide React** dengan sistem desain **Luminous Glacial Liquid Glass** agar tetap kontras di proyektor ruang kelas maupun responsif di perangkat seluler.
+
+## Fitur Utama
+
+- **16 Slide Interaktif Beragam Tata Letak Editorial** sesuai kurikulum `blueprint-day1.md` (120 menit).
+- **Live SHA-256 Playground** (Slide 11) menggunakan Web Crypto API (`crypto.subtle.digest`) secara langsung di browser dengan visual diff karakter dan persentase *Avalanche Effect*.
+- **Inspektor Block Explorer Interaktif** (Slide 15) yang menghubungkan setiap kolom struk transaksi Sepolia/Basescan ke teori Day 1.
+- **Sakelar Perbandingan Database vs. Blockchain** (Slide 6), **Segitiga Blockchain Trilemma Interaktif** (Slide 9), **5 Konsep Inti Analogi Kampus** (Slide 10), dan **Pratinjau Efek Domino** (Slide 13).
+- **Mentor Speaker Notes Drawer (`N`)** berisi naskah pegangan mentor, alokasi waktu, target pemahaman, dan tips panggung lengkap untuk setiap slide.
+- **Ikhtisar 16 Slide (`G`)**, **Scrubbable Progress Bar**, **Fullscreen (`F`)**, serta **Touch Drag Swipe** responsif untuk tablet dan ponsel.
+
+## Pintasan Keyboard
+
+| Tombol | Aksi |
+| :--- | :--- |
+| `ArrowRight` / `Space` | Slide berikutnya |
+| `ArrowLeft` | Slide sebelumnya |
+| `G` | Buka / tutup Ikhtisar 16 Slide |
+| `N` | Buka / tutup Catatan Mentor (Speaker Notes) |
+| `F` | Mode Layar Penuh (Fullscreen) |
+| `1` – `9`, `0` | Lompat cepat ke Slide 1–10 |
+| `Home` / `End` | Slide pertama / terakhir |
+| `Esc` | Tutup modal / drawer |
+
+## Pengembangan Lokal
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000` di browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build & Deploy ke Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Proyek berjalan 100% statis/client-side tanpa API eksternal atau backend.
 
-## Learn More
+```bash
+npm run lint
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hubungkan repositori `https://github.com/Faiz-abdurrachman/pptbcc.git` pada dashboard Vercel untuk deployment otomatis tanpa konfigurasi tambahan.
