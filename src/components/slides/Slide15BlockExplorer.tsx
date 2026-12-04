@@ -7,6 +7,7 @@ import {
   Fingerprint,
   Network,
   Lock,
+  ArrowRight,
   ArrowRightLeft,
   Fuel,
   SearchCheck,
@@ -46,14 +47,15 @@ const RECEIPT_FIELDS = [
     theoryTag: "Immutability",
     theoryTitle: "Terkunci di Blok Hijau Permanen",
     explanation:
-      "Nomor urut blok tempat transaksi kalian masuk dan dirantai dengan Prev Hash blok sebelumnya. Data di sini tidak bisa dihapus atau diubah.",
+      "Nomor urut blok tempat transaksi kalian terkunci. Status Finalized artinya sudah final dan tidak bisa dihapus atau diubah lagi.",
     analogyLink: "Blok hijau permanen seperti di demo Anders Brownworth.",
     icon: Lock,
   },
   {
     id: "fromto",
     label: "From / To",
-    value: "0x71C7...976F  ->  0x3bE2...41C0",
+    value: "0x71C7...976F ke 0x3bE2...41C0",
+    isFromTo: true,
     theoryTag: "Public Address",
     theoryTitle: "Transaksi Peer-to-Peer Transparan",
     explanation:
@@ -139,6 +141,15 @@ export function Slide15BlockExplorer() {
                       <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.75} />
                       {field.value}
                     </span>
+                  ) : "isFromTo" in field && field.isFromTo ? (
+                    <span className="inline-flex items-center gap-2 font-mono text-[13px] sm:text-[13.5px] font-semibold text-[#0F172A]">
+                      <span>0x71C7...976F</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 text-[#0284C7] shrink-0"
+                        strokeWidth={1.75}
+                      />
+                      <span>0x3bE2...41C0</span>
+                    </span>
                   ) : (
                     <span className="font-mono text-[13px] sm:text-[13.5px] font-semibold text-[#0F172A] truncate">
                       {field.value}
@@ -188,8 +199,8 @@ export function Slide15BlockExplorer() {
               </div>
 
               <div className="mt-6 pt-4 border-t border-[#0F172A]/[0.08]">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0284C7] block mb-1">
-                  Jembatan Teori Day 1
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0284C7] block mb-1">
+                  Kaitannya dengan Analogi Tadi
                 </span>
                 <p className="text-[14px] text-[#475569] font-medium leading-relaxed">
                   {activeField.analogyLink}

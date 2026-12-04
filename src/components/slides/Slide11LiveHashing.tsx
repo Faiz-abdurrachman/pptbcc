@@ -105,9 +105,9 @@ async function computeSha256(text: string): Promise<string> {
 }
 
 const PRESETS = [
-  { label: "Baseline: Halo Maba 2026", value: "Halo Maba 2026" },
+  { label: "Teks Awal: Halo Maba 2026", value: "Halo Maba 2026" },
   { label: "+1 Spasi di Akhir", value: "Halo Maba 2026 " },
-  { label: "Ubah H → h", value: "halo Maba 2026" },
+  { label: "Ubah H jadi h", value: "halo Maba 2026" },
   { label: "Input Kosong", value: "" },
 ] as const;
 
@@ -210,7 +210,7 @@ export function Slide11LiveHashing() {
               className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0284C7] hover:text-[#0369A1] cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
-              Reset ke Baseline
+              Reset ke Teks Awal
             </button>
           </div>
 
@@ -257,7 +257,7 @@ export function Slide11LiveHashing() {
                 strokeWidth={1.5}
               />
               <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#0F172A]">
-                Output Digest 256-bit (64 Hex)
+                Hasil Hash SHA-256 (Selalu 64 Karakter)
               </span>
             </div>
 
@@ -329,13 +329,13 @@ export function Slide11LiveHashing() {
             <div className="text-[14px] leading-snug">
               {diffMetrics.isIdentical ? (
                 <span className="font-bold text-[#059669]">
-                  100% identik dengan baseline (&ldquo;{BASELINE_INPUT}&rdquo;).
+                  100% identik dengan teks awal (&ldquo;{BASELINE_INPUT}&rdquo;).
                   Input sama selalu menghasilkan hash sama.
                 </span>
               ) : (
                 <span className="font-bold text-[#E11D48]">
-                  Avalanche Effect Aktif: {diffMetrics.changedHex} dari 64
-                  karakter hex ({diffMetrics.hexPct}%) langsung berubah!
+                  Avalanche Effect aktif: {diffMetrics.changedHex} dari 64
+                  karakter ({diffMetrics.hexPct}%) langsung berubah!
                 </span>
               )}
             </div>
@@ -355,10 +355,10 @@ export function Slide11LiveHashing() {
             </div>
             <div className="text-right">
               <span className="text-[#475569] block text-[10px] uppercase tracking-wider">
-                Panjang Output
+                Panjang Hasil
               </span>
               <span className="text-[15px] font-extrabold text-[#0284C7]">
-                Tetap 64 Hex
+                Tetap 64 Karakter
               </span>
             </div>
           </div>

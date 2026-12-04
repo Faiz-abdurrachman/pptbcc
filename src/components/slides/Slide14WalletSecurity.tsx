@@ -25,19 +25,19 @@ const SETUP_STEPS = [
   {
     num: "02",
     title: "Buat Wallet Latihan",
-    detail: "Catat 12 kata Seed Phrase privat; jangan isi uang asli.",
+    detail: "Catat 12 kata Seed Phrase di catatan pribadi. Jangan isi uang asli.",
     icon: ShieldCheck,
   },
   {
     num: "03",
     title: "Pilih Jaringan Testnet",
-    detail: "Aktifkan 'Show test networks' → Sepolia / Base Sepolia.",
+    detail: "Aktifkan 'Show test networks', lalu pilih Sepolia atau Base Sepolia.",
     icon: Network,
   },
   {
     num: "04",
-    title: "Faucet & Kirim 0.001 ETH",
-    detail: "Klaim faucet (atau Plan B mentor), lalu kirim ke teman sebangku.",
+    title: "Isi Saldo Uji & Kirim 0.001 ETH",
+    detail: "Klaim saldo gratis lewat Faucet (atau dikirim mentor), lalu kirim ke teman sebangku.",
     icon: Send,
   },
 ] as const;
@@ -145,7 +145,7 @@ export function Slide14WalletSecurity() {
           </span>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#475569]">
             <Droplets className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={1.5} />
-            Uang uji gratis, cara kerja sama seperti Mainnet
+            Uang mainan gratis, tapi cara kerjanya 100% sama dengan jaringan asli
           </span>
         </div>
 

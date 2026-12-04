@@ -21,30 +21,30 @@ const CRITERIA = [
     dbTag: "Milidetik, Murah",
     dbTitle: "Sangat Cepat & Hemat Biaya",
     dbPoints: [
-      "Proses baca-tulis berjalan dalam hitungan milidetik di satu klaster server.",
+      "Proses baca-tulis berjalan dalam hitungan milidetik di satu server pusat.",
       "Biaya sewa server tetap, tanpa ongkos tambahan per transaksi pengguna.",
     ],
-    bcTag: "Detik-Menit, Gas Fee",
-    bcTitle: "Lebih Lambat & Butuh Gas Fee",
+    bcTag: "Detik-Menit, Biaya Transaksi",
+    bcTitle: "Lebih Lambat & Ada Biaya Transaksi",
     bcPoints: [
-      "Setiap transaksi harus divalidasi dan disalin oleh ribuan Node independen.",
-      "Butuh gas fee sebagai upah komputasi sekaligus rem pencegah spam.",
+      "Tiap transaksi harus dicek dan disalin oleh banyak komputer sekaligus di jaringan.",
+      "Butuh biaya transaksi (gas fee) sebagai upah komputer penjaga jaringan dan pencegah spam.",
     ],
   },
   {
     id: "control",
-    label: "Kontrol Data (CRUD)",
+    label: "Edit & Hapus Data",
     icon: SlidersHorizontal,
-    dbTag: "CRUD Penuh",
+    dbTag: "Tambah, Edit, Hapus",
     dbTitle: "Admin Berkuasa Edit & Hapus",
     dbPoints: [
-      "Pemilik server bebas menjalankan Create, Read, Update, dan Delete.",
-      "Punya single point of failure: jika admin diretas atau curang, data bisa diubah diam-diam.",
+      "Pemilik server bebas menambah, mengubah, dan menghapus data (CRUD).",
+      "Rawan titik rusak tunggal: kalau admin diretas atau curang, data bisa diubah diam-diam.",
     ],
-    bcTag: "Append-Only",
+    bcTag: "Cuma Bisa Tambah",
     bcTitle: "Hanya Bisa Ditambah & Permanen",
     bcPoints: [
-      "Data yang sudah masuk blok terkunci kriptografi dan tidak bisa diedit sepihak.",
+      "Data yang sudah masuk tidak bisa diedit atau dihapus sepihak (append-only).",
       "Menyelesaikan masalah kepercayaan antar pihak tanpa perlu satu admin pusat.",
     ],
   },
@@ -183,10 +183,10 @@ export function Slide06DatabaseVsBlockchain() {
                   </div>
                   <div>
                     <span className="text-xs font-mono uppercase tracking-wider text-[#0284C7] font-semibold block">
-                      Distributed Ledger
+                      Buku Catatan Bersama
                     </span>
                     <span className="text-sm font-bold text-[#0F172A]">
-                      Blockchain Network
+                      Blockchain
                     </span>
                   </div>
                 </div>

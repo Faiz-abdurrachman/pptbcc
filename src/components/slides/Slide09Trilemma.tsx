@@ -24,30 +24,30 @@ const TRADEOFFS: TradeoffConfig[] = [
     label: "Desentralisasi + Keamanan",
     chosen: ["Desentralisasi", "Keamanan"],
     sacrificed: "Skalabilitas (Kecepatan)",
-    example: "Bitcoin & Ethereum L1",
+    example: "Bitcoin & Ethereum",
     edge: "left",
     explanation:
-      "Sangat aman dan terdesentralisasi, namun transaksi lebih lambat dan biaya naik saat jaringan padat.",
+      "Sangat aman dan tidak dikuasai satu pihak, tapi transaksi lebih lambat dan biaya naik saat jaringan ramai.",
   },
   {
     id: "centralized",
     label: "Keamanan + Skalabilitas",
     chosen: ["Keamanan", "Skalabilitas"],
     sacrificed: "Desentralisasi",
-    example: "Database Bank / Cloud Terpusat",
+    example: "Database Bank / Cloud",
     edge: "bottom",
     explanation:
-      "Ribuan transaksi per detik dan terproteksi firewall, tetapi sepenuhnya bergantung pada satu pengelola pusat.",
+      "Ribuan transaksi per detik dan dijaga firewall ketat, tapi sepenuhnya bergantung ke satu perusahaan pengelola.",
   },
   {
     id: "experimental",
     label: "Desentralisasi + Skalabilitas",
     chosen: ["Desentralisasi", "Skalabilitas"],
     sacrificed: "Keamanan",
-    example: "Jaringan Tanpa Insentif Kuat",
+    example: "Jaringan Tanpa Jaminan Kuat",
     edge: "right",
     explanation:
-      "Cepat dan terbuka, tetapi rentan diserang atau dimanipulasi karena biaya menyerang jaringan terlalu murah.",
+      "Cepat dan terbuka, tapi rawan diserang atau dimanipulasi karena biaya menyerang jaringannya terlalu murah.",
   },
 ];
 
@@ -81,7 +81,7 @@ export function Slide09Trilemma() {
               Blockchain Trilemma
             </span>
             <span className="font-mono text-[11px] text-[#475569]">
-              Pilih sisi trade-off di bawah
+              Pilih 2 sifat yang diprioritaskan
             </span>
           </div>
 
@@ -326,7 +326,7 @@ export function Slide09Trilemma() {
                   strokeWidth={1.5}
                 />
                 <div className="text-[14px] text-[#0F172A] leading-snug">
-                  <strong>Seed Phrase Hilang = Aset Hilang Selamanya.</strong>{" "}
+                  <strong>Kunci Dompet (Seed Phrase) Hilang = Aset Hilang.</strong>{" "}
                   Tidak ada formulir reset lewat email kampus.
                 </div>
               </div>
@@ -338,15 +338,15 @@ export function Slide09Trilemma() {
                 />
                 <div className="text-[14px] text-[#0F172A] leading-snug">
                   <strong>Salah Alamat = Tidak Bisa Dibatalkan.</strong>{" "}
-                  Transaksi yang sudah dikonfirmasi bersifat final dan
-                  irreversible.
+                  Transaksi yang sudah dikonfirmasi langsung final dan tidak bisa
+                  ditarik balik.
                 </div>
               </div>
             </div>
           </div>
 
           <div className="mt-6 pt-4 border-t border-[#E11D48]/15 font-mono text-xs text-[#9F1239] font-semibold">
-            Kebebasan penuh selalu datang bersama tanggung jawab penuh.
+            Catat kunci dompet baik-baik dan cek ulang alamat sebelum kirim.
           </div>
         </motion.div>
       </div>

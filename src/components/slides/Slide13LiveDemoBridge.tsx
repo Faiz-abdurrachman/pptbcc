@@ -20,32 +20,32 @@ const DEMO_STAGES = [
     step: "01",
     tab: "Hash",
     duration: "2-3m",
-    takeaway: "Avalanche Effect",
-    detail: "Ubah 1 spasi pada 'Halo Maba 2026', seluruh sidik jari langsung berubah.",
+    takeaway: "Sidik Jari Digital",
+    detail: "Ubah 1 spasi pada 'Halo Maba 2026', seluruh kode sidik jari langsung berubah.",
     icon: Hash,
   },
   {
     step: "02",
     tab: "Block",
     duration: "3-4m",
-    takeaway: "Nonce & 0000",
-    detail: "Klik Mine agar komputer menebak Nonce hingga hash diawali 0000.",
+    takeaway: "Tebak Nonce (0000)",
+    detail: "Klik Mine biar komputer menebak angka acak (Nonce) sampai hash diawali 0000.",
     icon: Box,
   },
   {
     step: "03",
     tab: "Blockchain",
     duration: "3-4m",
-    takeaway: "Prev Hash & Immutability",
-    detail: "Ubah data Block #2, maka Block #2 sampai #5 langsung merah beruntun.",
+    takeaway: "Rantai Blok & Efek Domino",
+    detail: "Tiap blok nyimpan kode blok sebelumnya (Prev). Ubah Block #2, blok setelahnya ikut merah.",
     icon: Link2,
   },
   {
     step: "04",
     tab: "Distributed",
     duration: "2-3m",
-    takeaway: "Mayoritas Node & 51% Attack",
-    detail: "Peer B yang diedit ditolak konsensus mayoritas Peer A dan Peer C.",
+    takeaway: "Cek 3 Komputer (51% Attack)",
+    detail: "Komputer Peer B yang curang langsung ditolak mayoritas Peer A dan Peer C.",
     icon: Network,
   },
 ] as const;
@@ -54,7 +54,7 @@ export function Slide13LiveDemoBridge() {
   const [tampered, setTampered] = useState(false);
 
   const previewBlocks = [
-    { id: "#1", label: "Genesis", prev: "00000000", hash: "0000a91f", valid: true },
+    { id: "#1", label: "Genesis (Blok #1)", prev: "00000000", hash: "0000a91f", valid: true },
     {
       id: "#2",
       label: tampered ? "Kas: 50jt (Diedit)" : "Kas: 50rb",

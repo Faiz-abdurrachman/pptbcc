@@ -12,7 +12,7 @@ const USE_CASES = [
     label: "Ijazah Anti-Palsu",
     icon: GraduationCap,
     detail:
-      "Hash dokumen ijazah dicatat di blockchain. Perusahaan tinggal cek keasliannya dalam hitungan detik tanpa takut pemalsuan.",
+      "Sidik jari digital ijazah dicatat di blockchain. Perusahaan tinggal cek keasliannya dalam hitungan detik tanpa takut pemalsuan.",
   },
   {
     id: "voting",
@@ -203,27 +203,27 @@ export function Slide03BlockchainVsCrypto() {
                 transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
               >
                 <rect
-                  x="228"
+                  x="220"
                   y="76"
-                  width="88"
+                  width="104"
                   height="30"
                   rx="10"
                   fill="#FFFFFF"
                   stroke="#0284C7"
                   strokeWidth="1.8"
                 />
-                <circle cx="248" cy="106" r="7" fill="#0284C7" stroke="#FFFFFF" strokeWidth="2" />
-                <circle cx="296" cy="106" r="7" fill="#0284C7" stroke="#FFFFFF" strokeWidth="2" />
+                <circle cx="242" cy="106" r="7" fill="#0284C7" stroke="#FFFFFF" strokeWidth="2" />
+                <circle cx="302" cy="106" r="7" fill="#0284C7" stroke="#FFFFFF" strokeWidth="2" />
                 <text
                   x="272"
                   y="95"
                   textAnchor="middle"
                   fill="#0F172A"
-                  fontSize="9.5"
+                  fontSize="9"
                   fontWeight="700"
                   fontFamily="var(--font-jetbrains-mono), monospace"
                 >
-                  DAPP DATA
+                  DATA APLIKASI
                 </text>
               </motion.g>
 
@@ -262,7 +262,7 @@ export function Slide03BlockchainVsCrypto() {
                 </span>
               </div>
               <p className="text-[14.5px] text-[#0F172A] leading-relaxed">
-                Infrastruktur buku besar terdesentralisasi yang terus menyala tanpa satu pemilik pusat.
+                Buku catatan bersama yang terus menyala tanpa satu pemilik pusat.
               </p>
             </div>
 

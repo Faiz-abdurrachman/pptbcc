@@ -21,31 +21,31 @@ const ERAS = [
     verb: "Read-Only",
     headline: "Koran Digital Statis",
     summary:
-      "Halaman HTML statis satu arah. Pengguna hanya membaca informasi tanpa akun interaktif atau platform sosial.",
+      "Halaman web statis satu arah. Pengunjung hanya membaca informasi tanpa akun atau interaksi sosial.",
     ownership: "Pemilik Situs Statis",
     ownershipTone: "subtle" as const,
     icon: FileText,
     points: [
-      "Konten dibuat oleh segelintir penerbit dan disajikan searah.",
-      "Tidak ada interaksi sosial real-time atau transaksi terintegrasi.",
-      "Fokus utama: membuka akses informasi global pertama kali.",
+      "Isinya cuma dibuat pemilik web, pengunjung tinggal baca kayak koran.",
+      "Belum ada kolom komentar, akun pribadi, atau transaksi online.",
+      "Fokus utama: membuka akses informasi lewat internet pertama kali.",
     ],
   },
   {
     id: "web2",
     version: "Web2",
-    years: "2005 – Kini",
+    years: "2005 - Kini",
     verb: "Read-Write",
     headline: "Era Platform Terpusat",
     summary:
-      "Era Instagram, TikTok, dan Shopee. Pengguna bebas membuat konten, namun seluruh data dan akun tinggal di server perusahaan.",
+      "Era Instagram, TikTok, dan Shopee. Pengguna bebas bikin konten, tapi semua data dan akun disimpan di server perusahaan.",
     ownership: "Server Perusahaan (Admin Pusat)",
     ownershipTone: "coral" as const,
     icon: Server,
     points: [
-      "Login terpisah dengan email & password di setiap aplikasi.",
-      "Jika akun di-banned sepihak atau server tutup, aset digital ikut hilang.",
-      "Platform menjadi perantara tunggal atas identitas dan monetisasi.",
+      "Harus bikin akun email dan password terpisah di tiap aplikasi.",
+      "Kalau akun kena banned sepihak atau server tutup, aset digital ikut hilang.",
+      "Perusahaan jadi perantara tunggal atas akun, data, dan pendapatan.",
     ],
   },
   {
@@ -55,20 +55,20 @@ const ERAS = [
     verb: "Read-Write-Own",
     headline: "Kepemilikan Langsung Pengguna",
     summary:
-      "Aplikasi web yang backend pentingnya terhubung ke blockchain. Identitas dan aset digital dipegang langsung lewat dompet kriptografi.",
+      "Aplikasi web yang penyimpanan data pentingnya terhubung ke blockchain. Akun dan aset digital dipegang langsung lewat dompet digital.",
     ownership: "Langsung di Tangan Pengguna (Wallet)",
     ownershipTone: "azure" as const,
     icon: KeyRound,
     points: [
-      "Login lintas aplikasi dengan satu dompet kriptografi (Connect Wallet).",
-      "Kepemilikan data dan aset terverifikasi di buku besar publik.",
-      "Frontend tetap web modern (React/Next.js), diperkuat protokol terbuka.",
+      "Login ke banyak aplikasi pakai satu dompet digital (Connect Wallet).",
+      "Bukti kepemilikan akun dan aset tercatat terbuka di jaringan.",
+      "Tampilan webnya tetap HTML/web biasa, tapi data pentingnya tercatat di blockchain.",
     ],
   },
 ];
 
 export function Slide04EvolusiWeb() {
-  const [selectedIndex, setSelectedIndex] = useState(2);
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const activeEra = ERAS[selectedIndex];
   const ActiveIcon = activeEra.icon;
 

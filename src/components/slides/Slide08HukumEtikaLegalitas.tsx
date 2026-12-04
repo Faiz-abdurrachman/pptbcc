@@ -84,8 +84,8 @@ export function Slide08HukumEtikaLegalitas() {
               </div>
               <p className="text-[14px] text-[#0F172A] leading-relaxed">
                 Sebagai <strong>mata uang</strong> alat bayar, spekulasi/judi (
-                <em>maisir</em>), futures berbunga (<em>riba</em>), atau aset
-                tanpa utilitas jelas (<em>gharar</em>).
+                <em>maisir</em>), trading pakai utang berbunga (<em>riba</em>),
+                atau aset tanpa kegunaan jelas (<em>gharar</em>).
               </p>
             </div>
 
@@ -96,7 +96,7 @@ export function Slide08HukumEtikaLegalitas() {
               </div>
               <p className="text-[14px] text-[#0F172A] leading-relaxed">
                 Komoditas digital yang memenuhi syarat <em>sil&apos;ah</em>:
-                utilitas nyata, manfaat jelas, kepemilikan sah, dan dapat
+                kegunaan nyata, manfaat jelas, kepemilikan sah, dan dapat
                 diserahterimakan.
               </p>
             </div>

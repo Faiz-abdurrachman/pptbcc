@@ -125,13 +125,13 @@ export function Slide02IceBreaking() {
               <li className="flex items-start gap-2.5">
                 <span className="h-2 w-2 rounded-full bg-[#0284C7] mt-2 shrink-0" />
                 <span>
-                  Membedah cara kerja protokol, kriptografi terapan, dan sistem terdistribusi.
+                  Memahami cara kerja mesin dan keamanan di balik sistemnya.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="h-2 w-2 rounded-full bg-[#0284C7] mt-2 shrink-0" />
                 <span>
-                  Merancang aplikasi terdesentralisasi dan Smart Contract yang aman dan teruji.
+                  Membangun aplikasi dan kode program yang berjalan otomatis di jaringan.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">

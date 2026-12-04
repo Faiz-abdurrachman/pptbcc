@@ -23,14 +23,14 @@ const ROWS = [
   },
   {
     aspect: "Konsumsi Energi",
-    pow: "Sangat tinggi; membutuhkan perangkat keras khusus dan daya listrik besar.",
-    pos: "Sangat hemat (~99% lebih efisien); cukup berjalan di komputer standar.",
+    pow: "Sangat tinggi, butuh perangkat keras khusus dan daya listrik besar.",
+    pos: "Sangat hemat (~99% lebih efisien), cukup jalan di komputer standar.",
     icon: Leaf,
   },
   {
     aspect: "Contoh Jaringan",
     pow: "Bitcoin, teruji sejak 2009 sebagai sistem uang digital peer-to-peer.",
-    pos: "Ethereum (sejak The Merge 2022), jaringan Smart Contract yang dipakai Day 2.",
+    pos: "Ethereum (sejak upgrade 2022), jaringan Smart Contract yang dipakai Day 2.",
     icon: Scale,
   },
 ] as const;
@@ -87,8 +87,8 @@ export function Slide12PowVsPos() {
       >
         {/* Column Headers (Desktop) */}
         <div className="hidden lg:grid grid-cols-12 border-b border-[#0F172A]/[0.08] bg-white/45">
-          <div className="col-span-3 px-6 py-4 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#475569]">
-            Dimensi Arsitektur
+          <div className="col-span-3 px-6 py-4 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#475569]">
+            Aspek
           </div>
           <div
             className={`col-span-4 px-6 py-4 border-l border-[#0F172A]/[0.07] transition-opacity ${

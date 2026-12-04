@@ -107,7 +107,7 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
                   Babak 3 (35m)
                 </p>
                 <p className="text-[13px] font-bold text-[#0F172A]">
-                  Wallet &amp; Explorer
+                  Praktek Wallet
                 </p>
               </div>
             </div>

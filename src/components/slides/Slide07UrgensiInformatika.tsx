@@ -8,30 +8,30 @@ import { FADE_UP_ITEM } from "@/lib/motion";
 const PILLARS = [
   {
     num: "01",
-    title: "Kriptografi Terapan & Sistem Terdistribusi",
+    title: "Paham Mesin Keamanan Internet",
     badge: "Git, HTTPS, SSH",
-    desc: "Hashing, kunci publik-privat, dan konsensus bukan milik blockchain saja. Mesin yang sama menjalankan keamanan internet harian anak IT.",
+    desc: "Cara kerja sidik jari digital dan kunci kriptografi di blockchain sama persis dengan mesin keamanan Git, HTTPS, dan SSH yang dipakai anak IT tiap hari.",
     icon: LockKeyhole,
   },
   {
     num: "02",
-    title: "Mentalitas Security-First Sejak Semester 1",
-    badge: "Immutable Code",
-    desc: "Kode Smart Contract yang sudah di-deploy bersifat permanen dan menyentuh aset bernilai. Kebiasaan menulis kode rapi dan aman kebentuk lebih awal.",
+    title: "Terbiasa Ngoding Aman Sejak Semester 1",
+    badge: "Kode Permanen",
+    desc: "Kode di blockchain tidak bisa asal direvisi setelah tayang dan sering menyimpan aset bernilai. Dari sini kebiasaan menulis kode rapi dan teliti kebentuk.",
     icon: ShieldCheck,
   },
   {
     num: "03",
-    title: "Paradigma Digital Ownership",
-    badge: "Self-Custody",
-    desc: "Bisa merancang aplikasi yang memberi pengguna kendali penuh atas identitas dan aset digitalnya sendiri tanpa perantara tunggal.",
+    title: "Paham Kepemilikan Data Digital",
+    badge: "Kontrol Pengguna",
+    desc: "Belajar merancang aplikasi yang membuat pengguna pegang kendali penuh atas akun dan datanya sendiri, tidak bergantung ke satu perusahaan.",
     icon: Fingerprint,
   },
   {
     num: "04",
-    title: "Akses Ekosistem Global & Portofolio Awal",
-    badge: "Open-Source & Hackathon",
-    desc: "Ekosistem Web3 terbuka lebar bagi mahasiswa pemula lewat proyek open-source, grant riset, bug bounty, sampai hackathon internasional.",
+    title: "Peluang Portofolio Global Sejak Kuliah",
+    badge: "Open-Source & Lomba",
+    desc: "Banyak kesempatan buat mahasiswa pemula: ikut proyek open-source, lomba hackathon kampus sampai internasional, dan hadiah cari celah keamanan.",
     icon: Globe2,
   },
 ] as const;
@@ -66,11 +66,11 @@ export function Slide07UrgensiInformatika() {
 
           <div className="mt-6 liquid-glass-azure rounded-[22px] p-4 hidden lg:block">
             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0284C7] block mb-1">
-              Transfer Ilmu
+              Kepakai di Mana Aja
             </span>
             <p className="text-[14px] text-[#0F172A] font-medium leading-relaxed">
-              Pola pikir kriptografi dan keamanan dari Web3 langsung kepakai di
-              backend, DevOps, dan pengembangan software biasa.
+              Ilmu kriptografi dan kebiasaan ngoding aman dari Web3 tetap
+              kepakai walau nanti kamu kerja di web, mobile, atau software biasa.
             </p>
           </div>
         </motion.div>
