@@ -15,7 +15,7 @@ export function Slide02IceBreaking() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 1A · Ice Breaking"
+        eyebrow="Ice Breaking"
         title={
           <>
             Efek Timothy Ronald:{" "}
@@ -57,8 +57,8 @@ export function Slide02IceBreaking() {
         >
           <div>
             <div className="flex items-center justify-between gap-2 mb-5">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#475569] px-3 py-1 rounded-full bg-white/60 border border-white">
-                Sisi Pasar · Ekonomi
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#475569] px-3 py-1 rounded-full bg-white/60 border border-white">
+                Sisi Pasar
               </span>
               <TrendingUp className="w-5 h-5 text-[#475569]" strokeWidth={1.5} />
             </div>
@@ -74,7 +74,7 @@ export function Slide02IceBreaking() {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#94A3B8] mt-2 shrink-0" />
-                <span>Sudut pandang sah secara ekonomi, namun bukan fokus kelas ini.</span>
+                <span>Sudut pandang ekonomi yang sah, tapi bukan fokus kelas ini.</span>
               </li>
             </ul>
           </div>
@@ -111,8 +111,8 @@ export function Slide02IceBreaking() {
 
           <div className="relative z-10">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white bg-[#0284C7] px-3 py-1 rounded-full">
-                Posisi Informatika · Sisi Rekayasa
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-white bg-[#0284C7] px-3 py-1 rounded-full">
+                Posisi Informatika
               </span>
               <Code2 className="w-5 h-5 text-[#0284C7]" strokeWidth={1.5} />
             </div>
@@ -125,7 +125,7 @@ export function Slide02IceBreaking() {
               <li className="flex items-start gap-2.5">
                 <span className="h-2 w-2 rounded-full bg-[#0284C7] mt-2 shrink-0" />
                 <span>
-                  Membedah arsitektur protokol, kriptografi terapan, dan sistem terdistribusi.
+                  Membedah cara kerja protokol, kriptografi terapan, dan sistem terdistribusi.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
@@ -137,7 +137,7 @@ export function Slide02IceBreaking() {
               <li className="flex items-start gap-2.5">
                 <span className="h-2 w-2 rounded-full bg-[#0284C7] mt-2 shrink-0" />
                 <span>
-                  Menilai secara kritis kapan teknologi ini tepat digunakan—dan kapan tidak.
+                  Tahu kapan blockchain tepat dipakai, dan kapan lebih baik pakai database biasa.
                 </span>
               </li>
             </ul>

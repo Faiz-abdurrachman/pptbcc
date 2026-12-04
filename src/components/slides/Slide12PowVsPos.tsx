@@ -18,7 +18,7 @@ const ROWS = [
   {
     aspect: "Mekanisme Hukuman",
     pow: "Biaya listrik dan perangkat keras terbuang sia-sia jika blok tidak valid.",
-    pos: "Slashing — aset jaminan validator otomatis dipotong bila terbukti curang.",
+    pos: "Slashing: aset jaminan validator langsung dipotong bila terbukti curang.",
     icon: Ban,
   },
   {
@@ -29,8 +29,8 @@ const ROWS = [
   },
   {
     aspect: "Contoh Jaringan",
-    pow: "Bitcoin — teruji sejak 2009 sebagai sistem uang digital peer-to-peer.",
-    pos: "Ethereum (sejak The Merge 2022) — jaringan Smart Contract yang dipakai Day 2.",
+    pow: "Bitcoin, teruji sejak 2009 sebagai sistem uang digital peer-to-peer.",
+    pos: "Ethereum (sejak The Merge 2022), jaringan Smart Contract yang dipakai Day 2.",
     icon: Scale,
   },
 ] as const;
@@ -41,9 +41,9 @@ export function Slide12PowVsPos() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 2A · Mekanisme Konsensus"
+        eyebrow="Mekanisme Konsensus"
         title="Proof of Work vs. Proof of Stake"
-        subtitle="Dua pendekatan arsitektural untuk menjaga kejujuran ribuan Node tanpa admin pusat."
+        subtitle="Dua cara menjaga kejujuran ribuan Node tanpa satu admin pusat."
         rightSlot={
           <div className="liquid-glass-subtle rounded-full p-1 inline-flex gap-1">
             {(
@@ -182,8 +182,8 @@ export function Slide12PowVsPos() {
       >
         <span className="font-semibold text-[#0F172A]">
           <span className="text-[#475569]">PoW</span> mengamankan jaringan lewat{" "}
-          <strong>tenaga listrik</strong> ·{" "}
-          <span className="text-[#0284C7]">PoS</span> mengamankan jaringan lewat{" "}
+          <strong>tenaga listrik</strong>, sementara{" "}
+          <span className="text-[#0284C7]">PoS</span> lewat{" "}
           <strong>risiko kehilangan uang jaminan</strong>.
         </span>
         <span className="font-mono text-xs text-[#0284C7] font-semibold shrink-0">

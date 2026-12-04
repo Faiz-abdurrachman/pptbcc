@@ -46,7 +46,7 @@ export function Slide14WalletSecurity() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 3 · Hands-On Wallet & Testnet"
+        eyebrow="Hands-On Wallet"
         title="Keamanan Wallet & Aturan Emas"
         subtitle="Pahami batas tegas antara alamat publik dan kunci rahasia sebelum menginstal dompet Web3."
       />
@@ -113,8 +113,8 @@ export function Slide14WalletSecurity() {
 
             <p className="text-[14.5px] text-[#0F172A] leading-relaxed">
               Kunci penuh atas seluruh aset di dalam dompet.{" "}
-              <strong>Haram di-screenshot</strong>, haram disimpan di chat/cloud
-              publik, dan haram diberikan ke siapa pun—termasuk ke mentor.
+              <strong>Haram di-screenshot</strong>, haram disimpan di chat atau
+              cloud publik, dan haram diberikan ke siapa pun termasuk ke mentor.
             </p>
           </div>
 
@@ -140,12 +140,12 @@ export function Slide14WalletSecurity() {
         className="liquid-glass rounded-[24px] p-4 sm:p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5 px-1">
-          <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0284C7]">
+          <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#0284C7]">
             Checklist Praktek Testnet (Sepolia / Base Sepolia)
           </span>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#475569]">
             <Droplets className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={1.5} />
-            Uang Uji Gratis · Mekanisme 100% Sama Mainnet
+            Uang uji gratis, cara kerja sama seperti Mainnet
           </span>
         </div>
 

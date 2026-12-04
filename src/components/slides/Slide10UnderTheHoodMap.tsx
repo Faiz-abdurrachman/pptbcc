@@ -84,7 +84,7 @@ const CONCEPTS = [
     techText:
       "Biaya komputasi yang dibayarkan pengguna ke validator untuk mengeksekusi transaksi atau Smart Contract. Mencegah penyerang menjalankan infinite loop untuk melumpuhkan jaringan.",
     quote:
-      "Gas fee bukan pajak ke pemilik blockchain—tidak ada pemiliknya. Itu murni ongkos komputasi validator sekaligus rem anti-spam.",
+      "Gas fee bukan pajak ke pemilik blockchain, karena tidak ada pemiliknya. Itu murni ongkos komputasi validator sekaligus rem anti-spam.",
   },
 ] as const;
 
@@ -96,9 +96,9 @@ export function Slide10UnderTheHoodMap() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 2A · Under the Hood"
+        eyebrow="Under the Hood"
         title="Peta 5 Konsep Inti Mesin Blockchain"
-        subtitle="Klik tiap konsep untuk membandingkan analogi kampus dengan fungsi teknis aslinya."
+        subtitle="Klik tiap konsep untuk membandingkan analogi kampus dengan fakta teknisnya."
       />
 
       {/* Interactive 5-Concept Pill Selector */}

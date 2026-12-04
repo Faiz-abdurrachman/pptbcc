@@ -75,9 +75,9 @@ export function Slide04EvolusiWeb() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 1B · Peta Rekayasa Web"
-        title="Evolusi Web: Web1, Web2, Web3"
-        subtitle="Pilih tiap generasi untuk melihat pergeseran kendali dan kepemilikan data."
+        eyebrow="Evolusi Web"
+        title="Web1, Web2, dan Web3"
+        subtitle="Pilih tiap generasi untuk melihat siapa yang memegang kendali data."
       />
 
       {/* Interactive Step Rail */}
@@ -153,8 +153,8 @@ export function Slide04EvolusiWeb() {
           {/* Left Narrative */}
           <div className="lg:col-span-7 space-y-4">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] px-3 py-1 rounded-full bg-[#0284C7] text-white">
-                {activeEra.version} · {activeEra.verb}
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] px-3 py-1 rounded-full bg-[#0284C7] text-white">
+                {activeEra.version}: {activeEra.verb}
               </span>
               <span className="font-mono text-xs text-[#475569]">
                 {activeEra.years}

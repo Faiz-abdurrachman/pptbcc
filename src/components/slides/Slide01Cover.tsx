@@ -23,12 +23,12 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
             variants={FADE_UP_ITEM}
             className="flex flex-wrap items-center gap-2.5 mb-6"
           >
-            <span className="liquid-glass-azure rounded-full px-3.5 py-1.5 font-mono text-[11px] sm:text-xs font-bold tracking-[0.14em] text-[#0284C7] uppercase">
-              ANGKATAN 2026 · INFORMATIKA
+            <span className="liquid-glass-azure rounded-full px-3.5 py-1.5 font-mono text-[11px] sm:text-xs font-bold tracking-[0.12em] text-[#0284C7] uppercase">
+              Informatika Angkatan 2026
             </span>
-            <span className="liquid-pill rounded-full px-3.5 py-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs font-semibold tracking-[0.1em] text-[#475569] uppercase">
+            <span className="liquid-pill rounded-full px-3.5 py-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs font-semibold tracking-[0.08em] text-[#475569] uppercase">
               <Clock className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={1.5} />
-              120 MENIT
+              120 Menit
             </span>
           </motion.div>
 
@@ -38,15 +38,15 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
             initial="hidden"
             animate="visible"
             variants={FADE_UP_ITEM}
-            className="text-[36px] sm:text-[48px] lg:text-[60px] font-extrabold tracking-[-0.035em] leading-[1.05] text-[#0F172A]"
+            className="text-[36px] sm:text-[48px] lg:text-[60px] font-extrabold tracking-[-0.035em] leading-[1.06] text-[#0F172A]"
           >
             Study Jam
             <br />
             <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#0369A1] bg-clip-text text-transparent">
               Blockchain
             </span>{" "}
-            <span className="font-mono font-semibold text-[26px] sm:text-[34px] lg:text-[42px] text-[#475569] align-middle">
-              — Day 1
+            <span className="font-mono font-semibold text-[24px] sm:text-[32px] lg:text-[40px] text-[#475569] align-middle">
+              Day 1
             </span>
           </motion.h1>
 
@@ -76,10 +76,10 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
               </div>
               <div>
                 <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0284C7]">
-                  Babak 1 · 45m
+                  Babak 1 (45m)
                 </p>
                 <p className="text-[13px] font-bold text-[#0F172A]">
-                  Mitos & 4 Pilar
+                  Mitos &amp; 4 Pilar
                 </p>
               </div>
             </div>
@@ -90,10 +90,10 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
               </div>
               <div>
                 <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0284C7]">
-                  Babak 2 · 40m
+                  Babak 2 (40m)
                 </p>
                 <p className="text-[13px] font-bold text-[#0F172A]">
-                  Mesin & Live Demo
+                  Mesin &amp; Live Demo
                 </p>
               </div>
             </div>
@@ -104,10 +104,10 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
               </div>
               <div>
                 <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0284C7]">
-                  Babak 3 · 35m
+                  Babak 3 (35m)
                 </p>
                 <p className="text-[13px] font-bold text-[#0F172A]">
-                  Wallet & Explorer
+                  Wallet &amp; Explorer
                 </p>
               </div>
             </div>
@@ -135,7 +135,7 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
               </motion.button>
             )}
             <span className="font-mono text-xs text-[#475569]">
-              0% Pengalaman Web3 · 100% Praktek Langsung
+              Pemula dari nol, langsung praktek
             </span>
           </motion.div>
         </div>
@@ -253,7 +253,7 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
               </svg>
 
               <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.16em] text-[#0284C7] uppercase">
-                GENESIS · 2026
+                GENESIS 2026
               </span>
               <span className="font-mono text-[10px] text-[#475569] mt-0.5">
                 0x0000...DAY1

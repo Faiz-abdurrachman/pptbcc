@@ -61,12 +61,9 @@ export function SlideHeader({
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-5 lg:mb-7">
       <div className="min-w-0">
-        <div className="inline-flex items-center gap-2 mb-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5E9]" />
-          <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-            {eyebrow}
-          </span>
-        </div>
+        <span className="block font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#0284C7] mb-1.5">
+          {eyebrow}
+        </span>
         <h2 className="text-[26px] sm:text-[32px] lg:text-[38px] font-extrabold tracking-[-0.025em] leading-[1.12] text-[#0F172A]">
           {title}
         </h2>

@@ -9,29 +9,29 @@ const PILLARS = [
   {
     num: "01",
     title: "Kriptografi Terapan & Sistem Terdistribusi",
-    badge: "Git · HTTPS · SSH",
-    desc: "Hashing, kunci publik-privat, dan konsensus bukan monopoli blockchain—mesin yang sama menopang keamanan internet harian anak IT.",
+    badge: "Git, HTTPS, SSH",
+    desc: "Hashing, kunci publik-privat, dan konsensus bukan milik blockchain saja. Mesin yang sama menjalankan keamanan internet harian anak IT.",
     icon: LockKeyhole,
   },
   {
     num: "02",
     title: "Mentalitas Security-First Sejak Semester 1",
     badge: "Immutable Code",
-    desc: "Kode Smart Contract yang sudah di-deploy bersifat permanen dan menyentuh aset bernilai, melatih disiplin kode bersih dan sadar celah keamanan.",
+    desc: "Kode Smart Contract yang sudah di-deploy bersifat permanen dan menyentuh aset bernilai. Kebiasaan menulis kode rapi dan aman kebentuk lebih awal.",
     icon: ShieldCheck,
   },
   {
     num: "03",
     title: "Paradigma Digital Ownership",
     badge: "Self-Custody",
-    desc: "Mampu merancang sistem di mana pengguna memegang kendali penuh atas identitas dan aset digitalnya sendiri tanpa perantara tunggal.",
+    desc: "Bisa merancang aplikasi yang memberi pengguna kendali penuh atas identitas dan aset digitalnya sendiri tanpa perantara tunggal.",
     icon: Fingerprint,
   },
   {
     num: "04",
     title: "Akses Ekosistem Global & Portofolio Awal",
-    badge: "Open-Source · Hackathon",
-    desc: "Ekosistem Web3 terbuka lebar bagi mahasiswa pemula lewat kontribusi open-source, grant riset, bug bounty, hingga hackathon internasional.",
+    badge: "Open-Source & Hackathon",
+    desc: "Ekosistem Web3 terbuka lebar bagi mahasiswa pemula lewat proyek open-source, grant riset, bug bounty, sampai hackathon internasional.",
     icon: Globe2,
   },
 ] as const;
@@ -49,12 +49,9 @@ export function Slide07UrgensiInformatika() {
           className="lg:col-span-4 flex flex-col justify-between"
         >
           <div>
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5E9]" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
-                Babak 1C · Pilar 2
-              </span>
-            </div>
+            <span className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0284C7] mb-2">
+              Pilar 2
+            </span>
 
             <h2 className="text-[30px] sm:text-[36px] lg:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
               Urgensi bagi Mahasiswa{" "}
@@ -62,18 +59,18 @@ export function Slide07UrgensiInformatika() {
             </h2>
 
             <p className="mt-4 text-[15.5px] text-[#475569] leading-relaxed">
-              Tidak mendalami blockchain bukan berarti gagal jadi programmer—tetapi
-              empat modal rekayasa strategis ini akan terlewat.
+              Tidak mendalami blockchain bukan berarti gagal jadi programmer.
+              Tapi ada empat bekal penting yang sayang kalau dilewatkan.
             </p>
           </div>
 
           <div className="mt-6 liquid-glass-azure rounded-[22px] p-4 hidden lg:block">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0284C7] block mb-1">
-              Prinsip Transfer Ilmu
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0284C7] block mb-1">
+              Transfer Ilmu
             </span>
             <p className="text-[14px] text-[#0F172A] font-medium leading-relaxed">
-              Pola pikir kriptografi dan keamanan dari Web3 langsung menajamkan
-              kemampuan backend, DevOps, dan rekayasa perangkat lunak tradisional.
+              Pola pikir kriptografi dan keamanan dari Web3 langsung kepakai di
+              backend, DevOps, dan pengembangan software biasa.
             </p>
           </div>
         </motion.div>

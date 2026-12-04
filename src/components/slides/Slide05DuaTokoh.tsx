@@ -10,13 +10,13 @@ export function Slide05DuaTokoh() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 1B · Sejarah Kunci"
+        eyebrow="Sejarah Kunci"
         title="Dua Tokoh Kunci: Dari Uang ke Kode"
-        subtitle="Bagaimana blockchain berevolusi dari buku kas digital menjadi komputer dunia yang bisa diprogram."
+        subtitle="Evolusi blockchain dari buku kas digital jadi komputer dunia yang bisa diprogram."
       />
 
       <div className="relative grid grid-cols-1 lg:grid-cols-11 gap-4 lg:gap-3 items-stretch">
-        {/* Left Dossier — Satoshi Nakamoto */}
+        {/* Left Dossier: Satoshi Nakamoto */}
         <motion.article
           custom={0}
           initial="hidden"
@@ -26,8 +26,8 @@ export function Slide05DuaTokoh() {
         >
           <div>
             <div className="flex items-center justify-between gap-2 mb-5">
-              <span className="font-mono text-xs font-bold tracking-[0.14em] text-[#475569] bg-white/80 border border-white px-3 py-1 rounded-full">
-                2008 · BITCOIN
+              <span className="font-mono text-xs font-bold tracking-[0.12em] text-[#475569] bg-white/80 border border-white px-3 py-1 rounded-full">
+                2008 / BITCOIN
               </span>
               <div className="h-10 w-10 rounded-2xl bg-white/80 border border-white flex items-center justify-center">
                 <Calculator className="w-5 h-5 text-[#0F172A]" strokeWidth={1.5} />
@@ -38,7 +38,7 @@ export function Slide05DuaTokoh() {
               Satoshi Nakamoto
             </h3>
             <p className="font-mono text-xs text-[#475569] mt-1">
-              Sosok Anonim · Pencipta Blockchain Pertama
+              Sosok Anonim, Pencipta Blockchain Pertama
             </p>
 
             <div className="mt-5 space-y-3 text-[15px] text-[#0F172A] leading-relaxed">
@@ -48,8 +48,8 @@ export function Slide05DuaTokoh() {
                 perantara bank atau admin pusat.
               </p>
               <p className="text-[#475569]">
-                Sangat aman, kokoh, dan terfokus pada satu fungsi utama:
-                mencatat perpindahan nilai.
+                Sangat aman, kokoh, dan fokus pada satu tugas utama: mencatat
+                perpindahan nilai.
               </p>
             </div>
           </div>
@@ -87,7 +87,7 @@ export function Slide05DuaTokoh() {
           <div className="h-px flex-1 lg:h-auto lg:w-px bg-gradient-to-r lg:bg-gradient-to-b from-transparent via-[#0284C7]/40 to-transparent" />
         </motion.div>
 
-        {/* Right Dossier — Vitalik Buterin */}
+        {/* Right Dossier: Vitalik Buterin */}
         <motion.article
           custom={2}
           initial="hidden"
@@ -110,8 +110,8 @@ export function Slide05DuaTokoh() {
 
           <div className="relative z-10">
             <div className="flex items-center justify-between gap-2 mb-5">
-              <span className="font-mono text-xs font-bold tracking-[0.14em] text-white bg-[#0284C7] px-3 py-1 rounded-full">
-                2015 · ETHEREUM
+              <span className="font-mono text-xs font-bold tracking-[0.12em] text-white bg-[#0284C7] px-3 py-1 rounded-full">
+                2015 / ETHEREUM
               </span>
               <div className="h-10 w-10 rounded-2xl bg-white/90 border border-white flex items-center justify-center">
                 <Smartphone className="w-5 h-5 text-[#0284C7]" strokeWidth={1.5} />
@@ -127,14 +127,12 @@ export function Slide05DuaTokoh() {
 
             <div className="mt-5 space-y-3 text-[15px] text-[#0F172A] leading-relaxed font-medium">
               <p>
-                Memperluas blockchain agar tidak sekadar mencatat saldo,
-                melainkan dapat mengeksekusi kode program otomatis (
-                <span className="font-bold text-[#0284C7]">Smart Contract</span>
-                ).
+                Membuat blockchain mampu menjalankan kode program otomatis bernama{" "}
+                <span className="font-bold text-[#0284C7]">Smart Contract</span>.
               </p>
               <p className="text-[#475569] font-normal">
-                Membuka pintu bagi developer Informatika membangun aplikasi
-                voting, sertifikasi, hingga protokol keuangan terdesentralisasi.
+                Developer Informatika kini bisa membangun aplikasi voting,
+                sertifikasi, hingga sistem keuangan langsung di atasnya.
               </p>
             </div>
           </div>

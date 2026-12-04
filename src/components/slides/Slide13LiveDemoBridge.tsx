@@ -19,15 +19,15 @@ const DEMO_STAGES = [
   {
     step: "01",
     tab: "Hash",
-    duration: "2–3m",
+    duration: "2-3m",
     takeaway: "Avalanche Effect",
-    detail: "Ubah 1 spasi pada 'Halo Maba 2026', seluruh sidik jari berubah.",
+    detail: "Ubah 1 spasi pada 'Halo Maba 2026', seluruh sidik jari langsung berubah.",
     icon: Hash,
   },
   {
     step: "02",
     tab: "Block",
-    duration: "3–4m",
+    duration: "3-4m",
     takeaway: "Nonce & 0000",
     detail: "Klik Mine agar komputer menebak Nonce hingga hash diawali 0000.",
     icon: Box,
@@ -35,15 +35,15 @@ const DEMO_STAGES = [
   {
     step: "03",
     tab: "Blockchain",
-    duration: "3–4m",
+    duration: "3-4m",
     takeaway: "Prev Hash & Immutability",
-    detail: "Ubah data Block #2 — Block #2 sampai #5 langsung merah beruntun.",
+    detail: "Ubah data Block #2, maka Block #2 sampai #5 langsung merah beruntun.",
     icon: Link2,
   },
   {
     step: "04",
     tab: "Distributed",
-    duration: "2–3m",
+    duration: "2-3m",
     takeaway: "Mayoritas Node & 51% Attack",
     detail: "Peer B yang diedit ditolak konsensus mayoritas Peer A dan Peer C.",
     icon: Network,
@@ -74,9 +74,9 @@ export function Slide13LiveDemoBridge() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 2B · Live Demo Bridge"
+        eyebrow="Live Demo"
         title="Anders Brownworth Simulator"
-        subtitle="Buktikan langsung secara visual bagaimana Nonce, Prev Hash, dan mayoritas Node mengunci data."
+        subtitle="Buktikan di layar bagaimana Nonce, Prev Hash, dan mayoritas Node mengunci data."
         rightSlot={
           <motion.a
             href="https://andersbrownworth.com/blockchain/"
@@ -113,7 +113,7 @@ export function Slide13LiveDemoBridge() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2.5">
                     <span className="font-mono text-xs font-extrabold text-[#0284C7] bg-[#E0F2FE] border border-[#BAE6FD] px-2.5 py-0.5 rounded-full">
-                      {stage.step} · {stage.tab}
+                      {stage.step} / {stage.tab}
                     </span>
                     <span className="font-mono text-[11px] text-[#475569]">
                       {stage.duration}

@@ -36,12 +36,12 @@ export function OverviewGrid({
           {/* Header */}
           <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-4 mb-5">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0284C7] mb-1">
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0284C7] mb-1">
                 <LayoutGrid className="w-3.5 h-3.5" strokeWidth={1.5} />
-                <span>Peta Deck · 16 Slide · 120 Menit</span>
+                <span>16 Slide, 120 Menit</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
-                Ikhtisar Study Jam Blockchain — Day 1
+                Ikhtisar Study Jam Blockchain Day 1
               </h2>
             </div>
 
@@ -80,7 +80,7 @@ export function OverviewGrid({
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <div className="flex items-center justify-between gap-2 mb-2">
                         <span
                           className={`font-mono text-xs font-bold px-2.5 py-0.5 rounded-full ${
                             isActive
@@ -106,7 +106,7 @@ export function OverviewGrid({
                       </h3>
                     </div>
 
-                    <p className="mt-2.5 text-xs text-[#475569] line-clamp-2 leading-relaxed">
+                    <p className="mt-2 text-xs text-[#475569] line-clamp-2 leading-relaxed">
                       {slide.summary}
                     </p>
                   </motion.button>
@@ -122,9 +122,9 @@ export function OverviewGrid({
             transition={SNAPPY_SPRING}
             className="max-w-7xl w-full mx-auto pt-3 border-t border-[#0F172A]/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]"
           >
-            <span>Klik slide mana saja untuk langsung melompat.</span>
+            <span>Klik slide mana saja untuk langsung pindah.</span>
             <span className="font-mono text-[11px]">
-              Pintasan: 1–9 · Panah · Spasi · N (Notes) · F (Fullscreen) · ESC
+              Pintasan: 1-9, Panah, Spasi, N (Notes), F (Fullscreen), ESC
             </span>
           </motion.div>
         </motion.div>

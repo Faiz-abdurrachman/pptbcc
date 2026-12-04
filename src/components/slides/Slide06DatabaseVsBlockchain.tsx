@@ -18,52 +18,52 @@ const CRITERIA = [
     id: "speed",
     label: "Kecepatan & Biaya",
     icon: Gauge,
-    dbTag: "Milidetik · Murah",
-    dbTitle: "Sangat Cepat & Hemat Sumber Daya",
+    dbTag: "Milidetik, Murah",
+    dbTitle: "Sangat Cepat & Hemat Biaya",
     dbPoints: [
-      "Proses tulis-baca berlangsung dalam hitungan milidetik di satu klaster server.",
-      "Biaya operasional tetap (server/cloud) tanpa biaya per transaksi pengguna.",
+      "Proses baca-tulis berjalan dalam hitungan milidetik di satu klaster server.",
+      "Biaya sewa server tetap, tanpa ongkos tambahan per transaksi pengguna.",
     ],
-    bcTag: "Detik–Menit · Gas Fee",
+    bcTag: "Detik-Menit, Gas Fee",
     bcTitle: "Lebih Lambat & Butuh Gas Fee",
     bcPoints: [
-      "Setiap transaksi harus divalidasi dan disinkronkan oleh ribuan Node independen.",
-      "Membutuhkan gas fee sebagai kompensasi komputasi dan pencegah spam jaringan.",
+      "Setiap transaksi harus divalidasi dan disalin oleh ribuan Node independen.",
+      "Butuh gas fee sebagai upah komputasi sekaligus rem pencegah spam.",
     ],
   },
   {
     id: "control",
     label: "Kontrol Data (CRUD)",
     icon: SlidersHorizontal,
-    dbTag: "CRUD Penuh · Admin Pusat",
+    dbTag: "CRUD Penuh",
     dbTitle: "Admin Berkuasa Edit & Hapus",
     dbPoints: [
-      "Mendukung Create, Read, Update, dan Delete secara bebas oleh pemilik server.",
-      "Memiliki single point of failure: bila admin diretas atau curang, data bisa diubah diam-diam.",
+      "Pemilik server bebas menjalankan Create, Read, Update, dan Delete.",
+      "Punya single point of failure: jika admin diretas atau curang, data bisa diubah diam-diam.",
     ],
-    bcTag: "Append-Only · Permanen",
-    bcTitle: "Hanya Bisa Ditambah & Anti-Manipulasi",
+    bcTag: "Append-Only",
+    bcTitle: "Hanya Bisa Ditambah & Permanen",
     bcPoints: [
-      "Data yang sudah masuk blok terkunci kriptografis dan tidak dapat diedit atau dihapus sepihak.",
-      "Menyelesaikan trust problem antar pihak yang tidak saling percaya tanpa admin tunggal.",
+      "Data yang sudah masuk blok terkunci kriptografi dan tidak bisa diedit sepihak.",
+      "Menyelesaikan masalah kepercayaan antar pihak tanpa perlu satu admin pusat.",
     ],
   },
   {
     id: "when",
     label: "Kapan Dipakai?",
     icon: Compass,
-    dbTag: "Aplikasi Internal 1 Instansi",
+    dbTag: "Internal 1 Instansi",
     dbTitle: "Pilihan Default Software Engineer",
     dbPoints: [
-      "Sistem kasir, media sosial internal, catatan tugas kuliah, atau toko online satu perusahaan.",
-      "Semua kasus di mana pengguna sudah memercayai satu pengelola server.",
+      "Sistem kasir, media sosial internal, catatan tugas kuliah, atau toko online biasa.",
+      "Cocok untuk aplikasi yang penggunanya sudah memercayai satu pengelola server.",
     ],
-    bcTag: "Sistem Lintas Pihak Publik",
-    bcTitle: "Ketika Transparansi adalah Syarat Mutlak",
+    bcTag: "Lintas Pihak Publik",
+    bcTitle: "Saat Transparansi Wajib Ada",
     dbExtra: false,
     bcPoints: [
       "Ijazah digital anti-palsu, pemilu/voting transparan, pelacakan donasi, dan rantai pasok.",
-      "Kasus lintas organisasi di mana bukti kepemilikan dan jejak audit tidak boleh dimanipulasi.",
+      "Cocok untuk sistem lintas organisasi yang bukti kepemilikan dan jejak auditnya tidak boleh diubah.",
     ],
   },
 ] as const;
@@ -75,9 +75,9 @@ export function Slide06DatabaseVsBlockchain() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 1C · Pilar 1 Pondasi Kritis"
+        eyebrow="Pilar 1"
         title="Database Biasa vs. Blockchain"
-        subtitle="Pilih kriteria perbandingan untuk memahami kapan blockchain tepat digunakan."
+        subtitle="Pilih kriteria perbandingan untuk melihat kapan blockchain tepat dipakai."
       />
 
       {/* Interactive Segmented Liquid-Glass Switch */}

@@ -177,13 +177,13 @@ export function Slide11LiveHashing() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 2A · Live Interactive Lab"
+        eyebrow="Live Lab"
         title="SHA-256 & Avalanche Effect"
-        subtitle="Ubah 1 spasi atau 1 huruf—amati seluruh 64 karakter sidik jari digital berubah seketika."
+        subtitle="Coba ubah 1 spasi atau 1 huruf, lalu lihat seluruh 64 karakter sidik jari berubah seketika."
         rightSlot={
           <span className="liquid-glass-azure rounded-full px-3.5 py-1.5 font-mono text-xs font-bold text-[#0284C7] inline-flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5" strokeWidth={1.5} />
-            crypto.subtle · Real SHA-256
+            Real SHA-256 (Web Crypto)
           </span>
         }
       />
@@ -257,7 +257,7 @@ export function Slide11LiveHashing() {
                 strokeWidth={1.5}
               />
               <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#0F172A]">
-                Output Digest · 256-bit (64 Hex)
+                Output Digest 256-bit (64 Hex)
               </span>
             </div>
 
@@ -329,8 +329,8 @@ export function Slide11LiveHashing() {
             <div className="text-[14px] leading-snug">
               {diffMetrics.isIdentical ? (
                 <span className="font-bold text-[#059669]">
-                  100% Identik dengan Baseline (&ldquo;{BASELINE_INPUT}&rdquo;)
-                  — Sifat Deterministik Terbukti.
+                  100% identik dengan baseline (&ldquo;{BASELINE_INPUT}&rdquo;).
+                  Input sama selalu menghasilkan hash sama.
                 </span>
               ) : (
                 <span className="font-bold text-[#E11D48]">

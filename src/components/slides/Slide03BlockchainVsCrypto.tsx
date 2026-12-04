@@ -12,21 +12,21 @@ const USE_CASES = [
     label: "Ijazah Anti-Palsu",
     icon: GraduationCap,
     detail:
-      "Hash dokumen ijazah dicatat di blockchain; perusahaan cukup verifikasi keaslian dalam hitungan detik tanpa khawatir pemalsuan.",
+      "Hash dokumen ijazah dicatat di blockchain. Perusahaan tinggal cek keasliannya dalam hitungan detik tanpa takut pemalsuan.",
   },
   {
     id: "voting",
     label: "Voting BEM Anti-Curang",
     icon: Vote,
     detail:
-      "Setiap suara terkunci transparan tanpa admin tunggal yang bisa mengubah hasil rekapitulasi secara sepihak.",
+      "Tiap suara terkunci terbuka di jaringan. Tidak ada satu admin yang bisa mengubah hasil hitungan diam-diam.",
   },
   {
     id: "donasi",
     label: "Pelacakan Donasi Publik",
     icon: HeartHandshake,
     detail:
-      "Aliran dana sosial tercatat terbuka dari donatur hingga penerima sehingga publik dapat mengaudit transparansinya.",
+      "Aliran dana sosial tercatat dari donatur sampai penerima. Publik bisa langsung mengaudit transparansinya.",
   },
 ] as const;
 
@@ -37,9 +37,9 @@ export function Slide03BlockchainVsCrypto() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 1A · Analogi Jalan Tol"
+        eyebrow="Analogi Jalan Tol"
         title="Blockchain vs. Cryptocurrency"
-        subtitle="Crypto membutuhkan blockchain, tetapi blockchain tidak terbatas pada jual-beli koin."
+        subtitle="Crypto butuh blockchain untuk jalan, tapi blockchain bisa dipakai jauh di luar jual-beli koin."
       />
 
       {/* Custom Architectural Toll Highway SVG Visual */}
@@ -247,7 +247,7 @@ export function Slide03BlockchainVsCrypto() {
                 fontWeight="700"
                 fontFamily="var(--font-jetbrains-mono), monospace"
               >
-                BLOCKCHAIN · INFRASTRUKTUR JALAN TOL (24/7)
+                BLOCKCHAIN: INFRASTRUKTUR JALAN TOL (24/7)
               </text>
             </svg>
           </div>

@@ -17,7 +17,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Study Jam Blockchain — Day 1 | Informatika Angkatan 2026",
+  title: "Study Jam Blockchain Day 1 | Informatika Angkatan 2026",
   description:
     "Deck presentasi interaktif Study Jam Blockchain Day 1: Bongkar Mitos Crypto, Pondasi Web3, dan Mesin di Balik Blockchain untuk Mahasiswa Informatika Angkatan 2026.",
   authors: [{ name: "Study Jam Blockchain Informatika 2026" }],

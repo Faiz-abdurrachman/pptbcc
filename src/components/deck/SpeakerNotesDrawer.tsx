@@ -57,7 +57,7 @@ export function SpeakerNotesDrawer({
               <div className="min-w-0">
                 <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0284C7] mb-1">
                   <BookOpenText className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  <span>Mentor Speaker Notes · Slide {String(slide.id).padStart(2, "0")}</span>
+                  <span>Catatan Mentor, Slide {String(slide.id).padStart(2, "0")}</span>
                 </div>
                 <h3 className="text-lg font-bold text-[#0F172A] leading-snug">
                   {slide.title}

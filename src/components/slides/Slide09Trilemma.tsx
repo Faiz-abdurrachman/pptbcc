@@ -62,9 +62,9 @@ export function Slide09Trilemma() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 1C · Pilar 4 Pondasi Kritis"
+        eyebrow="Pilar 4"
         title="Kelemahan Nyata & Blockchain Trilemma"
-        subtitle="Engineer yang objektif wajib mengenali batas dan risiko teknologi yang ia pelajari."
+        subtitle="Engineer yang baik wajib tahu batas dan risiko teknologi yang ia pelajari."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">

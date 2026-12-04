@@ -19,11 +19,11 @@ interface Slide16ClosingProps {
 const RECAP_POINTS = [
   {
     num: "01",
-    text: "Blockchain adalah infrastruktur buku kas bersama untuk menyelesaikan masalah kepercayaan—bukan sekadar arena trading.",
+    text: "Blockchain adalah infrastruktur buku kas bersama untuk masalah kepercayaan, bukan tempat trading koin saja.",
   },
   {
     num: "02",
-    text: "Keamanannya dijaga kombinasi Hashing, rantai Prev Hash, jaringan Node independen, dan mekanisme konsensus (PoW / PoS).",
+    text: "Keamanannya dijaga gabungan Hashing, rantai Prev Hash, jaringan Node independen, dan mekanisme konsensus (PoW / PoS).",
   },
   {
     num: "03",
@@ -35,7 +35,7 @@ export function Slide16Closing({ onRestart }: Slide16ClosingProps) {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Penutup · Selesai 120 Menit"
+        eyebrow="Penutup"
         title="Recap, Checkpoint & Teaser Day 2"
         rightSlot={
           onRestart && (
@@ -63,8 +63,8 @@ export function Slide16Closing({ onRestart }: Slide16ClosingProps) {
           className="lg:col-span-6 liquid-glass rounded-[28px] p-6 sm:p-7 flex flex-col justify-between"
         >
           <div>
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0284C7] block mb-4">
-              Recap 3 Kalimat · Day 1
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#0284C7] block mb-4">
+              Recap 3 Kalimat
             </span>
 
             <div className="space-y-4">
@@ -86,7 +86,7 @@ export function Slide16Closing({ onRestart }: Slide16ClosingProps) {
 
           <div className="mt-5 pt-4 border-t border-[#0F172A]/[0.08] flex items-center gap-2 text-xs font-mono text-[#059669] font-semibold">
             <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-            <span>Target Output Day 1 Tercapai · Builder Mindset Aktif</span>
+            <span>Target Day 1 tercapai, siap lanjut ngoding</span>
           </div>
         </motion.div>
 
@@ -101,9 +101,9 @@ export function Slide16Closing({ onRestart }: Slide16ClosingProps) {
             className="liquid-glass-emerald rounded-[26px] p-5 sm:p-6"
           >
             <div className="flex items-center justify-between gap-2 mb-2.5">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white bg-[#059669] px-3 py-1 rounded-full">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-white bg-[#059669] px-3 py-1 rounded-full">
                 <ClipboardCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
-                Checkpoint · Proof of Build
+                Proof of Build
               </span>
               <span className="font-mono text-xs font-semibold text-[#059669]">
                 Wajib Dikumpulkan
@@ -130,12 +130,12 @@ export function Slide16Closing({ onRestart }: Slide16ClosingProps) {
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white bg-[#0284C7] px-3 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-white bg-[#0284C7] px-3 py-1 rounded-full">
                   <Code2 className="w-3.5 h-3.5" strokeWidth={1.75} />
-                  Teaser · Day 2
+                  Teaser Day 2
                 </span>
                 <span className="font-mono text-[11px] font-bold text-[#0284C7] bg-white/85 px-2.5 py-0.5 rounded-full border border-white">
-                  Zero Heavy Local CLI
+                  Tanpa Install Berat
                 </span>
               </div>
 

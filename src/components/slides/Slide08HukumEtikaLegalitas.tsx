@@ -10,9 +10,9 @@ export function Slide08HukumEtikaLegalitas() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 1C · Pilar 3 Pondasi Kritis"
+        eyebrow="Pilar 3"
         title="Hukum, Etika & Legalitas Indonesia"
-        subtitle="Objektif dan berimbang: memisahkan kenetralan teknologi dari cara penggunaannya."
+        subtitle="Kita pisahkan kenetralan teknologinya dari cara orang menggunakannya."
       />
 
       {/* Structured 3-Tier Matrix */}
@@ -30,8 +30,8 @@ export function Slide08HukumEtikaLegalitas() {
               <Cpu className="w-5 h-5 text-[#0284C7]" strokeWidth={1.5} />
             </div>
             <div>
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0284C7] block">
-                Lapisan 01 · Teknologi
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0284C7] block">
+                01 Teknologi
               </span>
               <h3 className="text-[16px] sm:text-[17px] font-extrabold text-[#0F172A]">
                 Blockchain Bersifat Netral
@@ -41,7 +41,7 @@ export function Slide08HukumEtikaLegalitas() {
 
           <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-[15px] text-[#0F172A] leading-relaxed">
-              Seperti internet, database, atau pisau—mekanisme pencatatan
+              Sama seperti internet, database, atau pisau. Mekanisme pencatatan
               transparan pencegah kecurangan tidak mengandung unsur haram pada
               teknologinya.
             </p>
@@ -64,14 +64,14 @@ export function Slide08HukumEtikaLegalitas() {
               <BookCheck className="w-5 h-5 text-[#0F172A]" strokeWidth={1.5} />
             </div>
             <div>
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#475569] block">
-                Lapisan 02 · Etika &amp; Fikih
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#475569] block">
+                02 Etika &amp; Fikih
               </span>
               <h3 className="text-[16px] sm:text-[17px] font-extrabold text-[#0F172A]">
                 Ijtima Ulama MUI 2021
               </h3>
               <p className="text-xs text-[#475569] mt-1">
-                Terdapat perbedaan pendapat (<span className="italic">ikhtilaf</span>) di kalangan ulama; peserta bebas menjaga kehati-hatian.
+                Ada perbedaan pendapat (<span className="italic">ikhtilaf</span>) di kalangan ulama. Peserta bebas menjaga kehati-hatian masing-masing.
               </p>
             </div>
           </div>
@@ -116,8 +116,8 @@ export function Slide08HukumEtikaLegalitas() {
               <Landmark className="w-5 h-5 text-[#0284C7]" strokeWidth={1.5} />
             </div>
             <div>
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0284C7] block">
-                Lapisan 03 · Regulasi Negara
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0284C7] block">
+                03 Regulasi Negara
               </span>
               <h3 className="text-[16px] sm:text-[17px] font-extrabold text-[#0F172A]">
                 Legalitas di Indonesia

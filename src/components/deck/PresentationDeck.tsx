@@ -59,6 +59,7 @@ export function PresentationDeck() {
   );
 
   const stageScrollRef = useRef<HTMLDivElement>(null);
+  const hasInitializedHashRef = useRef(false);
 
   const currentIndex = slideState.index;
   const currentSlide = SLIDES[currentIndex];
@@ -105,8 +106,11 @@ export function PresentationDeck() {
   useEffect(() => {
     const rafId = window.requestAnimationFrame(() => {
       const fromHash = parseSlideHash(window.location.hash);
+      hasInitializedHashRef.current = true;
       if (fromHash !== null) {
         goToSlide(fromHash);
+      } else if (!window.location.hash) {
+        window.history.replaceState(null, "", "#slide-1");
       }
     });
     const handleHashChange = () => {
@@ -122,9 +126,11 @@ export function PresentationDeck() {
 
   // Keep URL hash in sync & scroll inner container to top when slide changes
   useEffect(() => {
-    const desiredHash = `#slide-${currentIndex + 1}`;
-    if (window.location.hash !== desiredHash) {
-      window.history.replaceState(null, "", desiredHash);
+    if (hasInitializedHashRef.current) {
+      const desiredHash = `#slide-${currentIndex + 1}`;
+      if (window.location.hash !== desiredHash) {
+        window.history.replaceState(null, "", desiredHash);
+      }
     }
     if (stageScrollRef.current) {
       stageScrollRef.current.scrollTo({ top: 0, behavior: "instant" });
@@ -253,49 +259,35 @@ export function PresentationDeck() {
     <div className="relative h-[100dvh] w-full overflow-hidden flex flex-col">
       <FluidBackdrop />
 
-      {/* Top Responsive Glass Header Bar */}
-      <header className="relative z-20 shrink-0 px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4 pb-2">
-        <div className="max-w-[1260px] mx-auto flex items-center justify-between gap-3">
-          {/* Left: Brand & Chapter Pill */}
-          <div className="flex items-center gap-2.5 min-w-0">
-            <button
-              type="button"
-              onClick={() => goToSlide(0)}
-              aria-label="Kembali ke slide cover"
-              className="liquid-pill h-9 px-3 rounded-full inline-flex items-center gap-2 shrink-0 cursor-pointer hover:border-[#7DD3FC] transition-colors"
-            >
-              <Layers className="w-4 h-4 text-[#0284C7]" strokeWidth={1.6} />
-              <span className="font-bold text-xs sm:text-[13px] text-[#0F172A] tracking-tight">
-                Study Jam · Day 1
-              </span>
-            </button>
+      {/* Top Minimal Header Bar */}
+      <header className="relative z-20 shrink-0 px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4 pb-1">
+        <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
+          {/* Left: Single clean brand button (no duplicate chapter pills) */}
+          <button
+            type="button"
+            onClick={() => goToSlide(0)}
+            aria-label="Kembali ke slide cover"
+            className="inline-flex items-center gap-2 text-[#0F172A] hover:text-[#0284C7] transition-colors cursor-pointer py-1"
+          >
+            <Layers className="w-4 h-4 text-[#0284C7]" strokeWidth={1.6} />
+            <span className="font-bold text-xs sm:text-[13px] tracking-tight">
+              Study Jam Blockchain
+            </span>
+          </button>
 
-            <div className="liquid-glass-subtle rounded-full px-3 py-1.5 min-w-0 truncate">
-              <span className="font-mono text-[11px] font-semibold text-[#0284C7] sm:hidden">
-                {currentSlide.chapterShort}
-              </span>
-              <span className="hidden sm:inline font-mono text-[11px] font-semibold text-[#475569]">
-                {currentSlide.chapter}
-              </span>
-            </div>
-          </div>
-
-          {/* Right: Desktop shortcut cue (mobile uses thumb-friendly bottom dock) */}
-          <div className="hidden lg:flex items-center gap-2 font-mono text-[11px] text-[#475569] liquid-glass-subtle rounded-full px-3.5 py-1.5 shrink-0">
+          {/* Right: Quiet desktop shortcut cues */}
+          <div className="hidden lg:flex items-center gap-4 font-mono text-[11px] text-[#475569] shrink-0">
             <span>
               <strong className="text-[#0F172A]">G</strong> Grid
             </span>
-            <span className="text-[#94A3B8]">·</span>
             <span>
               <strong className="text-[#0F172A]">N</strong> Notes
             </span>
-            <span className="text-[#94A3B8]">·</span>
             <span>
               <strong className="text-[#0F172A]">F</strong> Fullscreen
             </span>
-            <span className="text-[#94A3B8]">·</span>
             <span>
-              <strong className="text-[#0F172A]">1–9</strong> Lompat
+              <strong className="text-[#0F172A]">1-9</strong> Lompat
             </span>
           </div>
         </div>

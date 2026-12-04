@@ -20,10 +20,10 @@ const RECEIPT_FIELDS = [
     id: "txhash",
     label: "Transaction Hash",
     value: "0x9f4a8c2e71b0d53e4a912c8f...d31e2b",
-    theoryTag: "Teori Babak 2 · Hashing",
+    theoryTag: "Hashing",
     theoryTitle: "Sidik Jari Unik Transaksi",
     explanation:
-      "Hasil fungsi hashing kriptografis dari seluruh detail transaksi kalian. Jika satu angka nominal atau alamat tujuan berbeda, kode hash ini berubah total.",
+      "Hasil fungsi hashing dari seluruh detail transaksi kalian. Kalau satu angka nominal atau alamat tujuan beda, kode hash ini langsung berubah total.",
     analogyLink: "Sama seperti SHA-256 yang baru kita uji di live playground.",
     icon: Fingerprint,
   },
@@ -32,32 +32,32 @@ const RECEIPT_FIELDS = [
     label: "Status",
     value: "Success",
     isStatusPill: true,
-    theoryTag: "Teori Babak 2 · Jaringan Node",
+    theoryTag: "Jaringan Node",
     theoryTitle: "Tervalidasi Mayoritas Node",
     explanation:
-      "Menandakan transaksi telah diverifikasi tanda tangan digitalnya, dicek saldonya, dan disetujui oleh jaringan komputer Node independen di seluruh dunia.",
+      "Transaksi sudah dicek tanda tangan digital dan saldonya, lalu disetujui jaringan komputer Node independen di seluruh dunia.",
     analogyLink: "50 buku kas di kelas sepakat mencatat transaksi ini.",
     icon: Network,
   },
   {
     id: "block",
     label: "Block",
-    value: "#7,412,908 · Finalized",
-    theoryTag: "Teori Babak 2 · Immutability",
+    value: "#7,412,908 (Finalized)",
+    theoryTag: "Immutability",
     theoryTitle: "Terkunci di Blok Hijau Permanen",
     explanation:
-      "Nomor urut blok tempat transaksi kalian dimasukkan dan dirantai dengan Prev Hash blok sebelumnya sehingga tidak dapat dihapus atau dimanipulasi.",
-    analogyLink: "Blok hijau permanen seperti pada demo Anders Brownworth.",
+      "Nomor urut blok tempat transaksi kalian masuk dan dirantai dengan Prev Hash blok sebelumnya. Data di sini tidak bisa dihapus atau diubah.",
+    analogyLink: "Blok hijau permanen seperti di demo Anders Brownworth.",
     icon: Lock,
   },
   {
     id: "fromto",
     label: "From / To",
-    value: "0x71C7...976F  →  0x3bE2...41C0",
-    theoryTag: "Teori Babak 3 · Public Address",
+    value: "0x71C7...976F  ->  0x3bE2...41C0",
+    theoryTag: "Public Address",
     theoryTitle: "Transaksi Peer-to-Peer Transparan",
     explanation:
-      "Perpindahan 0.001 ETH testnet langsung dari dompet kalian ke dompet teman sebangku tanpa lewat server bank, hanya menampilkan alamat publik (pseudonim).",
+      "Perpindahan 0.001 ETH testnet langsung dari dompet kalian ke dompet teman sebangku tanpa lewat server bank, hanya menampilkan alamat publik.",
     analogyLink: "Public Address aman dilihat publik layaknya nomor rekening.",
     icon: ArrowRightLeft,
   },
@@ -65,11 +65,11 @@ const RECEIPT_FIELDS = [
     id: "fee",
     label: "Transaction Fee",
     value: "0.000042 ETH (21,000 Gas)",
-    theoryTag: "Teori Babak 2 · Gas Fee & PoS",
+    theoryTag: "Gas Fee & PoS",
     theoryTitle: "Ongkos Komputasi Validator PoS",
     explanation:
-      "Bukti nyata biaya komputasi (Gas Fee) yang dibayarkan kepada validator Proof of Stake yang menjaga jaringan Sepolia/Ethereum dan mencegah spam.",
-    analogyLink: "Tarif ojol komputasi — bukan pajak untuk pemilik tunggal.",
+      "Bukti biaya komputasi (Gas Fee) yang dibayar ke validator Proof of Stake untuk menjaga jaringan Sepolia/Ethereum dan mencegah spam.",
+    analogyLink: "Tarif ojol komputasi, bukan pajak untuk satu pemilik pusat.",
     icon: Fuel,
   },
 ] as const;
@@ -83,9 +83,9 @@ export function Slide15BlockExplorer() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Babak 3 · Momen Aha!"
+        eyebrow="Block Explorer"
         title="Bedah Anatomi Block Explorer"
-        subtitle="Klik tiap kolom pada struk transaksi di kiri untuk melihat kaitannya dengan teori Day 1."
+        subtitle="Klik tiap kolom struk transaksi di kiri untuk melihat kaitannya dengan teori Day 1."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
