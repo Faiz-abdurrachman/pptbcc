@@ -10,6 +10,7 @@ const USE_CASES = [
   {
     id: "ijazah",
     label: "Ijazah Anti-Palsu",
+    cargoLabel: "DATA IJAZAH",
     icon: GraduationCap,
     detail:
       "Sidik jari digital ijazah dicatat di blockchain. Perusahaan tinggal cek keasliannya dalam hitungan detik tanpa takut pemalsuan.",
@@ -17,6 +18,7 @@ const USE_CASES = [
   {
     id: "voting",
     label: "Voting BEM Anti-Curang",
+    cargoLabel: "VOTING BEM",
     icon: Vote,
     detail:
       "Tiap suara terkunci terbuka di jaringan. Tidak ada satu admin yang bisa mengubah hasil hitungan diam-diam.",
@@ -24,6 +26,7 @@ const USE_CASES = [
   {
     id: "donasi",
     label: "Pelacakan Donasi Publik",
+    cargoLabel: "DATA DONASI",
     icon: HeartHandshake,
     detail:
       "Aliran dana sosial tercatat dari donatur sampai penerima. Publik bisa langsung mengaudit transparansinya.",
@@ -54,103 +57,196 @@ export function Slide03BlockchainVsCrypto() {
           {/* Diagram Canvas */}
           <div className="lg:col-span-8">
             <svg
-              viewBox="0 0 640 210"
+              viewBox="0 0 660 228"
               className="w-full h-auto"
               role="img"
-              aria-label="Diagram Analogi Jalan Tol: Blockchain sebagai jalan tol infrastruktur dan Crypto sebagai kendaraan serta tarif tol"
+              aria-label="Diagram Analogi Jalan Tol: Blockchain sebagai jalan tol, Crypto dan data aplikasi sebagai kendaraan yang melintas, serta Gas Fee sebagai gerbang tarif tol"
             >
               <defs>
-                <linearGradient id="roadDeck" x1="0" y1="0" x2="1" y2="0">
+                <linearGradient id="highwayDeck" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stopColor="#E0F2FE" />
-                  <stop offset="50%" stopColor="#BAE6FD" />
+                  <stop offset="50%" stopColor="#CBEAFE" />
                   <stop offset="100%" stopColor="#E0F2FE" />
                 </linearGradient>
-                <linearGradient id="vehicleGrad" x1="0" y1="0" x2="1" y2="1">
+                <linearGradient id="sedanBody" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#0284C7" />
                   <stop offset="100%" stopColor="#0EA5E9" />
                 </linearGradient>
+                <linearGradient id="pillarGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="100%" stopColor="#E0F2FE" />
+                </linearGradient>
               </defs>
 
-              {/* Highway Structural Pillars */}
-              {[95, 245, 395, 545].map((x) => (
+              {/* Soft sky horizon guide */}
+              <line
+                x1="20"
+                y1="202"
+                x2="640"
+                y2="202"
+                stroke="#BAE6FD"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+
+              {/* Viaduct Support Pillars (clear wide center bay for label) */}
+              {[72, 168, 492, 588].map((x) => (
                 <g key={x}>
                   <rect
-                    x={x - 9}
-                    y="138"
-                    width="18"
-                    height="50"
-                    rx="6"
-                    fill="rgba(255,255,255,0.75)"
+                    x={x - 10}
+                    y="164"
+                    width="20"
+                    height="38"
+                    rx="5"
+                    fill="url(#pillarGrad)"
                     stroke="#7DD3FC"
                     strokeWidth="1.5"
                   />
                   <line
                     x1={x}
-                    y1="145"
+                    y1="170"
                     x2={x}
-                    y2="181"
+                    y2="196"
                     stroke="#BAE6FD"
-                    strokeWidth="2"
+                    strokeWidth="1.8"
                   />
                 </g>
               ))}
 
-              {/* Main Highway Deck (Blockchain Infrastructure) */}
+              {/* Highway Elevated Roadway (Blockchain Infrastructure) */}
               <rect
-                x="18"
-                y="90"
-                width="604"
-                height="50"
-                rx="16"
-                fill="url(#roadDeck)"
+                x="16"
+                y="134"
+                width="628"
+                height="24"
+                rx="10"
+                fill="url(#highwayDeck)"
                 stroke="#0284C7"
                 strokeWidth="1.8"
               />
-              {/* Lane Dashed Line */}
+              {/* Structural bridge girder underside */}
+              <rect
+                x="24"
+                y="158"
+                width="612"
+                height="8"
+                rx="4"
+                fill="#FFFFFF"
+                stroke="#7DD3FC"
+                strokeWidth="1.3"
+              />
+              {/* Road lane dashed markings */}
               <line
-                x1="44"
-                y1="115"
-                x2="596"
-                y2="115"
+                x1="36"
+                y1="146"
+                x2="624"
+                y2="146"
                 stroke="#FFFFFF"
-                strokeWidth="2.5"
-                strokeDasharray="14 12"
+                strokeWidth="2.2"
+                strokeDasharray="12 10"
                 strokeLinecap="round"
               />
 
-              {/* Toll Gate Arch (Gas Fee / Network Validator Incentive) */}
+              {/* Subtle forward direction chevrons before toll gate */}
+              <g opacity="0.55" stroke="#0284C7" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M408 118 L415 124 L408 130" />
+                <path d="M420 118 L427 124 L420 130" />
+                <path d="M432 118 L439 124 L432 130" />
+              </g>
+
+              {/* Toll Gate Structure (Right Side: Gerbang Gas Fee) */}
               <g>
+                {/* Left canopy support post */}
                 <rect
-                  x="356"
-                  y="34"
-                  width="12"
-                  height="58"
+                  x="484"
+                  y="54"
+                  width="10"
+                  height="82"
                   rx="4"
                   fill="#FFFFFF"
                   stroke="#0284C7"
                   strokeWidth="1.5"
                 />
+                {/* Toll booth kiosk on right */}
                 <rect
-                  x="472"
-                  y="34"
-                  width="12"
-                  height="58"
-                  rx="4"
+                  x="556"
+                  y="74"
+                  width="54"
+                  height="62"
+                  rx="10"
                   fill="#FFFFFF"
+                  stroke="#0284C7"
+                  strokeWidth="1.6"
+                />
+                {/* Booth window */}
+                <rect
+                  x="564"
+                  y="84"
+                  width="38"
+                  height="22"
+                  rx="5"
+                  fill="#E0F2FE"
+                  stroke="#7DD3FC"
+                  strokeWidth="1.2"
+                />
+                {/* Booth counter label */}
+                <text
+                  x="583"
+                  y="124"
+                  textAnchor="middle"
+                  fill="#0284C7"
+                  fontSize="8.5"
+                  fontWeight="700"
+                  fontFamily="var(--font-jetbrains-mono), monospace"
+                >
+                  TARIF TOL
+                </text>
+
+                {/* Barrier Gate Box & Raised Striped Arm */}
+                <rect
+                  x="476"
+                  y="112"
+                  width="24"
+                  height="24"
+                  rx="6"
+                  fill="#E0F2FE"
                   stroke="#0284C7"
                   strokeWidth="1.5"
                 />
+                {/* Raised barrier arm */}
+                <line
+                  x1="494"
+                  y1="116"
+                  x2="540"
+                  y2="82"
+                  stroke="#0284C7"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="494"
+                  y1="116"
+                  x2="540"
+                  y2="82"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.5"
+                  strokeDasharray="6 6"
+                  strokeLinecap="round"
+                />
+                <circle cx="488" cy="120" r="3.5" fill="#0284C7" />
+
+                {/* Canopy roof sign */}
                 <rect
-                  x="344"
-                  y="20"
-                  width="152"
-                  height="26"
-                  rx="13"
+                  x="466"
+                  y="28"
+                  width="160"
+                  height="30"
+                  rx="15"
                   fill="#0F172A"
                 />
                 <text
-                  x="420"
-                  y="37"
+                  x="546"
+                  y="47"
                   textAnchor="middle"
                   fill="#FFFFFF"
                   fontSize="11"
@@ -161,32 +257,54 @@ export function Slide03BlockchainVsCrypto() {
                 </text>
               </g>
 
-              {/* Animated Vehicle 1 (Crypto Asset) */}
+              {/* Vehicle 1: Sleek Blue Sedan (Transaksi Crypto BTC / ETH) */}
               <motion.g
-                animate={{ x: [0, 26, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                animate={{ x: [0, 10, 0] }}
+                transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
               >
+                {/* Floating role tag */}
                 <rect
-                  x="92"
-                  y="72"
-                  width="96"
-                  height="34"
-                  rx="12"
-                  fill="url(#vehicleGrad)"
+                  x="56"
+                  y="46"
+                  width="94"
+                  height="20"
+                  rx="10"
+                  fill="rgba(224,242,254,0.92)"
+                  stroke="#7DD3FC"
+                  strokeWidth="1"
                 />
-                <rect
-                  x="108"
-                  y="60"
-                  width="54"
-                  height="16"
-                  rx="7"
-                  fill="#38BDF8"
-                />
-                <circle cx="114" cy="106" r="8" fill="#0F172A" stroke="#FFFFFF" strokeWidth="2.5" />
-                <circle cx="166" cy="106" r="8" fill="#0F172A" stroke="#FFFFFF" strokeWidth="2.5" />
                 <text
-                  x="140"
-                  y="92"
+                  x="103"
+                  y="59.5"
+                  textAnchor="middle"
+                  fill="#0284C7"
+                  fontSize="9"
+                  fontWeight="700"
+                  fontFamily="var(--font-jetbrains-mono), monospace"
+                >
+                  KOIN KRIPTO
+                </text>
+
+                {/* Car body silhouette facing right */}
+                <path
+                  d="M42 128 C42 114, 48 106, 62 104 L76 86 C82 79, 90 76, 102 76 L128 76 C138 76, 146 81, 152 92 L160 104 L172 106 C181 108, 186 114, 186 123 L186 128 C186 133, 182 136, 176 136 L50 136 C45 136, 42 133, 42 128 Z"
+                  fill="url(#sedanBody)"
+                />
+                {/* Rear + front windows */}
+                <path
+                  d="M81 102 L90 85 C93 82, 97 81, 103 81 L114 81 L114 102 Z"
+                  fill="rgba(255,255,255,0.88)"
+                />
+                <path
+                  d="M119 81 L127 81 C134 81, 139 84, 144 92 L150 102 L119 102 Z"
+                  fill="rgba(255,255,255,0.88)"
+                />
+                {/* Headlight */}
+                <rect x="179" y="114" width="6" height="6" rx="2.5" fill="#E0F2FE" />
+                {/* Door label */}
+                <text
+                  x="114"
+                  y="123"
                   textAnchor="middle"
                   fill="#FFFFFF"
                   fontSize="10"
@@ -195,59 +313,129 @@ export function Slide03BlockchainVsCrypto() {
                 >
                   BTC / ETH
                 </text>
+                {/* Wheels resting cleanly on road surface (y=136..145) */}
+                <circle cx="74" cy="136" r="10.5" fill="#0F172A" stroke="#FFFFFF" strokeWidth="2.5" />
+                <circle cx="74" cy="136" r="3.5" fill="#BAE6FD" />
+                <circle cx="154" cy="136" r="10.5" fill="#0F172A" stroke="#FFFFFF" strokeWidth="2.5" />
+                <circle cx="154" cy="136" r="3.5" fill="#BAE6FD" />
               </motion.g>
 
-              {/* Vehicle 2 (Smart Contract / App Payload) */}
+              {/* Vehicle 2: Crisp White Cargo Van (Non-Coin Data synced with active pill) */}
               <motion.g
-                animate={{ x: [0, 18, 0] }}
-                transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+                animate={{ x: [0, 12, 0] }}
+                transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
               >
+                {/* Floating role tag */}
                 <rect
-                  x="220"
+                  x="246"
+                  y="46"
+                  width="116"
+                  height="20"
+                  rx="10"
+                  fill="rgba(255,255,255,0.94)"
+                  stroke="#BAE6FD"
+                  strokeWidth="1"
+                />
+                <text
+                  x="304"
+                  y="59.5"
+                  textAnchor="middle"
+                  fill="#475569"
+                  fontSize="9"
+                  fontWeight="700"
+                  fontFamily="var(--font-jetbrains-mono), monospace"
+                >
+                  DATA NON-KOIN
+                </text>
+
+                {/* Cargo Box */}
+                <rect
+                  x="222"
                   y="76"
-                  width="104"
-                  height="30"
+                  width="112"
+                  height="60"
                   rx="10"
                   fill="#FFFFFF"
                   stroke="#0284C7"
                   strokeWidth="1.8"
                 />
-                <circle cx="242" cy="106" r="7" fill="#0284C7" stroke="#FFFFFF" strokeWidth="2" />
-                <circle cx="302" cy="106" r="7" fill="#0284C7" stroke="#FFFFFF" strokeWidth="2" />
+                {/* Subtle cargo accent stripe */}
+                <rect
+                  x="224"
+                  y="78"
+                  width="108"
+                  height="11"
+                  rx="6"
+                  fill="#E0F2FE"
+                />
+                {/* Front Truck Cabin */}
+                <path
+                  d="M334 90 L358 90 C365 90, 370 94, 374 103 L382 114 C384 117, 385 120, 385 125 L385 130 C385 134, 382 136, 378 136 L334 136 Z"
+                  fill="#F0F9FF"
+                  stroke="#0284C7"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+                {/* Cabin Windshield */}
+                <path
+                  d="M342 96 L357 96 C362 96, 366 99, 369 106 L373 113 L342 113 Z"
+                  fill="#BAE6FD"
+                />
+                {/* Headlight */}
+                <rect x="378" y="121" width="6" height="5" rx="2" fill="#0EA5E9" />
+
+                {/* Dynamic Cargo Text synced to active button below */}
                 <text
-                  x="272"
-                  y="95"
+                  x="278"
+                  y="112"
                   textAnchor="middle"
                   fill="#0F172A"
-                  fontSize="9"
-                  fontWeight="700"
+                  fontSize="10.5"
+                  fontWeight="800"
                   fontFamily="var(--font-jetbrains-mono), monospace"
                 >
-                  DATA APLIKASI
+                  {current.cargoLabel}
                 </text>
+                <text
+                  x="278"
+                  y="125"
+                  textAnchor="middle"
+                  fill="#0284C7"
+                  fontSize="8"
+                  fontWeight="600"
+                  fontFamily="var(--font-jetbrains-mono), monospace"
+                >
+                  TERCATAT AMAN
+                </text>
+
+                {/* Van Wheels resting cleanly on road surface */}
+                <circle cx="258" cy="136" r="10.5" fill="#0F172A" stroke="#FFFFFF" strokeWidth="2.5" />
+                <circle cx="258" cy="136" r="3.5" fill="#7DD3FC" />
+                <circle cx="358" cy="136" r="10.5" fill="#0F172A" stroke="#FFFFFF" strokeWidth="2.5" />
+                <circle cx="358" cy="136" r="3.5" fill="#7DD3FC" />
               </motion.g>
 
-              {/* Infrastructure Label Bottom */}
+              {/* Infrastructure Label Centered Cleanly Between Bridge Piers */}
               <rect
-                x="148"
-                y="156"
-                width="344"
+                x="196"
+                y="176"
+                width="268"
                 height="28"
                 rx="14"
-                fill="rgba(255,255,255,0.9)"
-                stroke="#BAE6FD"
-                strokeWidth="1.2"
+                fill="rgba(255,255,255,0.96)"
+                stroke="#7DD3FC"
+                strokeWidth="1.4"
               />
               <text
-                x="320"
-                y="174"
+                x="330"
+                y="194"
                 textAnchor="middle"
                 fill="#0284C7"
                 fontSize="11"
                 fontWeight="700"
                 fontFamily="var(--font-jetbrains-mono), monospace"
               >
-                BLOCKCHAIN: INFRASTRUKTUR JALAN TOL (24/7)
+                BLOCKCHAIN: JALAN TOL (24/7)
               </text>
             </svg>
           </div>
@@ -327,7 +515,7 @@ export function Slide03BlockchainVsCrypto() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: 0.16 }}
               className="text-[14.5px] text-[#0F172A] leading-snug"
             >
               {current.detail}
