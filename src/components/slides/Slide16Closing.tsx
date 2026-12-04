@@ -143,22 +143,35 @@ export function Slide16Closing({ onRestart }: Slide16ClosingProps) {
                 Solidity 101 via Remix IDE
               </h3>
 
-              <p className="text-[14.5px] sm:text-[15px] text-[#0F172A] leading-relaxed font-medium">
-                Minggu depan kita mengubah materi algoritma dasar (
-                <code className="font-mono text-[13px] bg-white/80 px-1.5 py-0.5 rounded text-[#0284C7]">
+              <p className="text-[14.5px] text-[#0F172A] leading-relaxed font-medium">
+                Minggu depan kita ubah algoritma dasar (
+                <code className="font-mono text-[12.5px] bg-white/80 px-1.5 py-0.5 rounded text-[#0284C7]">
                   variabel
                 </code>
                 ,{" "}
-                <code className="font-mono text-[13px] bg-white/80 px-1.5 py-0.5 rounded text-[#0284C7]">
+                <code className="font-mono text-[12.5px] bg-white/80 px-1.5 py-0.5 rounded text-[#0284C7]">
                   if-else
                 </code>
                 ,{" "}
-                <code className="font-mono text-[13px] bg-white/80 px-1.5 py-0.5 rounded text-[#0284C7]">
+                <code className="font-mono text-[12.5px] bg-white/80 px-1.5 py-0.5 rounded text-[#0284C7]">
                   fungsi
                 </code>
-                ) menjadi Smart Contract pertama langsung di browser lewat{" "}
-                <strong>Remix IDE</strong>.
+                ) jadi Smart Contract langsung di browser pakai{" "}
+                <strong className="whitespace-nowrap">Remix IDE</strong>.
               </p>
+
+              {/* Relatable Semester-1 Solidity Preview */}
+              <div className="mt-3.5 rounded-[14px] bg-white/75 border border-white px-3.5 py-2.5 font-mono text-[11.5px] text-[#0F172A] leading-relaxed">
+                <div>
+                  <span className="text-[#0284C7] font-bold">uint</span>{" "}
+                  saldoKas = <span className="text-[#059669] font-bold">50000</span>;
+                </div>
+                <div>
+                  <span className="text-[#0284C7] font-bold">function</span>{" "}
+                  catatBayar(<span className="text-[#0284C7]">uint</span> nominal){" "}
+                  {"{ "}saldoKas += nominal;{" }"}
+                </div>
+              </div>
             </div>
 
             <div className="mt-4 pt-3.5 border-t border-[#0284C7]/20 flex items-center justify-between">

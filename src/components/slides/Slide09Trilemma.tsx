@@ -95,7 +95,7 @@ export function Slide09Trilemma() {
             >
               {/* Soft interior triangle fill */}
               <polygon
-                points="210,36 74,204 346,204"
+                points="210,42 74,204 346,204"
                 fill="rgba(224, 242, 254, 0.48)"
                 stroke="rgba(2, 132, 199, 0.22)"
                 strokeWidth="1.5"
@@ -104,7 +104,7 @@ export function Slide09Trilemma() {
               {/* Left Edge: Desentralisasi <-> Keamanan */}
               <line
                 x1="210"
-                y1="36"
+                y1="42"
                 x2="74"
                 y2="204"
                 stroke={current.edge === "left" ? "#0284C7" : "#CBD5E1"}
@@ -126,7 +126,7 @@ export function Slide09Trilemma() {
               {/* Right Edge: Desentralisasi <-> Skalabilitas */}
               <line
                 x1="210"
-                y1="36"
+                y1="42"
                 x2="346"
                 y2="204"
                 stroke={current.edge === "right" ? "#0284C7" : "#CBD5E1"}
@@ -137,7 +137,7 @@ export function Slide09Trilemma() {
               {/* Center label */}
               <text
                 x="210"
-                y="142"
+                y="144"
                 textAnchor="middle"
                 fill="#475569"
                 fontSize="11"
@@ -148,7 +148,7 @@ export function Slide09Trilemma() {
               </text>
               <text
                 x="210"
-                y="160"
+                y="162"
                 textAnchor="middle"
                 fill="#0284C7"
                 fontSize="10"
@@ -162,8 +162,8 @@ export function Slide09Trilemma() {
               <g>
                 <circle
                   cx="210"
-                  cy="36"
-                  r="11"
+                  cy="42"
+                  r="10.5"
                   fill={isTopActive ? "#0284C7" : "#FFFFFF"}
                   stroke={isTopActive ? "#0284C7" : "#E11D48"}
                   strokeWidth="2.5"

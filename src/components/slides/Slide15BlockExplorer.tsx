@@ -77,9 +77,8 @@ const RECEIPT_FIELDS = [
 ] as const;
 
 export function Slide15BlockExplorer() {
-  const [selectedId, setSelectedId] = useState<string>(RECEIPT_FIELDS[0].id);
-  const activeField =
-    RECEIPT_FIELDS.find((f) => f.id === selectedId) ?? RECEIPT_FIELDS[0];
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const activeField = RECEIPT_FIELDS[selectedIndex];
   const ActiveIcon = activeField.icon;
 
   return (
@@ -117,13 +116,13 @@ export function Slide15BlockExplorer() {
 
           {/* Clickable Receipt Rows */}
           <div className="p-3 sm:p-4 space-y-2 flex-1">
-            {RECEIPT_FIELDS.map((field) => {
-              const isSelected = field.id === selectedId;
+            {RECEIPT_FIELDS.map((field, idx) => {
+              const isSelected = idx === selectedIndex;
               return (
                 <motion.button
                   key={field.id}
                   type="button"
-                  onClick={() => setSelectedId(field.id)}
+                  onClick={() => setSelectedIndex(idx)}
                   whileTap={{ scale: 0.99 }}
                   transition={AGAR_SPRING}
                   className={`w-full text-left rounded-[18px] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 transition-all cursor-pointer ${
@@ -186,7 +185,8 @@ export function Slide15BlockExplorer() {
                 </div>
 
                 <span className="font-mono text-xs text-[#475569] block mb-1">
-                  Kolom Terpilih: {activeField.label}
+                  Kolom {selectedIndex + 1} dari {RECEIPT_FIELDS.length}:{" "}
+                  {activeField.label}
                 </span>
 
                 <h3 className="text-[22px] sm:text-[24px] font-extrabold text-[#0F172A] tracking-tight leading-snug mb-3">
@@ -198,13 +198,26 @@ export function Slide15BlockExplorer() {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#0F172A]/[0.08]">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0284C7] block mb-1">
-                  Kaitannya dengan Analogi Tadi
-                </span>
-                <p className="text-[14px] text-[#475569] font-medium leading-relaxed">
-                  {activeField.analogyLink}
-                </p>
+              <div className="mt-6 pt-4 border-t border-[#0F172A]/[0.08] flex items-end justify-between gap-3">
+                <div>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0284C7] block mb-1">
+                    Kaitannya dengan Analogi Tadi
+                  </span>
+                  <p className="text-[14px] text-[#475569] font-medium leading-relaxed">
+                    {activeField.analogyLink}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedIndex((prev) => (prev + 1) % RECEIPT_FIELDS.length)
+                  }
+                  className="shrink-0 inline-flex items-center gap-1 font-mono text-xs font-bold text-[#0284C7] hover:text-[#0369A1] bg-[#E0F2FE]/80 px-3 py-1.5 rounded-full cursor-pointer"
+                >
+                  <span>Next</span>
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </button>
               </div>
             </motion.div>
           </AnimatePresence>

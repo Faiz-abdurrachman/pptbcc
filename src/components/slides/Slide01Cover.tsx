@@ -93,7 +93,7 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
                   Babak 2 (40m)
                 </p>
                 <p className="text-[13px] font-bold text-[#0F172A]">
-                  Mesin &amp; Live Demo
+                  Mesin &amp; Demo
                 </p>
               </div>
             </div>

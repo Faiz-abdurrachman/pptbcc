@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import {
   TrendingUp,
   Code2,
-  ArrowLeftRight,
+  Target,
   MessageCircleQuestion,
 } from "lucide-react";
 import { SlideHeader } from "@/components/deck/GlassSurface";
@@ -19,8 +19,8 @@ export function Slide02IceBreaking() {
         title={
           <>
             Efek Timothy Ronald:{" "}
-            <span className="text-[#0284C7]">Trader</span> vs.{" "}
-            <span className="text-[#0F172A]">Builder</span>
+            <span className="text-[#475569]">Trader</span> vs.{" "}
+            <span className="text-[#0284C7]">Builder</span>
           </>
         }
       />
@@ -95,21 +95,9 @@ export function Slide02IceBreaking() {
           initial="hidden"
           animate="visible"
           variants={FADE_UP_ITEM}
-          className="lg:col-span-7 liquid-glass-azure rounded-[28px] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden"
+          className="lg:col-span-7 liquid-glass-azure rounded-[28px] p-6 sm:p-7 flex flex-col justify-between"
         >
-          {/* Decorative geometric blueprint watermark */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 220 140"
-            className="hidden sm:block pointer-events-none absolute -right-6 -bottom-6 w-52 h-36 opacity-[0.22]"
-            fill="none"
-          >
-            <circle cx="150" cy="80" r="56" stroke="#0284C7" strokeWidth="1.2" strokeDasharray="4 4" />
-            <circle cx="150" cy="80" r="34" stroke="#0284C7" strokeWidth="1.2" />
-            <path d="M94 80 H206 M150 24 V136" stroke="#0284C7" strokeWidth="1" />
-          </svg>
-
-          <div className="relative z-10">
+          <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-white bg-[#0284C7] px-3 py-1 rounded-full">
                 Posisi Informatika
@@ -143,7 +131,7 @@ export function Slide02IceBreaking() {
             </ul>
           </div>
 
-          <div className="relative z-10 mt-6 pt-4 border-t border-[#0284C7]/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div className="mt-6 pt-4 border-t border-[#0284C7]/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0284C7] block">
                 Analogi
@@ -152,8 +140,8 @@ export function Slide02IceBreaking() {
                 Software Engineer yang membangun aplikasi Gojek-nya
               </p>
             </div>
-            <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#0284C7] bg-white/75 px-3 py-1.5 rounded-full border border-white self-start sm:self-auto">
-              <ArrowLeftRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#0284C7] bg-white/85 px-3 py-1.5 rounded-full border border-white self-start sm:self-auto shrink-0">
+              <Target className="w-3.5 h-3.5" strokeWidth={1.6} />
               <span>Fokus Study Jam</span>
             </div>
           </div>

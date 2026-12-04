@@ -11,6 +11,7 @@ import {
   Quote,
   Wrench,
   BookOpen,
+  ArrowRight,
 } from "lucide-react";
 import { SlideHeader } from "@/components/deck/GlassSurface";
 import { AGAR_SPRING, FADE_UP_ITEM } from "@/lib/motion";
@@ -88,9 +89,126 @@ const CONCEPTS = [
   },
 ] as const;
 
+type ConceptId = (typeof CONCEPTS)[number]["id"];
+
+function AnalogyVisual({ id }: { id: ConceptId }) {
+  if (id === "hashing") {
+    return (
+      <svg viewBox="0 0 360 76" className="w-full h-auto" aria-hidden="true">
+        <rect x="8" y="14" width="94" height="48" rx="12" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="1.5" />
+        <text x="55" y="34" textAnchor="middle" fill="#0F172A" fontSize="9.5" fontWeight="700" fontFamily="var(--font-jetbrains-mono), monospace">INPUT BEBAS</text>
+        <text x="55" y="49" textAnchor="middle" fill="#475569" fontSize="8.5" fontFamily="var(--font-plus-jakarta), sans-serif">1 potong / 1 karung</text>
+        <path d="M108 38 H134 M128 33 L134 38 L128 43" stroke="#0284C7" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="140" y="10" width="76" height="56" rx="14" fill="#0284C7" />
+        <text x="178" y="35" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="700" fontFamily="var(--font-jetbrains-mono), monospace">BLENDER</text>
+        <text x="178" y="50" textAnchor="middle" fill="#BAE6FD" fontSize="8" fontWeight="600" fontFamily="var(--font-jetbrains-mono), monospace">1 ARAH</text>
+        <path d="M222 38 H248 M242 33 L248 38 L242 43" stroke="#0284C7" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="254" y="14" width="98" height="48" rx="12" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.5" />
+        <text x="303" y="34" textAnchor="middle" fill="#0284C7" fontSize="9.5" fontWeight="800" fontFamily="var(--font-jetbrains-mono), monospace">1 GELAS JUS</text>
+        <text x="303" y="49" textAnchor="middle" fill="#0F172A" fontSize="8.5" fontFamily="var(--font-plus-jakarta), sans-serif">Ukuran tetap 64 char</text>
+      </svg>
+    );
+  }
+
+  if (id === "node") {
+    return (
+      <svg viewBox="0 0 360 76" className="w-full h-auto" aria-hidden="true">
+        {[
+          { x: 14, label: "Kas #1", ok: true },
+          { x: 84, label: "Kas #2", ok: true },
+          { x: 154, label: "Diedit!", ok: false },
+          { x: 224, label: "Kas #4", ok: true },
+          { x: 294, label: "Kas #50", ok: true },
+        ].map((b) => (
+          <g key={b.label}>
+            <rect
+              x={b.x}
+              y="14"
+              width="58"
+              height="48"
+              rx="11"
+              fill={b.ok ? "#ECFDF5" : "#FFF1F2"}
+              stroke={b.ok ? "#059669" : "#E11D48"}
+              strokeWidth="1.5"
+            />
+            <text
+              x={b.x + 29}
+              y="35"
+              textAnchor="middle"
+              fill={b.ok ? "#059669" : "#E11D48"}
+              fontSize="9"
+              fontWeight="800"
+              fontFamily="var(--font-jetbrains-mono), monospace"
+            >
+              {b.label}
+            </text>
+            <text
+              x={b.x + 29}
+              y="50"
+              textAnchor="middle"
+              fill="#475569"
+              fontSize="8"
+              fontWeight="700"
+              fontFamily="var(--font-jetbrains-mono), monospace"
+            >
+              {b.ok ? "SAMA" : "DITOLAK"}
+            </text>
+          </g>
+        ))}
+      </svg>
+    );
+  }
+
+  if (id === "pow") {
+    return (
+      <svg viewBox="0 0 360 76" className="w-full h-auto" aria-hidden="true">
+        <rect x="8" y="14" width="110" height="48" rx="12" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="1.5" />
+        <text x="63" y="34" textAnchor="middle" fill="#0F172A" fontSize="9.5" fontWeight="700" fontFamily="var(--font-jetbrains-mono), monospace">TEBAK ANGKA</text>
+        <text x="63" y="49" textAnchor="middle" fill="#475569" fontSize="8.5" fontFamily="var(--font-plus-jakarta), sans-serif">Adu cepat komputasi</text>
+        <path d="M124 38 H148 M142 33 L148 38 L142 43" stroke="#0284C7" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="154" y="14" width="90" height="48" rx="12" fill="#0284C7" />
+        <text x="199" y="34" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="800" fontFamily="var(--font-jetbrains-mono), monospace">KETEMU!</text>
+        <text x="199" y="49" textAnchor="middle" fill="#BAE6FD" fontSize="8.5" fontFamily="var(--font-plus-jakarta), sans-serif">Tulis blok baru</text>
+        <path d="M250 38 H274 M268 33 L274 38 L268 43" stroke="#059669" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="280" y="14" width="72" height="48" rx="12" fill="#ECFDF5" stroke="#059669" strokeWidth="1.5" />
+        <text x="316" y="34" textAnchor="middle" fill="#059669" fontSize="9.5" fontWeight="800" fontFamily="var(--font-jetbrains-mono), monospace">CEK 2 DET</text>
+        <text x="316" y="49" textAnchor="middle" fill="#0F172A" fontSize="8" fontFamily="var(--font-plus-jakarta), sans-serif">Semua setuju</text>
+      </svg>
+    );
+  }
+
+  if (id === "pos") {
+    return (
+      <svg viewBox="0 0 360 76" className="w-full h-auto" aria-hidden="true">
+        <rect x="8" y="14" width="114" height="48" rx="12" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.5" />
+        <text x="65" y="34" textAnchor="middle" fill="#0284C7" fontSize="9.5" fontWeight="800" fontFamily="var(--font-jetbrains-mono), monospace">SETOR JAMINAN</text>
+        <text x="65" y="49" textAnchor="middle" fill="#0F172A" fontSize="8.5" fontFamily="var(--font-plus-jakarta), sans-serif">KTM + Aset Staking</text>
+        <path d="M128 38 H152" stroke="#0284C7" strokeWidth="1.6" />
+        <path d="M152 24 H168 M152 52 H168 M152 24 V52" stroke="#0284C7" strokeWidth="1.6" fill="none" />
+        <rect x="172" y="10" width="180" height="24" rx="9" fill="#ECFDF5" stroke="#059669" strokeWidth="1.4" />
+        <text x="262" y="25.5" textAnchor="middle" fill="#059669" fontSize="9" fontWeight="800" fontFamily="var(--font-jetbrains-mono), monospace">JUJUR -&gt; DAPAT HONOR</text>
+        <rect x="172" y="42" width="180" height="24" rx="9" fill="#FFF1F2" stroke="#E11D48" strokeWidth="1.4" />
+        <text x="262" y="57.5" textAnchor="middle" fill="#E11D48" fontSize="9" fontWeight="800" fontFamily="var(--font-jetbrains-mono), monospace">CURANG -&gt; SITA (SLASHING)</text>
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 360 76" className="w-full h-auto" aria-hidden="true">
+      <rect x="8" y="14" width="154" height="48" rx="12" fill="#ECFDF5" stroke="#059669" strokeWidth="1.4" />
+      <text x="85" y="33" textAnchor="middle" fill="#059669" fontSize="9.5" fontWeight="800" fontFamily="var(--font-jetbrains-mono), monospace">SEPI &amp; RINGAN</text>
+      <text x="85" y="49" textAnchor="middle" fill="#0F172A" fontSize="8.5" fontFamily="var(--font-plus-jakarta), sans-serif">Kirim data kecil = Gas murah</text>
+      <text x="180" y="42" textAnchor="middle" fill="#64748B" fontSize="9.5" fontWeight="800" fontFamily="var(--font-jetbrains-mono), monospace">VS</text>
+      <rect x="198" y="14" width="154" height="48" rx="12" fill="#FFF1F2" stroke="#E11D48" strokeWidth="1.4" />
+      <text x="275" y="33" textAnchor="middle" fill="#E11D48" fontSize="9.5" fontWeight="800" fontFamily="var(--font-jetbrains-mono), monospace">RAMAI &amp; BERAT</text>
+      <text x="275" y="49" textAnchor="middle" fill="#0F172A" fontSize="8.5" fontFamily="var(--font-plus-jakarta), sans-serif">Jam padat / kode berat = Naik</text>
+    </svg>
+  );
+}
+
 export function Slide10UnderTheHoodMap() {
-  const [activeId, setActiveId] = useState<string>(CONCEPTS[0].id);
-  const current = CONCEPTS.find((c) => c.id === activeId) ?? CONCEPTS[0];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = CONCEPTS[activeIndex];
   const ActiveIcon = current.icon;
 
   return (
@@ -98,7 +216,21 @@ export function Slide10UnderTheHoodMap() {
       <SlideHeader
         eyebrow="Under the Hood"
         title="Peta 5 Konsep Inti Mesin Blockchain"
-        subtitle="Klik tiap konsep untuk membandingkan analogi kampus dengan fakta teknisnya."
+        subtitle="Klik berurutan dari 01 sampai 05 untuk melihat analogi kampus dan fakta teknisnya."
+        rightSlot={
+          <button
+            type="button"
+            onClick={() => setActiveIndex((prev) => (prev + 1) % CONCEPTS.length)}
+            className="liquid-pill rounded-full px-3.5 py-2 font-mono text-xs font-bold text-[#0284C7] hover:border-[#7DD3FC] inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>
+              {activeIndex < CONCEPTS.length - 1
+                ? `Lanjut 0${activeIndex + 2}`
+                : "Ulang 01"}
+            </span>
+            <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+          </button>
+        }
       />
 
       {/* Interactive 5-Concept Pill Selector */}
@@ -113,14 +245,14 @@ export function Slide10UnderTheHoodMap() {
       >
         {CONCEPTS.map((item, idx) => {
           const Icon = item.icon;
-          const isSelected = item.id === activeId;
+          const isSelected = idx === activeIndex;
           return (
             <motion.button
               key={item.id}
               type="button"
               role="tab"
               aria-selected={isSelected}
-              onClick={() => setActiveId(item.id)}
+              onClick={() => setActiveIndex(idx)}
               whileTap={{ scale: 0.97 }}
               transition={AGAR_SPRING}
               className={`relative rounded-full px-4 py-2 text-[13.5px] sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors ${
@@ -154,18 +286,17 @@ export function Slide10UnderTheHoodMap() {
       <AnimatePresence mode="wait">
         <motion.div
           key={current.id}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={AGAR_SPRING}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0, transition: AGAR_SPRING }}
+          exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
           className="space-y-4"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* Analogy Side */}
-            <div className="liquid-glass rounded-[26px] p-6 flex flex-col justify-between">
+            {/* Analogy Side with Visual Diagram */}
+            <div className="liquid-glass rounded-[26px] p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#475569] bg-white/80 border border-white px-3 py-1 rounded-full">
+                <div className="flex items-center justify-between gap-2 mb-3.5">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#475569] bg-white/80 border border-white px-3 py-1 rounded-full">
                     <BookOpen className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={1.5} />
                     Analogi Anak Kuliah
                   </span>
@@ -174,21 +305,25 @@ export function Slide10UnderTheHoodMap() {
                   </div>
                 </div>
 
-                <h3 className="text-xl sm:text-[23px] font-extrabold text-[#0F172A] tracking-tight mb-3">
+                <h3 className="text-xl sm:text-[22px] font-extrabold text-[#0F172A] tracking-tight mb-2.5">
                   {current.analogyTitle}
                 </h3>
 
-                <p className="text-[15px] sm:text-[15.5px] text-[#475569] leading-relaxed">
+                <p className="text-[14.5px] sm:text-[15px] text-[#475569] leading-relaxed">
                   {current.analogyText}
                 </p>
+              </div>
+
+              <div className="rounded-[18px] bg-white/65 border border-white p-2.5">
+                <AnalogyVisual id={current.id} />
               </div>
             </div>
 
             {/* Technical Fact Side */}
-            <div className="liquid-glass-azure rounded-[26px] p-6 flex flex-col justify-between">
+            <div className="liquid-glass-azure rounded-[26px] p-5 sm:p-6 flex flex-col justify-between">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white bg-[#0284C7] px-3 py-1 rounded-full">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-white bg-[#0284C7] px-3 py-1 rounded-full">
                     <Wrench className="w-3.5 h-3.5" strokeWidth={1.5} />
                     Fakta Teknis
                   </span>
@@ -204,7 +339,7 @@ export function Slide10UnderTheHoodMap() {
                   </div>
                 </div>
 
-                <h3 className="text-xl sm:text-[23px] font-extrabold text-[#0F172A] tracking-tight mb-3">
+                <h3 className="text-xl sm:text-[22px] font-extrabold text-[#0F172A] tracking-tight mb-2.5">
                   {current.techTitle}
                 </h3>
 
@@ -212,18 +347,18 @@ export function Slide10UnderTheHoodMap() {
                   {current.techText}
                 </p>
               </div>
-            </div>
-          </div>
 
-          {/* Mentor Pegangan Quote */}
-          <div className="liquid-glass-elevated rounded-[20px] px-5 py-3.5 flex items-start sm:items-center gap-3.5">
-            <Quote
-              className="w-5 h-5 text-[#0284C7] shrink-0 mt-0.5 sm:mt-0"
-              strokeWidth={1.5}
-            />
-            <p className="text-[15px] italic font-semibold text-[#0F172A] leading-snug">
-              &ldquo;{current.quote}&rdquo;
-            </p>
+              {/* Mentor Quote embedded cleanly for tighter vertical visual balance */}
+              <div className="mt-5 pt-4 border-t border-[#0284C7]/20 flex items-start gap-2.5">
+                <Quote
+                  className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5"
+                  strokeWidth={1.6}
+                />
+                <p className="text-[14px] italic font-semibold text-[#0F172A] leading-relaxed">
+                  &ldquo;{current.quote}&rdquo;
+                </p>
+              </div>
+            </div>
           </div>
         </motion.div>
       </AnimatePresence>

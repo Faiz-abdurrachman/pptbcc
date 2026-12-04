@@ -11,6 +11,7 @@ import {
   Send,
   EyeOff,
   Share2,
+  ArrowRight,
 } from "lucide-react";
 import { SlideHeader } from "@/components/deck/GlassSurface";
 import { FADE_UP_ITEM } from "@/lib/motion";
@@ -150,25 +151,33 @@ export function Slide14WalletSecurity() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {SETUP_STEPS.map((step) => {
+          {SETUP_STEPS.map((step, idx) => {
             const Icon = step.icon;
             return (
-              <div
-                key={step.num}
-                className="liquid-glass-subtle rounded-[18px] p-3.5 flex flex-col gap-1.5"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-extrabold text-[#0284C7]">
-                    STEP {step.num}
-                  </span>
-                  <Icon className="w-4 h-4 text-[#0284C7]" strokeWidth={1.5} />
+              <div key={step.num} className="relative flex items-stretch">
+                <div className="flex-1 liquid-glass-subtle rounded-[18px] p-3.5 flex flex-col gap-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-extrabold text-[#0284C7]">
+                      STEP {step.num}
+                    </span>
+                    <Icon className="w-4 h-4 text-[#0284C7]" strokeWidth={1.5} />
+                  </div>
+                  <h4 className="text-[14.5px] font-bold text-[#0F172A] leading-snug">
+                    {step.title}
+                  </h4>
+                  <p className="text-[13px] text-[#475569] leading-snug">
+                    {step.detail}
+                  </p>
                 </div>
-                <h4 className="text-[14.5px] font-bold text-[#0F172A] leading-snug">
-                  {step.title}
-                </h4>
-                <p className="text-[13px] text-[#475569] leading-snug">
-                  {step.detail}
-                </p>
+
+                {idx < SETUP_STEPS.length - 1 && (
+                  <div
+                    aria-hidden="true"
+                    className="hidden lg:flex items-center justify-center -mr-2.5 ml-0.5 z-10 text-[#0284C7]/60"
+                  >
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+                  </div>
+                )}
               </div>
             );
           })}

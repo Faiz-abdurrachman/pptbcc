@@ -136,7 +136,7 @@ export function Slide08HukumEtikaLegalitas() {
               </p>
             </div>
 
-            <div className="liquid-glass-subtle rounded-[18px] p-3.5 flex items-start gap-3 border border-[#FDA4AF]/60">
+            <div className="liquid-glass-coral rounded-[18px] p-3.5 flex items-start gap-3">
               <span className="font-mono text-xs font-extrabold text-white bg-[#E11D48] px-2.5 py-1 rounded-lg shrink-0">
                 BI
               </span>
