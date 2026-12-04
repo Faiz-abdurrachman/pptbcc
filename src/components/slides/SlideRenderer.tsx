@@ -14,6 +14,7 @@ import { Slide10UnderTheHoodMap } from "./Slide10UnderTheHoodMap";
 import { Slide11LiveHashing } from "./Slide11LiveHashing";
 import { Slide12PowVsPos } from "./Slide12PowVsPos";
 import { Slide13LiveDemoBridge } from "./Slide13LiveDemoBridge";
+import { Slide14WalletAndGlossary } from "./Slide14WalletAndGlossary";
 import { Slide14WalletSecurity } from "./Slide14WalletSecurity";
 import { Slide15BlockExplorer } from "./Slide15BlockExplorer";
 import { Slide16Closing } from "./Slide16Closing";
@@ -53,10 +54,12 @@ export function SlideRenderer({ index, onNext, onRestart }: SlideRendererProps) 
     case 12:
       return <Slide13LiveDemoBridge />;
     case 13:
-      return <Slide14WalletSecurity />;
+      return <Slide14WalletAndGlossary />;
     case 14:
-      return <Slide15BlockExplorer />;
+      return <Slide14WalletSecurity />;
     case 15:
+      return <Slide15BlockExplorer />;
+    case 16:
       return <Slide16Closing onRestart={onRestart} />;
     default:
       return <Slide01Cover onStart={onNext} />;

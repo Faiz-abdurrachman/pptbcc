@@ -6,12 +6,12 @@ Dibangun menggunakan **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**,
 
 ## Fitur Utama
 
-- **16 Slide Interaktif Beragam Tata Letak Editorial** sesuai kurikulum `blueprint-day1.md` (120 menit).
+- **17 Slide Interaktif Beragam Tata Letak Editorial** sesuai kurikulum `blueprint-day1.md` (120 menit), termasuk pengenalan Web3 Wallet dan Kamus Istilah Praktek sebelum sesi MetaMask.
 - **Live SHA-256 Playground** (Slide 11) menggunakan Web Crypto API (`crypto.subtle.digest`) secara langsung di browser dengan visual diff karakter dan persentase *Avalanche Effect*.
-- **Inspektor Block Explorer Interaktif** (Slide 15) yang menghubungkan setiap kolom struk transaksi Sepolia/Basescan ke teori Day 1.
-- **Sakelar Perbandingan Database vs. Blockchain** (Slide 6), **Segitiga Blockchain Trilemma Interaktif** (Slide 9), **5 Konsep Inti Analogi Kampus** (Slide 10), dan **Pratinjau Efek Domino** (Slide 13).
+- **Inspektor Block Explorer Interaktif** (Slide 16) yang menghubungkan setiap kolom struk transaksi Sepolia/Basescan ke teori Day 1.
+- **Sakelar Perbandingan Database vs. Blockchain** (Slide 6), **Segitiga Blockchain Trilemma Interaktif** (Slide 9), **5 Konsep Inti Analogi Kampus** (Slide 10), **Pratinjau Efek Domino** (Slide 13), dan **Kamus Istilah Web3** (Slide 14).
 - **Mentor Speaker Notes Drawer (`N`)** berisi naskah pegangan mentor, alokasi waktu, target pemahaman, dan tips panggung lengkap untuk setiap slide.
-- **Ikhtisar 16 Slide (`G`)**, **Scrubbable Progress Bar**, **Fullscreen (`F`)**, serta **Touch Drag Swipe** responsif untuk tablet dan ponsel.
+- **Ikhtisar 17 Slide (`G`)**, **Scrubbable Progress Bar**, **Fullscreen (`F`)**, serta **Touch Drag Swipe** responsif untuk tablet dan ponsel.
 
 ## Pintasan Keyboard
 
@@ -19,7 +19,7 @@ Dibangun menggunakan **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**,
 | :--- | :--- |
 | `ArrowRight` / `Space` | Slide berikutnya |
 | `ArrowLeft` | Slide sebelumnya |
-| `G` | Buka / tutup Ikhtisar 16 Slide |
+| `G` | Buka / tutup Ikhtisar 17 Slide |
 | `N` | Buka / tutup Catatan Mentor (Speaker Notes) |
 | `F` | Mode Layar Penuh (Fullscreen) |
 | `1` – `9`, `0` | Lompat cepat ke Slide 1–10 |

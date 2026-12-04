@@ -300,13 +300,35 @@ export const SLIDES: SlideMeta[] = [
   },
   {
     id: 14,
+    slug: "apa-itu-wallet-dan-kamus-istilah",
+    chapter: "Babak 3",
+    chapterShort: "Kenalan Wallet",
+    title: "Apa Itu Web3 Wallet & Kamus Istilah",
+    summary: "Bongkar mitos dompet Web3 (gantungan kunci, bukan tempat simpan koin di HP) plus kamus istilah praktek.",
+    interactiveBadge: "Kamus Interaktif",
+    notes: {
+      duration: "01:25 - 01:30 (5 menit)",
+      goal: "Pastikan maba paham apa itu Web3 Wallet dan istilah Testnet, Faucet, Gas Fee, Block Explorer, Tx Hash, serta Smart Contract sebelum install MetaMask.",
+      scriptQuote:
+        "Banyak orang ngira MetaMask itu kayak GoPay yang nyimpan uang di HP. Salah! Asetmu tetap ada di blockchain. Wallet itu cuma gantungan kunci dan alat tanda tangan untuk membuka brankasmu.",
+      talkingPoints: [
+        "Kalau laptop rusak atau MetaMask terhapus, aset tidak ikut hilang selama kamu masih punya 12 kata kuncinya.",
+        "3 kegunaan utama Wallet: Login Web3 (Connect Wallet), kelola aset dan bukti digital, serta tanda tangan persetujuan transaksi.",
+        "Klik sekilas istilah di sebelah kanan (Testnet, Faucet, Gas Fee, Block Explorer, Tx Hash, Smart Contract) supaya peserta tidak kaget saat masuk sesi install dan kirim transaksi.",
+      ],
+      stageTip:
+        "Pakai tombol Next di panel Kamus untuk melompat cepat dari Testnet sampai Smart Contract dalam 2 menit.",
+    },
+  },
+  {
+    id: 15,
     slug: "hands-on-wallet-security",
     chapter: "Babak 3",
     chapterShort: "Hands-On",
     title: "Keamanan Wallet & Setup Testnet",
     summary: "Aturan Public Address vs. Seed Phrase 12 kata serta panduan instalasi MetaMask atau Rabby di Sepolia.",
     notes: {
-      duration: "01:25 - 01:45 (20 menit)",
+      duration: "01:30 - 01:45 (15 menit)",
       goal: "Peserta punya dompet latihan aman, pindah ke Testnet, dapat saldo uji, dan kirim transaksi pertama ke teman.",
       scriptQuote:
         "Public Address 0x itu ibarat nomor rekening, aman dibagi. Seed Phrase 12 kata itu PIN ATM plus Buku Tabungan plus KTP. Haram di-screenshot, haram dikirim ke siapa pun termasuk mentor!",
@@ -321,7 +343,7 @@ export const SLIDES: SlideMeta[] = [
     },
   },
   {
-    id: 15,
+    id: 16,
     slug: "hands-on-block-explorer",
     chapter: "Babak 3",
     chapterShort: "Explorer",
@@ -345,7 +367,7 @@ export const SLIDES: SlideMeta[] = [
     },
   },
   {
-    id: 16,
+    id: 17,
     slug: "recap-checkpoint-teaser",
     chapter: "Penutup",
     chapterShort: "Penutup",

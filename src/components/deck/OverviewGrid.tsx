@@ -26,7 +26,7 @@ export function OverviewGrid({
           key="overview-overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="Ikhtisar 16 Slide Presentasi"
+          aria-label={`Ikhtisar ${SLIDES.length} Slide Presentasi`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -38,7 +38,7 @@ export function OverviewGrid({
             <div>
               <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0284C7] mb-1">
                 <LayoutGrid className="w-3.5 h-3.5" strokeWidth={1.5} />
-                <span>16 Slide, 120 Menit</span>
+                <span>{SLIDES.length} Slide, 120 Menit</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
                 Ikhtisar Study Jam Blockchain Day 1
