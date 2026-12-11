@@ -10,10 +10,11 @@ import {
   Maximize2,
   Minimize2,
 } from "lucide-react";
-import { SLIDES } from "@/data/slides";
+import { SLIDES, type SlideMeta } from "@/data/slides";
 import { AGAR_SPRING, SNAPPY_SPRING } from "@/lib/motion";
 
 interface FloatingDockProps {
+  slides?: SlideMeta[];
   currentIndex: number;
   totalSlides: number;
   isNotesOpen: boolean;
@@ -28,6 +29,7 @@ interface FloatingDockProps {
 }
 
 export function FloatingDock({
+  slides = SLIDES,
   currentIndex,
   totalSlides,
   isNotesOpen,
@@ -81,7 +83,7 @@ export function FloatingDock({
   };
 
   const activePreviewIndex = hoverIndex ?? currentIndex;
-  const previewSlide = SLIDES[activePreviewIndex];
+  const previewSlide = slides[activePreviewIndex];
   const progressPercent = ((currentIndex + 1) / totalSlides) * 100;
 
   return (
@@ -171,7 +173,7 @@ export function FloatingDock({
             aria-hidden="true"
             className="hidden sm:flex pointer-events-none absolute inset-x-1 justify-between px-0.5"
           >
-            {SLIDES.map((s, idx) => (
+            {slides.map((s, idx) => (
               <span
                 key={s.id}
                 className={`h-1 w-1 rounded-full transition-opacity ${

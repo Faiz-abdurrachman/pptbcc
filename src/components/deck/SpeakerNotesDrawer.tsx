@@ -16,12 +16,14 @@ import { AGAR_SPRING } from "@/lib/motion";
 interface SpeakerNotesDrawerProps {
   isOpen: boolean;
   slide: SlideMeta;
+  sourceLabel?: string;
   onClose: () => void;
 }
 
 export function SpeakerNotesDrawer({
   isOpen,
   slide,
+  sourceLabel = "Sumber: Blueprint Day 1 (120 Menit)",
   onClose,
 }: SpeakerNotesDrawerProps) {
   return (
@@ -163,7 +165,7 @@ export function SpeakerNotesDrawer({
 
             {/* Footer shortcut hint */}
             <div className="px-6 py-3 border-t border-[#0F172A]/[0.07] bg-white/40 flex items-center justify-between text-xs text-[#475569]">
-              <span>Sumber: Blueprint Day 1 (120 Menit)</span>
+              <span>{sourceLabel}</span>
               <span className="font-mono text-[11px]">Tekan N atau ESC</span>
             </div>
           </motion.aside>

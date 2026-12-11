@@ -3,10 +3,13 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Sparkles, LayoutGrid } from "lucide-react";
-import { SLIDES } from "@/data/slides";
+import { SLIDES, type SlideMeta } from "@/data/slides";
 import { AGAR_SPRING, SNAPPY_SPRING } from "@/lib/motion";
 
 interface OverviewGridProps {
+  slides?: SlideMeta[];
+  title?: string;
+  durationLabel?: string;
   isOpen: boolean;
   currentIndex: number;
   onSelect: (index: number) => void;
@@ -14,6 +17,9 @@ interface OverviewGridProps {
 }
 
 export function OverviewGrid({
+  slides = SLIDES,
+  title = "Ikhtisar Study Jam Blockchain Day 1",
+  durationLabel = "120 Menit",
   isOpen,
   currentIndex,
   onSelect,
@@ -26,7 +32,7 @@ export function OverviewGrid({
           key="overview-overlay"
           role="dialog"
           aria-modal="true"
-          aria-label={`Ikhtisar ${SLIDES.length} Slide Presentasi`}
+          aria-label={`Ikhtisar ${slides.length} Slide Presentasi`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -38,10 +44,10 @@ export function OverviewGrid({
             <div>
               <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0284C7] mb-1">
                 <LayoutGrid className="w-3.5 h-3.5" strokeWidth={1.5} />
-                <span>{SLIDES.length} Slide, 120 Menit</span>
+                <span>{slides.length} Slide, {durationLabel}</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
-                Ikhtisar Study Jam Blockchain Day 1
+                {title}
               </h2>
             </div>
 
@@ -58,7 +64,7 @@ export function OverviewGrid({
           {/* Grid */}
           <div className="max-w-7xl w-full mx-auto flex-1 overflow-y-auto glass-scroll pr-1 pb-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {SLIDES.map((slide, idx) => {
+              {slides.map((slide, idx) => {
                 const isActive = idx === currentIndex;
                 return (
                   <motion.button

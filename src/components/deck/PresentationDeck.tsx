@@ -9,7 +9,7 @@ import React, {
 } from "react";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { Layers } from "lucide-react";
-import { SLIDES } from "@/data/slides";
+import { SLIDES, type SlideMeta } from "@/data/slides";
 import { SLIDE_VARIANTS } from "@/lib/motion";
 import { FluidBackdrop } from "./FluidBackdrop";
 import { FloatingDock } from "./FloatingDock";
@@ -17,13 +17,23 @@ import { SpeakerNotesDrawer } from "./SpeakerNotesDrawer";
 import { OverviewGrid } from "./OverviewGrid";
 import { SlideRenderer } from "@/components/slides/SlideRenderer";
 
-const TOTAL_SLIDES = SLIDES.length;
+interface PresentationDeckProps {
+  slides?: SlideMeta[];
+  brandName?: string;
+  overviewTitle?: string;
+  durationLabel?: string;
+  notesSourceLabel?: string;
+  renderSlide?: (
+    index: number,
+    helpers: { onNext: () => void; onRestart: () => void }
+  ) => React.ReactNode;
+}
 
-function parseSlideHash(hash: string): number | null {
+function parseSlideHash(hash: string, totalSlides: number): number | null {
   const match = /^#slide-(\d+)$/.exec(hash.trim());
   if (!match) return null;
   const parsed = Number.parseInt(match[1], 10);
-  if (Number.isNaN(parsed) || parsed < 1 || parsed > TOTAL_SLIDES) return null;
+  if (Number.isNaN(parsed) || parsed < 1 || parsed > totalSlides) return null;
   return parsed - 1;
 }
 
@@ -43,7 +53,15 @@ function getCoarsePointerServerSnapshot(): boolean {
   return false;
 }
 
-export function PresentationDeck() {
+export function PresentationDeck({
+  slides = SLIDES,
+  brandName = "Study Jam Blockchain",
+  overviewTitle = "Ikhtisar Study Jam Blockchain Day 1",
+  durationLabel = "120 Menit",
+  notesSourceLabel = "Sumber: Blueprint Day 1 (120 Menit)",
+  renderSlide,
+}: PresentationDeckProps) {
+  const totalSlides = slides.length;
   const [slideState, setSlideState] = useState<{ index: number; direction: number }>({
     index: 0,
     direction: 1,
@@ -62,25 +80,28 @@ export function PresentationDeck() {
   const hasInitializedHashRef = useRef(false);
 
   const currentIndex = slideState.index;
-  const currentSlide = SLIDES[currentIndex];
+  const currentSlide = slides[currentIndex];
 
-  const goToSlide = useCallback((targetIndex: number) => {
-    setSlideState((prev) => {
-      const clamped = Math.max(0, Math.min(TOTAL_SLIDES - 1, targetIndex));
-      if (clamped === prev.index) return prev;
-      return {
-        index: clamped,
-        direction: clamped > prev.index ? 1 : -1,
-      };
-    });
-  }, []);
+  const goToSlide = useCallback(
+    (targetIndex: number) => {
+      setSlideState((prev) => {
+        const clamped = Math.max(0, Math.min(totalSlides - 1, targetIndex));
+        if (clamped === prev.index) return prev;
+        return {
+          index: clamped,
+          direction: clamped > prev.index ? 1 : -1,
+        };
+      });
+    },
+    [totalSlides]
+  );
 
   const goNext = useCallback(() => {
     setSlideState((prev) => {
-      if (prev.index >= TOTAL_SLIDES - 1) return prev;
+      if (prev.index >= totalSlides - 1) return prev;
       return { index: prev.index + 1, direction: 1 };
     });
-  }, []);
+  }, [totalSlides]);
 
   const goPrev = useCallback(() => {
     setSlideState((prev) => {
@@ -105,7 +126,7 @@ export function PresentationDeck() {
   // Sync URL hash after mount and on external hash changes without SSR mismatch
   useEffect(() => {
     const rafId = window.requestAnimationFrame(() => {
-      const fromHash = parseSlideHash(window.location.hash);
+      const fromHash = parseSlideHash(window.location.hash, totalSlides);
       hasInitializedHashRef.current = true;
       if (fromHash !== null) {
         goToSlide(fromHash);
@@ -114,7 +135,7 @@ export function PresentationDeck() {
       }
     });
     const handleHashChange = () => {
-      const next = parseSlideHash(window.location.hash);
+      const next = parseSlideHash(window.location.hash, totalSlides);
       if (next !== null) goToSlide(next);
     };
     window.addEventListener("hashchange", handleHashChange);
@@ -122,7 +143,7 @@ export function PresentationDeck() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("hashchange", handleHashChange);
     };
-  }, [goToSlide]);
+  }, [goToSlide, totalSlides]);
 
   // Keep URL hash in sync & scroll inner container to top when slide changes
   useEffect(() => {
@@ -214,17 +235,20 @@ export function PresentationDeck() {
 
       if (e.key === "End") {
         e.preventDefault();
-        goToSlide(TOTAL_SLIDES - 1);
+        goToSlide(totalSlides - 1);
         return;
       }
 
       // Quick jump 1-9 (0 -> slide 10)
       if (/^[1-9]$/.test(e.key)) {
-        e.preventDefault();
-        goToSlide(Number.parseInt(e.key, 10) - 1);
+        const target = Number.parseInt(e.key, 10) - 1;
+        if (target < totalSlides) {
+          e.preventDefault();
+          goToSlide(target);
+        }
         return;
       }
-      if (e.key === "0") {
+      if (e.key === "0" && totalSlides >= 10) {
         e.preventDefault();
         goToSlide(9);
       }
@@ -232,7 +256,7 @@ export function PresentationDeck() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [goNext, goPrev, goToSlide, isGridOpen, isNotesOpen, toggleFullscreen]);
+  }, [goNext, goPrev, goToSlide, isGridOpen, isNotesOpen, toggleFullscreen, totalSlides]);
 
   // Framer Motion drag end handler for native mobile/tablet swipe
   const handleDragEnd = (
@@ -262,7 +286,7 @@ export function PresentationDeck() {
       {/* Top Minimal Header Bar */}
       <header className="relative z-20 shrink-0 px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4 pb-1">
         <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
-          {/* Left: Single clean brand button (no duplicate chapter pills) */}
+          {/* Left: Single clean brand button */}
           <button
             type="button"
             onClick={() => goToSlide(0)}
@@ -271,7 +295,7 @@ export function PresentationDeck() {
           >
             <Layers className="w-4 h-4 text-[#0284C7]" strokeWidth={1.6} />
             <span className="font-bold text-xs sm:text-[13px] tracking-tight">
-              Study Jam Blockchain
+              {brandName}
             </span>
           </button>
 
@@ -287,7 +311,10 @@ export function PresentationDeck() {
               <strong className="text-[#0F172A]">F</strong> Fullscreen
             </span>
             <span>
-              <strong className="text-[#0F172A]">1-9</strong> Lompat
+              <strong className="text-[#0F172A]">
+                {totalSlides >= 9 ? "1-9" : `1-${totalSlides}`}
+              </strong>{" "}
+              Lompat
             </span>
           </div>
         </div>
@@ -313,14 +340,21 @@ export function PresentationDeck() {
               dragDirectionLock
               onDragEnd={isTouchDevice ? handleDragEnd : undefined}
               aria-roledescription="slide"
-              aria-label={`Slide ${currentSlide.id} dari ${TOTAL_SLIDES}: ${currentSlide.title}`}
+              aria-label={`Slide ${currentSlide.id} dari ${totalSlides}: ${currentSlide.title}`}
               className="w-full"
             >
-              <SlideRenderer
-                index={currentIndex}
-                onNext={goNext}
-                onRestart={() => goToSlide(0)}
-              />
+              {renderSlide ? (
+                renderSlide(currentIndex, {
+                  onNext: goNext,
+                  onRestart: () => goToSlide(0),
+                })
+              ) : (
+                <SlideRenderer
+                  index={currentIndex}
+                  onNext={goNext}
+                  onRestart={() => goToSlide(0)}
+                />
+              )}
             </motion.section>
           </AnimatePresence>
         </div>
@@ -328,8 +362,9 @@ export function PresentationDeck() {
 
       {/* Floating Liquid Glass Bottom Dock */}
       <FloatingDock
+        slides={slides}
         currentIndex={currentIndex}
-        totalSlides={TOTAL_SLIDES}
+        totalSlides={totalSlides}
         isNotesOpen={isNotesOpen}
         isGridOpen={isGridOpen}
         isFullscreen={isFullscreen}
@@ -345,11 +380,15 @@ export function PresentationDeck() {
       <SpeakerNotesDrawer
         isOpen={isNotesOpen}
         slide={currentSlide}
+        sourceLabel={notesSourceLabel}
         onClose={() => setIsNotesOpen(false)}
       />
 
       {/* Visual Slide Overview Grid Overlay */}
       <OverviewGrid
+        slides={slides}
+        title={overviewTitle}
+        durationLabel={durationLabel}
         isOpen={isGridOpen}
         currentIndex={currentIndex}
         onSelect={goToSlide}
