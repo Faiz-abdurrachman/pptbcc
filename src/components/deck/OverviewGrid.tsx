@@ -130,7 +130,7 @@ export function OverviewGrid({
           >
             <span>Klik slide mana saja untuk langsung pindah.</span>
             <span className="font-mono text-[11px]">
-              Pintasan: 1-9, Panah, Spasi, N (Notes), F (Fullscreen), ESC
+              Pintasan: 1-9, Panah, Spasi, F (Fullscreen), ESC
             </span>
           </motion.div>
         </motion.div>

@@ -6,7 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   LayoutGrid,
-  BookOpenText,
   Maximize2,
   Minimize2,
 } from "lucide-react";
@@ -17,14 +16,12 @@ interface FloatingDockProps {
   slides?: SlideMeta[];
   currentIndex: number;
   totalSlides: number;
-  isNotesOpen: boolean;
   isGridOpen: boolean;
   isFullscreen: boolean;
   onPrev: () => void;
   onNext: () => void;
   onJump: (index: number) => void;
   onToggleGrid: () => void;
-  onToggleNotes: () => void;
   onToggleFullscreen: () => void;
 }
 
@@ -32,14 +29,12 @@ export function FloatingDock({
   slides = SLIDES,
   currentIndex,
   totalSlides,
-  isNotesOpen,
   isGridOpen,
   isFullscreen,
   onPrev,
   onNext,
   onJump,
   onToggleGrid,
-  onToggleNotes,
   onToggleFullscreen,
 }: FloatingDockProps) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -221,25 +216,6 @@ export function FloatingDock({
           }`}
         >
           <LayoutGrid className="w-[18px] h-[18px]" strokeWidth={1.5} />
-        </motion.button>
-
-        {/* Speaker Notes Toggle */}
-        <motion.button
-          type="button"
-          onClick={onToggleNotes}
-          whileTap={{ scale: 0.94 }}
-          transition={SNAPPY_SPRING}
-          aria-label="Buka catatan mentor (N)"
-          aria-pressed={isNotesOpen}
-          title="Catatan Mentor (N)"
-          className={`h-10 sm:h-9 px-2.5 sm:px-3 rounded-full flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
-            isNotesOpen
-              ? "bg-[#0284C7] text-white shadow-sm"
-              : "text-[#0F172A] hover:bg-white/75"
-          }`}
-        >
-          <BookOpenText className="w-[18px] h-[18px]" strokeWidth={1.5} />
-          <span className="hidden md:inline text-xs font-semibold">Notes</span>
         </motion.button>
 
         {/* Fullscreen Toggle (Desktop / supported browsers) */}

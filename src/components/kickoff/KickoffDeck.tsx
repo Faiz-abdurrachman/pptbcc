@@ -11,8 +11,7 @@ export function KickoffDeck() {
       slides={KICKOFF_SLIDES}
       brandName="UBIC Study Jam Web3"
       overviewTitle="Ikhtisar Kickoff Study Jam Web3"
-      durationLabel="40 Menit Online"
-      notesSourceLabel="Sumber: Kickoff UBIC"
+      durationLabel="60 Menit Online"
       renderSlide={(index, { onNext, onRestart }) => (
         <KickoffSlideRenderer
           index={index}

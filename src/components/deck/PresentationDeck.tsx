@@ -13,7 +13,6 @@ import { SLIDES, type SlideMeta } from "@/data/slides";
 import { SLIDE_VARIANTS } from "@/lib/motion";
 import { FluidBackdrop } from "./FluidBackdrop";
 import { FloatingDock } from "./FloatingDock";
-import { SpeakerNotesDrawer } from "./SpeakerNotesDrawer";
 import { OverviewGrid } from "./OverviewGrid";
 import { SlideRenderer } from "@/components/slides/SlideRenderer";
 
@@ -22,7 +21,6 @@ interface PresentationDeckProps {
   brandName?: string;
   overviewTitle?: string;
   durationLabel?: string;
-  notesSourceLabel?: string;
   renderSlide?: (
     index: number,
     helpers: { onNext: () => void; onRestart: () => void }
@@ -58,7 +56,6 @@ export function PresentationDeck({
   brandName = "Study Jam Blockchain",
   overviewTitle = "Ikhtisar Study Jam Blockchain Day 1",
   durationLabel = "120 Menit",
-  notesSourceLabel = "Sumber: Blueprint Day 1 (120 Menit)",
   renderSlide,
 }: PresentationDeckProps) {
   const totalSlides = slides.length;
@@ -66,7 +63,6 @@ export function PresentationDeck({
     index: 0,
     direction: 1,
   });
-  const [isNotesOpen, setIsNotesOpen] = useState(false);
   const [isGridOpen, setIsGridOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -186,19 +182,12 @@ export function PresentationDeck({
 
       if (e.key === "Escape") {
         if (isGridOpen) setIsGridOpen(false);
-        else if (isNotesOpen) setIsNotesOpen(false);
         return;
       }
 
       if (e.key === "g" || e.key === "G") {
         e.preventDefault();
         setIsGridOpen((prev) => !prev);
-        return;
-      }
-
-      if (e.key === "n" || e.key === "N") {
-        e.preventDefault();
-        setIsNotesOpen((prev) => !prev);
         return;
       }
 
@@ -256,7 +245,7 @@ export function PresentationDeck({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [goNext, goPrev, goToSlide, isGridOpen, isNotesOpen, toggleFullscreen, totalSlides]);
+  }, [goNext, goPrev, goToSlide, isGridOpen, toggleFullscreen, totalSlides]);
 
   // Framer Motion drag end handler for native mobile/tablet swipe
   const handleDragEnd = (
@@ -303,9 +292,6 @@ export function PresentationDeck({
           <div className="hidden lg:flex items-center gap-4 font-mono text-[11px] text-[#475569] shrink-0">
             <span>
               <strong className="text-[#0F172A]">G</strong> Grid
-            </span>
-            <span>
-              <strong className="text-[#0F172A]">N</strong> Notes
             </span>
             <span>
               <strong className="text-[#0F172A]">F</strong> Fullscreen
@@ -365,23 +351,13 @@ export function PresentationDeck({
         slides={slides}
         currentIndex={currentIndex}
         totalSlides={totalSlides}
-        isNotesOpen={isNotesOpen}
         isGridOpen={isGridOpen}
         isFullscreen={isFullscreen}
         onPrev={goPrev}
         onNext={goNext}
         onJump={goToSlide}
         onToggleGrid={() => setIsGridOpen((prev) => !prev)}
-        onToggleNotes={() => setIsNotesOpen((prev) => !prev)}
         onToggleFullscreen={() => void toggleFullscreen()}
-      />
-
-      {/* Mentor Speaker Notes Side-Sheet */}
-      <SpeakerNotesDrawer
-        isOpen={isNotesOpen}
-        slide={currentSlide}
-        sourceLabel={notesSourceLabel}
-        onClose={() => setIsNotesOpen(false)}
       />
 
       {/* Visual Slide Overview Grid Overlay */}
