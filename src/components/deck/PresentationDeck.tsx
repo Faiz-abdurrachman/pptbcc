@@ -53,9 +53,9 @@ function getCoarsePointerServerSnapshot(): boolean {
 
 export function PresentationDeck({
   slides = SLIDES,
-  brandName = "Study Jam Blockchain",
-  overviewTitle = "Ikhtisar Study Jam Blockchain Day 1",
-  durationLabel = "120 Menit",
+  brandName = "UBIC Study Jam Web3",
+  overviewTitle = "Ikhtisar Tahap Pondasi Blockchain",
+  durationLabel = "Tahap Pondasi",
   renderSlide,
 }: PresentationDeckProps) {
   const totalSlides = slides.length;

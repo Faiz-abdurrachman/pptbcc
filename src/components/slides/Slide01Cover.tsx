@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Clock, Layers, Compass, Terminal } from "lucide-react";
+import { ArrowRight, ExternalLink, Layers } from "lucide-react";
 import { AGAR_SPRING, FADE_UP_ITEM } from "@/lib/motion";
 
 interface Slide01CoverProps {
@@ -12,10 +13,9 @@ interface Slide01CoverProps {
 export function Slide01Cover({ onStart }: Slide01CoverProps) {
   return (
     <div className="w-full h-full flex flex-col justify-center">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        {/* Left Editorial Column */}
-        <div className="lg:col-span-7 flex flex-col items-start">
-          {/* Cohort & Duration Pill Bar */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Left Editorial Typography */}
+        <div className="lg:col-span-6 flex flex-col items-start">
           <motion.div
             custom={0}
             initial="hidden"
@@ -23,103 +23,46 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
             variants={FADE_UP_ITEM}
             className="flex flex-wrap items-center gap-2.5 mb-6"
           >
-            <span className="liquid-glass-azure rounded-full px-3.5 py-1.5 font-mono text-[11px] sm:text-xs font-bold tracking-[0.12em] text-[#0284C7] uppercase">
-              Informatika Angkatan 2026
+            <span className="liquid-glass-azure rounded-full px-3.5 py-1.5 font-mono text-[11px] sm:text-xs font-bold tracking-[0.06em] text-[#0284C7] uppercase">
+              UBIC × HIMA Informatika
             </span>
-            <span className="liquid-pill rounded-full px-3.5 py-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs font-semibold tracking-[0.08em] text-[#475569] uppercase">
-              <Clock className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={1.5} />
-              120 Menit
+            <span className="liquid-pill rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#475569] uppercase">
+              <Layers className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={1.6} />
+              Tahap Pondasi
             </span>
           </motion.div>
 
-          {/* Monumental Title */}
           <motion.h1
             custom={1}
             initial="hidden"
             animate="visible"
             variants={FADE_UP_ITEM}
-            className="text-[36px] sm:text-[48px] lg:text-[60px] font-extrabold tracking-[-0.035em] leading-[1.06] text-[#0F172A]"
+            className="text-[38px] sm:text-[50px] lg:text-[60px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#0F172A]"
           >
-            Study Jam
+            Pondasi
             <br />
             <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#0369A1] bg-clip-text text-transparent">
               Blockchain
-            </span>{" "}
-            <span className="font-mono font-semibold text-[24px] sm:text-[32px] lg:text-[40px] text-[#475569] align-middle">
-              Day 1
             </span>
           </motion.h1>
 
-          {/* Subtitle */}
           <motion.p
             custom={2}
             initial="hidden"
             animate="visible"
             variants={FADE_UP_ITEM}
-            className="mt-5 text-[16px] sm:text-[18px] lg:text-[20px] text-[#475569] leading-[1.55] max-w-xl font-medium"
+            className="mt-5 text-[16px] sm:text-[18px] text-[#475569] leading-[1.55] max-w-md font-medium"
           >
-            Bongkar Mitos Crypto, Pondasi Web3, dan Mesin di Balik Blockchain
-            untuk Mahasiswa Semester 1.
+            Bongkar cara kerja mesinnya, buat dompet testnet sendiri, lalu
+            verifikasi transaksi on-chain pertamamu.
           </motion.p>
 
-          {/* Session Architecture Strip */}
           <motion.div
             custom={3}
             initial="hidden"
             animate="visible"
             variants={FADE_UP_ITEM}
-            className="mt-7 w-full max-w-xl liquid-glass rounded-[22px] p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-3 gap-3"
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-xl bg-[#E0F2FE] border border-[#BAE6FD] flex items-center justify-center shrink-0">
-                <Compass className="w-4 h-4 text-[#0284C7]" strokeWidth={1.5} />
-              </div>
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0284C7]">
-                  Babak 1 (45m)
-                </p>
-                <p className="text-[13px] font-bold text-[#0F172A]">
-                  Mitos &amp; 4 Pilar
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 sm:border-l sm:border-[#0F172A]/[0.07] sm:pl-3">
-              <div className="h-8 w-8 rounded-xl bg-[#E0F2FE] border border-[#BAE6FD] flex items-center justify-center shrink-0">
-                <Layers className="w-4 h-4 text-[#0284C7]" strokeWidth={1.5} />
-              </div>
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0284C7]">
-                  Babak 2 (40m)
-                </p>
-                <p className="text-[13px] font-bold text-[#0F172A]">
-                  Mesin &amp; Demo
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 sm:border-l sm:border-[#0F172A]/[0.07] sm:pl-3">
-              <div className="h-8 w-8 rounded-xl bg-[#E0F2FE] border border-[#BAE6FD] flex items-center justify-center shrink-0">
-                <Terminal className="w-4 h-4 text-[#0284C7]" strokeWidth={1.5} />
-              </div>
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0284C7]">
-                  Babak 3 (35m)
-                </p>
-                <p className="text-[13px] font-bold text-[#0F172A]">
-                  Praktek Wallet
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Action Row */}
-          <motion.div
-            custom={4}
-            initial="hidden"
-            animate="visible"
-            variants={FADE_UP_ITEM}
-            className="mt-7 flex flex-wrap items-center gap-4"
+            className="mt-8 flex flex-wrap items-center gap-3.5"
           >
             {onStart && (
               <motion.button
@@ -131,134 +74,400 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
                 className="glass-interactive inline-flex items-center gap-2.5 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white px-6 py-3 text-[15px] font-semibold shadow-[0_14px_30px_-8px_rgba(2,132,199,0.45)] cursor-pointer"
               >
                 <span>Mulai Sesi</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
               </motion.button>
             )}
-            <span className="font-mono text-xs text-[#475569]">
-              Pemula dari nol, langsung praktek
-            </span>
+            <Link
+              href="/kickoff#slide-1"
+              className="liquid-pill rounded-full px-4 py-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0F172A] hover:border-[#7DD3FC] transition-colors"
+            >
+              <span>Deck Kickoff</span>
+              <ExternalLink
+                className="w-3.5 h-3.5 text-[#0284C7]"
+                strokeWidth={1.6}
+              />
+            </Link>
           </motion.div>
         </div>
 
-        {/* Right Visual Column — Kinetic Refractive Glass Rings */}
+        {/* Right Bespoke Layered Visual: Chained Block + Wallet Key + Verified Receipt */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ ...AGAR_SPRING, delay: 0.12 }}
-          className="lg:col-span-5 flex items-center justify-center"
+          initial={{ opacity: 0, y: 16, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ ...AGAR_SPRING, delay: 0.1 }}
+          className="lg:col-span-6 flex items-center justify-center"
         >
-          <div className="relative w-[270px] h-[270px] sm:w-[340px] sm:h-[340px] lg:w-[390px] lg:h-[390px] flex items-center justify-center">
-            {/* Outer rotating refractive ring */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0 rounded-full liquid-glass-subtle border border-white/80"
-              style={{
-                boxShadow:
-                  "inset 0 2px 6px rgba(255,255,255,0.95), 0 24px 60px -16px rgba(2,132,199,0.16)",
-              }}
+          <div className="w-full max-w-[520px] liquid-glass-elevated rounded-[30px] p-4 sm:p-5">
+            <svg
+              viewBox="0 0 480 340"
+              className="w-full h-auto"
+              role="img"
+              aria-label="Ilustrasi Tahap Pondasi: rantai blok tervalidasi, dompet Web3 testnet, dan struk transaksi Sepolia Explorer"
             >
-              {/* Orbiting ledger node markers */}
-              <div className="absolute -top-2 left-1/2 -translate-x-1/2 h-4 w-4 rounded-full bg-white border-2 border-[#0EA5E9] shadow-[0_0_12px_rgba(14,165,233,0.45)]" />
-              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-3.5 w-3.5 rounded-full bg-[#BAE6FD] border-2 border-white shadow-sm" />
-              <div className="absolute top-1/2 -right-2 -translate-y-1/2 h-3.5 w-3.5 rounded-full bg-[#E0F2FE] border-2 border-[#0284C7]" />
-            </motion.div>
+              <defs>
+                <linearGradient id="fondasiWin" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="100%" stopColor="#F0F9FF" />
+                </linearGradient>
+                <linearGradient id="fondasiBlue" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#0284C7" />
+                  <stop offset="100%" stopColor="#0EA5E9" />
+                </linearGradient>
+              </defs>
 
-            {/* Middle counter-rotating ring */}
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-[14%] rounded-full liquid-glass-azure"
-            >
-              <div className="absolute top-[12%] left-[12%] h-3 w-3 rounded-full bg-[#0284C7] ring-4 ring-white/70" />
-              <div className="absolute bottom-[12%] right-[12%] h-3 w-3 rounded-full bg-white ring-2 ring-[#0EA5E9]" />
-            </motion.div>
-
-            {/* Inner crystal lens core */}
-            <motion.div
-              animate={{ y: [-4, 4, -4] }}
-              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-              className="relative z-10 w-[56%] h-[56%] rounded-full liquid-glass-elevated flex flex-col items-center justify-center p-5 text-center"
-            >
-              {/* Geometric Chained Blocks SVG */}
-              <svg
-                viewBox="0 0 120 72"
-                className="w-24 sm:w-28 h-auto mb-2.5"
-                fill="none"
-                aria-hidden="true"
+              {/* Main Explorer / Ledger Window */}
+              <rect
+                x="14"
+                y="16"
+                width="368"
+                height="242"
+                rx="18"
+                fill="url(#fondasiWin)"
+                stroke="#BAE6FD"
+                strokeWidth="1.8"
+              />
+              <path
+                d="M14 34 C14 24 22 16 32 16 H364 C374 16 382 24 382 34 V52 H14 Z"
+                fill="#E0F2FE"
+              />
+              <circle cx="34" cy="34" r="4.5" fill="#F43F5E" />
+              <circle cx="49" cy="34" r="4.5" fill="#F59E0B" />
+              <circle cx="64" cy="34" r="4.5" fill="#10B981" />
+              <rect x="86" y="25" width="214" height="18" rx="9" fill="#FFFFFF" />
+              <text
+                x="100"
+                y="37"
+                fill="#475569"
+                fontSize="8.8"
+                fontWeight="600"
+                fontFamily="var(--font-jetbrains-mono), monospace"
               >
-                <defs>
-                  <linearGradient id="glassBlockGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#0284C7" />
-                    <stop offset="100%" stopColor="#38BDF8" />
-                  </linearGradient>
-                </defs>
-                {/* Connecting chain links */}
-                <line
-                  x1="34"
-                  y1="36"
-                  x2="50"
-                  y2="36"
-                  stroke="#0284C7"
-                  strokeWidth="2.2"
-                  strokeDasharray="3 3"
-                />
-                <line
-                  x1="70"
-                  y1="36"
-                  x2="86"
-                  y2="36"
-                  stroke="#0284C7"
-                  strokeWidth="2.2"
-                  strokeDasharray="3 3"
-                />
-                {/* Block 1 */}
-                <rect
-                  x="8"
-                  y="20"
-                  width="26"
-                  height="32"
-                  rx="8"
-                  fill="rgba(224,242,254,0.9)"
-                  stroke="#0284C7"
-                  strokeWidth="1.6"
-                />
-                <rect x="14" y="29" width="14" height="3" rx="1.5" fill="#0284C7" opacity="0.55" />
-                <rect x="14" y="36" width="10" height="3" rx="1.5" fill="#0284C7" opacity="0.35" />
-                {/* Block 2 (Active center) */}
-                <rect
-                  x="47"
-                  y="14"
-                  width="26"
-                  height="44"
-                  rx="9"
-                  fill="url(#glassBlockGrad)"
-                />
-                <rect x="53" y="26" width="14" height="3.5" rx="1.75" fill="#FFFFFF" />
-                <rect x="53" y="34" width="10" height="3" rx="1.5" fill="#E0F2FE" opacity="0.85" />
-                <rect x="53" y="42" width="12" height="3" rx="1.5" fill="#E0F2FE" opacity="0.6" />
-                {/* Block 3 */}
-                <rect
-                  x="86"
-                  y="20"
-                  width="26"
-                  height="32"
-                  rx="8"
-                  fill="rgba(224,242,254,0.9)"
-                  stroke="#0284C7"
-                  strokeWidth="1.6"
-                />
-                <rect x="92" y="29" width="14" height="3" rx="1.5" fill="#0284C7" opacity="0.55" />
-                <rect x="92" y="36" width="10" height="3" rx="1.5" fill="#0284C7" opacity="0.35" />
-              </svg>
+                sepolia.etherscan.io/tx/0x9f4a...
+              </text>
 
-              <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.16em] text-[#0284C7] uppercase">
-                GENESIS 2026
-              </span>
-              <span className="font-mono text-[10px] text-[#475569] mt-0.5">
-                0x0000...DAY1
-              </span>
-            </motion.div>
+              {/* Chained Block Row Inside Window */}
+              <rect
+                x="28"
+                y="68"
+                width="102"
+                height="86"
+                rx="12"
+                fill="#ECFDF5"
+                stroke="#6EE7B7"
+                strokeWidth="1.5"
+              />
+              <text
+                x="40"
+                y="88"
+                fill="#059669"
+                fontSize="8.5"
+                fontWeight="800"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                BLOCK #1
+              </text>
+              <text
+                x="40"
+                y="108"
+                fill="#0F172A"
+                fontSize="8.5"
+                fontWeight="700"
+                fontFamily="var(--font-plus-jakarta), sans-serif"
+              >
+                Kas: Budi 50rb
+              </text>
+              <text
+                x="40"
+                y="126"
+                fill="#64748B"
+                fontSize="7.5"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                Prev: 000000
+              </text>
+              <text
+                x="40"
+                y="141"
+                fill="#059669"
+                fontSize="7.5"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                Hash: 0000a9
+              </text>
+
+              {/* Link connector 1 -> 2 */}
+              <line
+                x1="130"
+                y1="111"
+                x2="156"
+                y2="111"
+                stroke="#0284C7"
+                strokeWidth="2.2"
+                strokeDasharray="4 3"
+              />
+              <circle cx="143" cy="111" r="6" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.5" />
+
+              {/* Block #2 */}
+              <rect
+                x="156"
+                y="68"
+                width="102"
+                height="86"
+                rx="12"
+                fill="#ECFDF5"
+                stroke="#059669"
+                strokeWidth="1.7"
+              />
+              <text
+                x="168"
+                y="88"
+                fill="#059669"
+                fontSize="8.5"
+                fontWeight="800"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                BLOCK #2
+              </text>
+              <text
+                x="168"
+                y="108"
+                fill="#0F172A"
+                fontSize="8.5"
+                fontWeight="700"
+                fontFamily="var(--font-plus-jakarta), sans-serif"
+              >
+                Kas: Sari 50rb
+              </text>
+              <text
+                x="168"
+                y="126"
+                fill="#0284C7"
+                fontSize="7.5"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                Prev: 0000a9
+              </text>
+              <text
+                x="168"
+                y="141"
+                fill="#059669"
+                fontSize="7.5"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                Hash: 0000c4
+              </text>
+
+              {/* Link connector 2 -> 3 */}
+              <line
+                x1="258"
+                y1="111"
+                x2="284"
+                y2="111"
+                stroke="#0284C7"
+                strokeWidth="2.2"
+                strokeDasharray="4 3"
+              />
+              <circle cx="271" cy="111" r="6" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.5" />
+
+              {/* Block #3 */}
+              <rect
+                x="284"
+                y="68"
+                width="84"
+                height="86"
+                rx="12"
+                fill="#E0F2FE"
+                stroke="#0284C7"
+                strokeWidth="1.6"
+              />
+              <text
+                x="295"
+                y="88"
+                fill="#0284C7"
+                fontSize="8.5"
+                fontWeight="800"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                BLOCK #3
+              </text>
+              <text
+                x="295"
+                y="108"
+                fill="#0F172A"
+                fontSize="8.5"
+                fontWeight="700"
+                fontFamily="var(--font-plus-jakarta), sans-serif"
+              >
+                Tx Kamu
+              </text>
+              <text
+                x="295"
+                y="126"
+                fill="#0284C7"
+                fontSize="7.5"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                Prev: 0000c4
+              </text>
+              <text
+                x="295"
+                y="141"
+                fill="#0284C7"
+                fontSize="7.5"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                FINALIZED
+              </text>
+
+              {/* SHA-256 Digest Bar inside Window */}
+              <rect
+                x="28"
+                y="170"
+                width="340"
+                height="70"
+                rx="12"
+                fill="#0F172A"
+              />
+              <text
+                x="42"
+                y="191"
+                fill="#38BDF8"
+                fontSize="8.5"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                SHA-256 SIDIK JARI TRANSAKSI
+              </text>
+              <text
+                x="42"
+                y="212"
+                fill="#FFFFFF"
+                fontSize="10"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                0x9f4a8c2e 71b0d53e 4a91...
+              </text>
+              <text
+                x="42"
+                y="229"
+                fill="#34D399"
+                fontSize="8"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                TERVERIFIKASI MAYORITAS NODE
+              </text>
+
+              {/* Overlapping Floating Web3 Wallet Card (Right Bottom) */}
+              <rect
+                x="274"
+                y="196"
+                width="192"
+                height="128"
+                rx="18"
+                fill="#FFFFFF"
+                stroke="#0284C7"
+                strokeWidth="1.8"
+              />
+              <rect x="290" y="212" width="96" height="20" rx="10" fill="#E0F2FE" />
+              <text
+                x="338"
+                y="225"
+                textAnchor="middle"
+                fill="#0284C7"
+                fontSize="8"
+                fontWeight="800"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                SEPOLIA TESTNET
+              </text>
+              <text
+                x="290"
+                y="252"
+                fill="#64748B"
+                fontSize="8"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                PUBLIC ADDRESS
+              </text>
+              <text
+                x="290"
+                y="269"
+                fill="#0F172A"
+                fontSize="11"
+                fontWeight="800"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                0x71C7...976F
+              </text>
+              <rect
+                x="290"
+                y="283"
+                width="160"
+                height="26"
+                rx="13"
+                fill="url(#fondasiBlue)"
+              />
+              <text
+                x="370"
+                y="300"
+                textAnchor="middle"
+                fill="#FFFFFF"
+                fontSize="9.5"
+                fontWeight="700"
+                fontFamily="var(--font-plus-jakarta), sans-serif"
+              >
+                Kirim 0.001 ETH Gratis
+              </text>
+
+              {/* Floating Verified Pill (Bottom Left) */}
+              <rect
+                x="26"
+                y="276"
+                width="224"
+                height="44"
+                rx="22"
+                fill="#ECFDF5"
+                stroke="#6EE7B7"
+                strokeWidth="1.6"
+              />
+              <circle cx="52" cy="298" r="10" fill="#059669" />
+              <path
+                d="M47.5 298 L50.8 301.2 L56.8 294.8"
+                stroke="#FFFFFF"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <text
+                x="72"
+                y="294"
+                fill="#0F172A"
+                fontSize="9.5"
+                fontWeight="800"
+                fontFamily="var(--font-plus-jakarta), sans-serif"
+              >
+                Status: Success
+              </text>
+              <text
+                x="72"
+                y="308"
+                fill="#059669"
+                fontSize="8"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                Block #7,412,908 Finalized
+              </text>
+            </svg>
           </div>
         </motion.div>
       </div>

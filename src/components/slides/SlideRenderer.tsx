@@ -2,22 +2,19 @@
 
 import React from "react";
 import { Slide01Cover } from "./Slide01Cover";
-import { Slide02IceBreaking } from "./Slide02IceBreaking";
-import { Slide03BlockchainVsCrypto } from "./Slide03BlockchainVsCrypto";
-import { Slide04EvolusiWeb } from "./Slide04EvolusiWeb";
-import { Slide05DuaTokoh } from "./Slide05DuaTokoh";
-import { Slide06DatabaseVsBlockchain } from "./Slide06DatabaseVsBlockchain";
-import { Slide07UrgensiInformatika } from "./Slide07UrgensiInformatika";
-import { Slide08HukumEtikaLegalitas } from "./Slide08HukumEtikaLegalitas";
-import { Slide09Trilemma } from "./Slide09Trilemma";
-import { Slide10UnderTheHoodMap } from "./Slide10UnderTheHoodMap";
-import { Slide11LiveHashing } from "./Slide11LiveHashing";
-import { Slide12PowVsPos } from "./Slide12PowVsPos";
-import { Slide13LiveDemoBridge } from "./Slide13LiveDemoBridge";
-import { Slide14WalletAndGlossary } from "./Slide14WalletAndGlossary";
-import { Slide14WalletSecurity } from "./Slide14WalletSecurity";
-import { Slide15BlockExplorer } from "./Slide15BlockExplorer";
-import { Slide16Closing } from "./Slide16Closing";
+import { Slide02TraderVsBuilder } from "./Slide02TraderVsBuilder";
+import { Slide03JalanTol } from "./Slide03JalanTol";
+import { Slide04KapanPakai } from "./Slide04KapanPakai";
+import { Slide05BitcoinToEthereum } from "./Slide05BitcoinToEthereum";
+import { Slide06CekFakta } from "./Slide06CekFakta";
+import { Slide07LiveHashing } from "./Slide07LiveHashing";
+import { Slide08ChainAndDemo } from "./Slide08ChainAndDemo";
+import { Slide09KonsensusGas } from "./Slide09KonsensusGas";
+import { Slide10Web3Wallet } from "./Slide10Web3Wallet";
+import { Slide11KeamananWallet } from "./Slide11KeamananWallet";
+import { Slide12PraktekTestnet } from "./Slide12PraktekTestnet";
+import { Slide13BlockExplorer } from "./Slide13BlockExplorer";
+import { Slide14Penutup } from "./Slide14Penutup";
 
 interface SlideRendererProps {
   index: number;
@@ -30,37 +27,31 @@ export function SlideRenderer({ index, onNext, onRestart }: SlideRendererProps) 
     case 0:
       return <Slide01Cover onStart={onNext} />;
     case 1:
-      return <Slide02IceBreaking />;
+      return <Slide02TraderVsBuilder />;
     case 2:
-      return <Slide03BlockchainVsCrypto />;
+      return <Slide03JalanTol />;
     case 3:
-      return <Slide04EvolusiWeb />;
+      return <Slide04KapanPakai />;
     case 4:
-      return <Slide05DuaTokoh />;
+      return <Slide05BitcoinToEthereum />;
     case 5:
-      return <Slide06DatabaseVsBlockchain />;
+      return <Slide06CekFakta />;
     case 6:
-      return <Slide07UrgensiInformatika />;
+      return <Slide07LiveHashing />;
     case 7:
-      return <Slide08HukumEtikaLegalitas />;
+      return <Slide08ChainAndDemo />;
     case 8:
-      return <Slide09Trilemma />;
+      return <Slide09KonsensusGas />;
     case 9:
-      return <Slide10UnderTheHoodMap />;
+      return <Slide10Web3Wallet />;
     case 10:
-      return <Slide11LiveHashing />;
+      return <Slide11KeamananWallet />;
     case 11:
-      return <Slide12PowVsPos />;
+      return <Slide12PraktekTestnet />;
     case 12:
-      return <Slide13LiveDemoBridge />;
+      return <Slide13BlockExplorer />;
     case 13:
-      return <Slide14WalletAndGlossary />;
-    case 14:
-      return <Slide14WalletSecurity />;
-    case 15:
-      return <Slide15BlockExplorer />;
-    case 16:
-      return <Slide16Closing onRestart={onRestart} />;
+      return <Slide14Penutup onRestart={onRestart} />;
     default:
       return <Slide01Cover onStart={onNext} />;
   }

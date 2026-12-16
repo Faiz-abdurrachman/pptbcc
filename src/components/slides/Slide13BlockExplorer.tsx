@@ -22,10 +22,10 @@ const RECEIPT_FIELDS = [
     label: "Transaction Hash",
     value: "0x9f4a8c2e71b0d53e4a912c8f...d31e2b",
     theoryTag: "Hashing",
-    theoryTitle: "Sidik Jari Unik Transaksi",
+    theoryTitle: "Nomor Resi Unik Transaksi",
     explanation:
-      "Hasil fungsi hashing dari seluruh detail transaksi kalian. Kalau satu angka nominal atau alamat tujuan beda, kode hash ini langsung berubah total.",
-    analogyLink: "Sama seperti SHA-256 yang baru kita uji di live playground.",
+      "Sidik jari kriptografi dari transaksimu. Beda satu angka nominal atau alamat tujuan, kode hash ini langsung berubah total.",
+    analogyLink: "Sama persis dengan SHA-256 yang tadi kita uji live.",
     icon: Fingerprint,
   },
   {
@@ -34,10 +34,10 @@ const RECEIPT_FIELDS = [
     value: "Success",
     isStatusPill: true,
     theoryTag: "Jaringan Node",
-    theoryTitle: "Tervalidasi Mayoritas Node",
+    theoryTitle: "Disetujui Mayoritas Node",
     explanation:
-      "Transaksi sudah dicek tanda tangan digital dan saldonya, lalu disetujui jaringan komputer Node independen di seluruh dunia.",
-    analogyLink: "50 buku kas di kelas sepakat mencatat transaksi ini.",
+      "Tanda tangan dompet dan saldomu sudah dicek, lalu dicatat serentak oleh jaringan komputer Node independen.",
+    analogyLink: "Seperti 50 buku kas kelas yang sepakat mencatat setoranmu.",
     icon: Network,
   },
   {
@@ -47,8 +47,8 @@ const RECEIPT_FIELDS = [
     theoryTag: "Immutability",
     theoryTitle: "Terkunci di Blok Hijau Permanen",
     explanation:
-      "Nomor urut blok tempat transaksi kalian terkunci. Status Finalized artinya sudah final dan tidak bisa dihapus atau diubah lagi.",
-    analogyLink: "Blok hijau permanen seperti di demo Anders Brownworth.",
+      "Nomor blok tempat transaksimu terkunci dalam rantai. Status Finalized artinya permanen dan tidak bisa dihapus lagi.",
+    analogyLink: "Blok hijau terkunci seperti di simulasi Anders Brownworth.",
     icon: Lock,
   },
   {
@@ -57,10 +57,10 @@ const RECEIPT_FIELDS = [
     value: "0x71C7...976F ke 0x3bE2...41C0",
     isFromTo: true,
     theoryTag: "Public Address",
-    theoryTitle: "Transaksi Peer-to-Peer Transparan",
+    theoryTitle: "Kirim Langsung Tanpa Server Bank",
     explanation:
-      "Perpindahan 0.001 ETH testnet langsung dari dompet kalian ke dompet teman sebangku tanpa lewat server bank, hanya menampilkan alamat publik.",
-    analogyLink: "Public Address aman dilihat publik layaknya nomor rekening.",
+      "Perpindahan 0.001 ETH langsung dari dompetmu ke dompet teman. Yang tampil ke publik hanya nomor rekening 0x, bukan Seed Phrase.",
+    analogyLink: "Public Address terbuka untuk audit seperti cek resi paket.",
     icon: ArrowRightLeft,
   },
   {
@@ -68,15 +68,15 @@ const RECEIPT_FIELDS = [
     label: "Transaction Fee",
     value: "0.000042 ETH (21,000 Gas)",
     theoryTag: "Gas Fee & PoS",
-    theoryTitle: "Ongkos Komputasi Validator PoS",
+    theoryTitle: "Upah Validator Proof of Stake",
     explanation:
-      "Bukti biaya komputasi (Gas Fee) yang dibayar ke validator Proof of Stake untuk menjaga jaringan Sepolia/Ethereum dan mencegah spam.",
-    analogyLink: "Tarif ojol komputasi, bukan pajak untuk satu pemilik pusat.",
+      "Ongkos komputasi yang dibayarkan ke validator jaringan Sepolia/Ethereum untuk memproses blok dan mencegah spam.",
+    analogyLink: "Tarif ojol komputasi, dibayar pakai ETH testnet gratis.",
     icon: Fuel,
   },
 ] as const;
 
-export function Slide15BlockExplorer() {
+export function Slide13BlockExplorer() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const activeField = RECEIPT_FIELDS[selectedIndex];
   const ActiveIcon = activeField.icon;
@@ -84,9 +84,9 @@ export function Slide15BlockExplorer() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Block Explorer"
-        title="Bedah Anatomi Block Explorer"
-        subtitle="Klik tiap kolom struk transaksi di kiri untuk melihat kaitannya dengan teori Day 1."
+        eyebrow="Bukti Nyata"
+        title="Bedah Struk di Block Explorer"
+        subtitle="Klik tiap baris struk transaksi Sepolia untuk melihat semua teori mesin tadi bekerja nyata."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
@@ -98,7 +98,6 @@ export function Slide15BlockExplorer() {
           variants={FADE_UP_ITEM}
           className="lg:col-span-7 liquid-glass rounded-[28px] overflow-hidden flex flex-col"
         >
-          {/* Explorer Top Chrome */}
           <div className="px-5 py-3.5 border-b border-[#0F172A]/[0.08] bg-white/55 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <SearchCheck
@@ -106,7 +105,7 @@ export function Slide15BlockExplorer() {
                 strokeWidth={1.75}
               />
               <span className="font-mono text-xs font-bold text-[#0F172A]">
-                Sepolia / Base Sepolia Explorer
+                sepolia.etherscan.io
               </span>
             </div>
             <span className="font-mono text-[11px] font-semibold text-[#0284C7] bg-[#E0F2FE] border border-[#BAE6FD] px-2.5 py-0.5 rounded-full">
@@ -114,7 +113,6 @@ export function Slide15BlockExplorer() {
             </span>
           </div>
 
-          {/* Clickable Receipt Rows */}
           <div className="p-3 sm:p-4 space-y-2 flex-1">
             {RECEIPT_FIELDS.map((field, idx) => {
               const isSelected = idx === selectedIndex;
@@ -160,7 +158,7 @@ export function Slide15BlockExplorer() {
           </div>
         </motion.div>
 
-        {/* Right: Liquid Glass Theory Connection Popover */}
+        {/* Right: Theory Connection Inspector */}
         <div className="lg:col-span-5 flex flex-col">
           <AnimatePresence mode="wait">
             <motion.div
@@ -185,7 +183,7 @@ export function Slide15BlockExplorer() {
                 </div>
 
                 <span className="font-mono text-xs text-[#475569] block mb-1">
-                  Kolom {selectedIndex + 1} dari {RECEIPT_FIELDS.length}:{" "}
+                  Baris {selectedIndex + 1} dari {RECEIPT_FIELDS.length}:{" "}
                   {activeField.label}
                 </span>
 
@@ -201,9 +199,9 @@ export function Slide15BlockExplorer() {
               <div className="mt-6 pt-4 border-t border-[#0F172A]/[0.08] flex items-end justify-between gap-3">
                 <div>
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0284C7] block mb-1">
-                    Kaitannya dengan Analogi Tadi
+                    Nyambung ke Teori Tadi
                   </span>
-                  <p className="text-[14px] text-[#475569] font-medium leading-relaxed">
+                  <p className="text-[14px] text-[#475569] font-medium leading-snug">
                     {activeField.analogyLink}
                   </p>
                 </div>
@@ -211,7 +209,9 @@ export function Slide15BlockExplorer() {
                 <button
                   type="button"
                   onClick={() =>
-                    setSelectedIndex((prev) => (prev + 1) % RECEIPT_FIELDS.length)
+                    setSelectedIndex(
+                      (prev) => (prev + 1) % RECEIPT_FIELDS.length
+                    )
                   }
                   className="shrink-0 inline-flex items-center gap-1 font-mono text-xs font-bold text-[#0284C7] hover:text-[#0369A1] bg-[#E0F2FE]/80 px-3 py-1.5 rounded-full cursor-pointer"
                 >

@@ -9,16 +9,13 @@ import {
   Zap,
   Copy,
   Check,
+  LockKeyhole,
 } from "lucide-react";
 import { SlideHeader } from "@/components/deck/GlassSurface";
 import { AGAR_SPRING, FADE_UP_ITEM } from "@/lib/motion";
 
-const BASELINE_INPUT = "Halo Maba 2026";
+const BASELINE_INPUT = "Kas Kelas: Budi 50rb";
 
-/**
- * Pure JS SHA-256 fallback ONLY when running on insecure non-localhost HTTP
- * where browser Web Crypto `crypto.subtle` is unavailable.
- */
 function sha256Fallback(message: string): string {
   const bytes = new TextEncoder().encode(message);
   const K = [
@@ -105,13 +102,13 @@ async function computeSha256(text: string): Promise<string> {
 }
 
 const PRESETS = [
-  { label: "Teks Awal: Halo Maba 2026", value: "Halo Maba 2026" },
-  { label: "+1 Spasi di Akhir", value: "Halo Maba 2026 " },
-  { label: "Ubah H jadi h", value: "halo Maba 2026" },
+  { label: "Data Asli (50rb)", value: "Kas Kelas: Budi 50rb" },
+  { label: "+1 Spasi Saja", value: "Kas Kelas: Budi 50rb " },
+  { label: "Edit Jadi 50jt", value: "Kas Kelas: Budi 50jt" },
   { label: "Input Kosong", value: "" },
 ] as const;
 
-export function Slide11LiveHashing() {
+export function Slide07LiveHashing() {
   const [input, setInput] = useState<string>(BASELINE_INPUT);
   const [baselineHash, setBaselineHash] = useState<string>(() =>
     sha256Fallback(BASELINE_INPUT)
@@ -170,20 +167,20 @@ export function Slide11LiveHashing() {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
-      // Clipboard unavailable in restricted browser contexts
+      // Clipboard unavailable
     }
   };
 
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Live Lab"
-        title="SHA-256 & Avalanche Effect"
-        subtitle="Coba ubah 1 spasi atau 1 huruf, lalu lihat seluruh 64 karakter sidik jari berubah seketika."
+        eyebrow="Kunci Mesin 01"
+        title="Hashing: Sidik Jari Digital"
+        subtitle="Seperti blender satu arah. Ubah 1 spasi di data kas kelas, seluruh 64 karakter langsung berubah."
         rightSlot={
           <span className="liquid-glass-azure rounded-full px-3.5 py-1.5 font-mono text-xs font-bold text-[#0284C7] inline-flex items-center gap-1.5">
-            <Zap className="w-3.5 h-3.5" strokeWidth={1.5} />
-            Real SHA-256 (Web Crypto)
+            <Zap className="w-3.5 h-3.5" strokeWidth={1.6} />
+            Live SHA-256
           </span>
         }
       />
@@ -193,9 +190,9 @@ export function Slide11LiveHashing() {
         initial="hidden"
         animate="visible"
         variants={FADE_UP_ITEM}
-        className="liquid-glass rounded-[28px] p-5 sm:p-6 space-y-5"
+        className="liquid-glass rounded-[28px] p-5 sm:p-6 space-y-4"
       >
-        {/* Input Row + Presets */}
+        {/* Input Row + Campus Story Presets */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
@@ -209,8 +206,8 @@ export function Slide11LiveHashing() {
               onClick={() => setInput(BASELINE_INPUT)}
               className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0284C7] hover:text-[#0369A1] cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.5} />
-              Reset ke Teks Awal
+              <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.6} />
+              Reset Data Asli
             </button>
           </div>
 
@@ -221,10 +218,9 @@ export function Slide11LiveHashing() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.stopPropagation()}
             placeholder="Ketik teks apa saja di sini..."
-            className="w-full rounded-[18px] bg-white/85 border border-[#BAE6FD] focus:border-[#0284C7] focus:ring-4 focus:ring-[#0EA5E9]/15 outline-none px-4 py-3.5 font-mono text-[16px] sm:text-[18px] font-semibold text-[#0F172A] shadow-[inset_0_2px_4px_rgba(15,23,42,0.04)] transition-all"
+            className="w-full rounded-[18px] bg-white/85 border border-[#BAE6FD] focus:border-[#0284C7] focus:ring-4 focus:ring-[#0EA5E9]/15 outline-none px-4 py-3 font-mono text-[16px] sm:text-[18px] font-semibold text-[#0F172A] shadow-[inset_0_2px_4px_rgba(15,23,42,0.04)] transition-all"
           />
 
-          {/* Quick Experiment Presets */}
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((preset) => {
               const isCurrent = input === preset.value;
@@ -248,16 +244,16 @@ export function Slide11LiveHashing() {
           </div>
         </div>
 
-        {/* Live 64-Char Visual Diff Digest Output */}
-        <div className="space-y-2.5">
+        {/* Live 64-Char Visual Diff Output */}
+        <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2">
               <Fingerprint
                 className="w-4 h-4 text-[#0284C7]"
-                strokeWidth={1.5}
+                strokeWidth={1.6}
               />
               <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#0F172A]">
-                Hasil Hash SHA-256 (Selalu 64 Karakter)
+                Hash SHA-256 (Selalu 64 Karakter)
               </span>
             </div>
 
@@ -268,20 +264,23 @@ export function Slide11LiveHashing() {
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-[#059669]" strokeWidth={1.75} />
+                  <Check
+                    className="w-3.5 h-3.5 text-[#059669]"
+                    strokeWidth={1.75}
+                  />
                   <span className="text-[#059669]">Tersalin</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  <span>Salin Hash</span>
+                  <span>Salin</span>
                 </>
               )}
             </button>
           </div>
 
-          <div className="rounded-[20px] bg-white/80 border border-white p-4 sm:p-5 shadow-[inset_0_1px_3px_rgba(15,23,42,0.05)]">
-            <div className="font-mono text-[15px] sm:text-[18px] lg:text-[20px] font-bold tracking-[0.06em] leading-[1.8] break-all select-all">
+          <div className="rounded-[20px] bg-white/85 border border-white p-4 sm:p-5 shadow-[inset_0_1px_3px_rgba(15,23,42,0.05)]">
+            <div className="font-mono text-[15px] sm:text-[18px] lg:text-[20px] font-bold tracking-[0.06em] leading-[1.75] break-all select-all">
               {currentHash.split("").map((char, idx) => {
                 const changed = char !== baselineHash[idx];
                 const isGroupBreak = idx > 0 && idx % 8 === 0;
@@ -306,10 +305,10 @@ export function Slide11LiveHashing() {
           </div>
         </div>
 
-        {/* Status & Avalanche Metrics Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+        {/* Status Bar + Git/HTTPS Engineering Tie-In */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
           <div
-            className={`sm:col-span-7 rounded-[18px] px-4 py-3 flex items-center gap-3 ${
+            className={`lg:col-span-7 rounded-[16px] px-4 py-3 flex items-center gap-3 ${
               diffMetrics.isIdentical
                 ? "liquid-glass-emerald"
                 : "liquid-glass-coral"
@@ -326,41 +325,26 @@ export function Slide11LiveHashing() {
                 strokeWidth={1.75}
               />
             )}
-            <div className="text-[14px] leading-snug">
-              {diffMetrics.isIdentical ? (
-                <span className="font-bold text-[#059669]">
-                  100% identik dengan teks awal (&ldquo;{BASELINE_INPUT}&rdquo;).
-                  Input sama selalu menghasilkan hash sama.
-                </span>
-              ) : (
-                <span className="font-bold text-[#E11D48]">
-                  Avalanche Effect aktif: {diffMetrics.changedHex} dari 64
-                  karakter ({diffMetrics.hexPct}%) langsung berubah!
-                </span>
-              )}
-            </div>
+            <span
+              className={`text-[14px] font-bold leading-snug ${
+                diffMetrics.isIdentical ? "text-[#059669]" : "text-[#E11D48]"
+              }`}
+            >
+              {diffMetrics.isIdentical
+                ? "100% identik dengan data asli. Input sama selalu menghasilkan hash sama."
+                : `Avalanche Effect: ${diffMetrics.changedHex}/64 karakter (${diffMetrics.hexPct}%) dan ~${diffMetrics.bitPct}% bit langsung berubah!`}
+            </span>
           </div>
 
-          <div className="sm:col-span-5 liquid-glass-subtle rounded-[18px] px-4 py-3 flex items-center justify-between font-mono text-xs">
-            <div>
-              <span className="text-[#475569] block text-[10px] uppercase tracking-wider">
-                Bit Berubah
-              </span>
-              <span className="text-[15px] font-extrabold text-[#0F172A]">
-                ~{diffMetrics.bitPct}%{" "}
-                <span className="text-[11px] font-medium text-[#475569]">
-                  / 256 bit
-                </span>
-              </span>
-            </div>
-            <div className="text-right">
-              <span className="text-[#475569] block text-[10px] uppercase tracking-wider">
-                Panjang Hasil
-              </span>
-              <span className="text-[15px] font-extrabold text-[#0284C7]">
-                Tetap 64 Karakter
-              </span>
-            </div>
+          <div className="lg:col-span-5 liquid-glass-subtle rounded-[16px] px-4 py-3 flex items-center gap-2.5 text-[13.5px] text-[#0F172A]">
+            <LockKeyhole
+              className="w-4 h-4 text-[#0284C7] shrink-0"
+              strokeWidth={1.6}
+            />
+            <span>
+              Mesin hash yang sama juga menjaga{" "}
+              <strong className="text-[#0284C7]">Git, HTTPS, &amp; SSH</strong>.
+            </span>
           </div>
         </div>
       </motion.div>

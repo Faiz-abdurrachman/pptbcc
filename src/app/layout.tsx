@@ -17,15 +17,16 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Study Jam Blockchain Day 1 | Informatika Angkatan 2026",
+  title: "Study Jam Web3: Tahap Pondasi | UBIC × HIMA Informatika",
   description:
-    "Deck presentasi interaktif Study Jam Blockchain Day 1: Bongkar Mitos Crypto, Pondasi Web3, dan Mesin di Balik Blockchain untuk Mahasiswa Informatika Angkatan 2026.",
-  authors: [{ name: "Study Jam Blockchain Informatika 2026" }],
+    "Deck presentasi interaktif Study Jam Web3 Tahap Pondasi oleh UBIC dan HIMA Informatika UNU Yogyakarta: cara kerja blockchain, live SHA-256, simulasi rantai blok, dompet testnet, dan bedah Block Explorer.",
+  authors: [{ name: "UBIC (UNU Blockchain Innovation Club)" }],
   keywords: [
     "Blockchain",
     "Web3",
     "Study Jam",
-    "Informatika 2026",
+    "UBIC",
+    "HIMA Informatika",
     "SHA-256",
     "Ethereum",
     "Smart Contract",
