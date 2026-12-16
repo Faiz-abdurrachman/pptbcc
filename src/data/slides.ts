@@ -75,13 +75,16 @@ export const SLIDES: SlideMeta[] = [
     slug: "blockchain-jalan-tol",
     chapter: "01 WHAT",
     chapterShort: "Jalan Tol",
-    title: "Blockchain vs. Crypto: Analogi Jalan Tol",
-    summary: "Blockchain sebagai infrastruktur jalan tol 24/7 dan Crypto sebagai kendaraan plus ongkos tol.",
-    interactiveBadge: "Kasus Kampus",
+    title: "Bedanya Blockchain dan Crypto",
+    summary: "Analogi jalan tol: Blockchain adalah jalannya (24/7), Crypto adalah saldo e-Toll untuk bayar lewat.",
+    interactiveBadge: "Analogi Jalan Tol",
     notes: {
       duration: "00:15 - 00:20 (5 menit)",
-      goal: "Pisahkan infrastruktur blockchain dari koin kripto lewat 3 contoh kampus.",
-      talkingPoints: ["Klik Kas Kelas, Voting BEM, dan Ijazah UNU."],
+      goal: "Pisahkan infrastruktur blockchain dari aset kripto tanpa ambigu lewat analogi jalan tol dan kartu e-Toll.",
+      talkingPoints: [
+        "Blockchain = jalan tolnya (terbuka 24/7). Crypto = saldo e-Toll buat bayar akses masuk gerbang.",
+        "Yang lewat di atas jalannya tidak cuma Kirim Uang, klik Kas Kelas, Voting BEM, dan Ijazah UNU.",
+      ],
     },
   },
   {
