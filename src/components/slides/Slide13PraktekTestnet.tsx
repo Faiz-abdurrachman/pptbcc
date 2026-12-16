@@ -45,11 +45,11 @@ const STEPS = [
   },
 ] as const;
 
-export function Slide12PraktekTestnet() {
+export function Slide13PraktekTestnet() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Hands-On"
+        eyebrow="Hands-On / Praktek"
         title="Misi: Kirim 0.001 ETH di Testnet"
         subtitle="Empat langkah mengirim transaksi on-chain pertamamu pakai saldo uji gratis."
         rightSlot={
@@ -68,7 +68,6 @@ export function Slide12PraktekTestnet() {
         }
       />
 
-      {/* 4 Clean Dedicated Step Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
         {STEPS.map((step, idx) => {
           const Icon = step.icon;
@@ -99,10 +98,7 @@ export function Slide12PraktekTestnet() {
                       STEP {step.num}
                     </span>
                     <div className="h-9 w-9 rounded-xl bg-white/85 border border-white flex items-center justify-center">
-                      <Icon
-                        className="w-4 h-4 text-[#0284C7]"
-                        strokeWidth={1.6}
-                      />
+                      <Icon className="w-4 h-4 text-[#0284C7]" strokeWidth={1.6} />
                     </div>
                   </div>
 
@@ -132,7 +128,6 @@ export function Slide12PraktekTestnet() {
         })}
       </div>
 
-      {/* Bottom Plan B + Next Step Strip */}
       <motion.div
         custom={4}
         initial="hidden"

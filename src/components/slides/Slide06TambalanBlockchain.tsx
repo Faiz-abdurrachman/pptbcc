@@ -14,6 +14,7 @@ import {
   Pickaxe,
   RotateCcw,
   ArrowRight,
+  Blocks,
 } from "lucide-react";
 import { SlideHeader } from "@/components/deck/GlassSurface";
 import { AGAR_SPRING, FADE_UP_ITEM } from "@/lib/motion";
@@ -25,26 +26,26 @@ const DEMO_STEPS = [
     step: "01",
     tab: "Block",
     title: "Tebak Nonce (0000)",
-    detail: "Klik Mine agar komputer menebak angka Nonce sampai hash diawali 0000.",
+    detail: "Klik Mine agar komputer menebak Nonce sampai hash diawali 0000.",
     icon: Box,
   },
   {
     step: "02",
     tab: "Blockchain",
-    title: "Rantai & Efek Domino",
-    detail: "Ubah data di Block #2, lihat Block #3 sampai #5 ikut rusak beruntun.",
+    title: "Efek Domino 5 Blok",
+    detail: "Ubah data Block #2, lihat Block #3 sampai #5 ikut rusak beruntun.",
     icon: Link2,
   },
   {
     step: "03",
     tab: "Distributed",
     title: "Hacker vs Mayoritas Node",
-    detail: "Peer B yang di-mine ulang tetap ditolak karena hash-nya beda dari Peer A dan C.",
+    detail: "Peer B yang di-mine ulang tetap ditolak karena beda dari Peer A dan C.",
     icon: Network,
   },
 ] as const;
 
-export function Slide08ChainAndDemo() {
+export function Slide06TambalanBlockchain() {
   const [chainState, setChainState] = useState<ChainState>("clean");
 
   const blocks = [
@@ -91,17 +92,17 @@ export function Slide08ChainAndDemo() {
 
   const statusNote =
     chainState === "clean"
-      ? "Semua blok saling mengunci. Prev Block #3 cocok dengan Hash Block #2 (0000c42e)."
+      ? "Tiap halaman (Block) mengelem Hash halaman sebelumnya (Prev). Rantai terkunci."
       : chainState === "tampered"
-        ? "Block #2 diedit jadi 50jt -> Hash berubah (tidak diawali 0000) -> Block #3 ikut merah!"
-        : "Walau Block #2 di-Mine ulang jadi hijau (0000f8a1), Block #3 TETAP MERAH karena Prev-nya berubah!";
+        ? "Block #2 diedit jadi 50jt -> Hash rusak -> Block #3 langsung ikut merah!"
+        : "Walau Block #2 di-Mine ulang jadi hijau (0000f8a1), Block #3 TETAP MERAH karena Prev-nya beda!";
 
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Kunci Mesin 02"
-        title="Rantai Blok & Efek Domino"
-        subtitle="Tiap blok menyimpan hash blok sebelumnya. Ubah masa lalu, seluruh rantai di depannya langsung putus."
+        eyebrow="Rakit 03 / Mengunci Masa Lalu"
+        title="Lem Halaman Lama Biar Tak Bisa Diedit"
+        subtitle="Salin sidik jari halaman sebelumnya (Prev) ke halaman baru. Ubah masa lalu, rantai di depannya putus."
         rightSlot={
           <motion.a
             href="https://andersbrownworth.com/blockchain/block"
@@ -119,13 +120,13 @@ export function Slide08ChainAndDemo() {
         }
       />
 
-      {/* Interactive 3-State Mini-Chain Simulator (Clean -> Edit -> Re-mine #2) */}
+      {/* Interactive 3-State Mini-Chain Simulator */}
       <motion.div
         custom={0}
         initial="hidden"
         animate="visible"
         variants={FADE_UP_ITEM}
-        className="liquid-glass rounded-[28px] p-5 sm:p-6 mb-4 space-y-4"
+        className="liquid-glass rounded-[28px] p-5 sm:p-5 mb-3.5 space-y-3.5"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -134,7 +135,7 @@ export function Slide08ChainAndDemo() {
               onClick={() => setChainState("tampered")}
               whileTap={{ scale: 0.97 }}
               transition={AGAR_SPRING}
-              className={`rounded-full px-4 py-2 font-mono text-xs font-bold cursor-pointer transition-colors ${
+              className={`rounded-full px-4 py-1.5 font-mono text-xs font-bold cursor-pointer transition-colors ${
                 chainState === "tampered"
                   ? "bg-[#E11D48] text-white shadow-sm"
                   : "liquid-pill text-[#E11D48] border-[#FDA4AF] hover:bg-[#FFF1F2]"
@@ -148,7 +149,7 @@ export function Slide08ChainAndDemo() {
               onClick={() => setChainState("remined2")}
               whileTap={{ scale: 0.97 }}
               transition={AGAR_SPRING}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-xs font-bold cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-xs font-bold cursor-pointer transition-colors ${
                 chainState === "remined2"
                   ? "bg-[#0284C7] text-white shadow-sm"
                   : "liquid-pill text-[#0284C7] hover:border-[#7DD3FC]"
@@ -164,7 +165,7 @@ export function Slide08ChainAndDemo() {
                 onClick={() => setChainState("clean")}
                 whileTap={{ scale: 0.97 }}
                 transition={AGAR_SPRING}
-                className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 font-mono text-xs font-semibold text-[#059669] bg-[#ECFDF5] border border-[#A7F3D0] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold text-[#059669] bg-[#ECFDF5] border border-[#A7F3D0] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
                 <span>Reset</span>
@@ -172,12 +173,12 @@ export function Slide08ChainAndDemo() {
             )}
           </div>
 
-          <span className="font-mono text-[11px] font-semibold text-[#475569]">
-            Syarat blok sah: Hash diawali <strong className="text-[#059669]">0000</strong>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#0284C7] bg-[#E0F2FE] border border-[#BAE6FD] px-3 py-1 rounded-full">
+            <Blocks className="w-3.5 h-3.5" strokeWidth={1.7} />
+            <span>Halaman (Block) + Lem (Chain) = BLOCKCHAIN</span>
           </span>
         </div>
 
-        {/* 3 Chained Blocks */}
         <div className="flex flex-col sm:flex-row items-stretch gap-2.5 sm:gap-2">
           {blocks.map((block, idx) => {
             const linkBroken = chainState !== "clean" && idx === 1;
@@ -186,11 +187,11 @@ export function Slide08ChainAndDemo() {
                 <motion.div
                   layout
                   transition={AGAR_SPRING}
-                  className={`flex-1 rounded-[20px] p-4 transition-colors ${
+                  className={`flex-1 rounded-[18px] p-3.5 transition-colors ${
                     block.valid ? "liquid-glass-emerald" : "liquid-glass-coral"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="font-mono text-xs font-extrabold text-[#0F172A]">
                       Block {block.id}{" "}
                       <span className="font-medium text-[#64748B]">
@@ -216,7 +217,7 @@ export function Slide08ChainAndDemo() {
                     </span>
                   </div>
 
-                  <div className="space-y-1 font-mono text-[11.5px]">
+                  <div className="space-y-0.5 font-mono text-[11.5px]">
                     <div className="text-[#0F172A] font-bold truncate">
                       Data: {block.data}
                     </div>
@@ -253,9 +254,8 @@ export function Slide08ChainAndDemo() {
           })}
         </div>
 
-        {/* Dynamic Causal Caption */}
         <p
-          className={`text-[14px] font-semibold px-1 ${
+          className={`text-[13.5px] font-bold px-1 ${
             chainState === "clean" ? "text-[#059669]" : "text-[#E11D48]"
           }`}
         >
@@ -263,7 +263,7 @@ export function Slide08ChainAndDemo() {
         </p>
       </motion.div>
 
-      {/* 3-Step Anders Brownworth Demo Guide (Skip Hash since Slide 7 already proved it!) */}
+      {/* 3-Step Anders Brownworth Demo Guide */}
       <motion.div
         custom={1}
         initial="hidden"
@@ -275,17 +275,17 @@ export function Slide08ChainAndDemo() {
           const Icon = s.icon;
           return (
             <div key={s.step} className="relative flex items-stretch">
-              <div className="flex-1 liquid-glass-subtle rounded-[20px] p-4 flex flex-col gap-1.5">
+              <div className="flex-1 liquid-glass-subtle rounded-[18px] p-3.5 flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[11px] font-extrabold text-[#0284C7] bg-[#E0F2FE] border border-[#BAE6FD] px-2.5 py-0.5 rounded-full">
                     {s.step} / {s.tab}
                   </span>
                   <Icon className="w-4 h-4 text-[#0284C7]" strokeWidth={1.6} />
                 </div>
-                <h3 className="text-[15px] font-extrabold text-[#0F172A] mt-0.5">
+                <h3 className="text-[14.5px] font-extrabold text-[#0F172A] mt-0.5">
                   {s.title}
                 </h3>
-                <p className="text-[13.5px] text-[#475569] leading-snug">
+                <p className="text-[13px] text-[#475569] leading-snug">
                   {s.detail}
                 </p>
               </div>

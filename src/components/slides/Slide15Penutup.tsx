@@ -14,21 +14,21 @@ import {
 import { SlideHeader } from "@/components/deck/GlassSurface";
 import { AGAR_SPRING, FADE_UP_ITEM } from "@/lib/motion";
 
-interface Slide14PenutupProps {
+interface Slide15PenutupProps {
   onRestart?: () => void;
 }
 
 const TAKEAWAYS = [
-  "Blockchain adalah buku kas bersama untuk masalah kepercayaan, bukan tempat trading saja.",
-  "Keamanannya dijaga gabungan Hash, rantai blok, jaringan Node, dan konsensus PoW/PoS.",
+  "Kamu merakit sendiri cara kerja blockchain dari nol: Node, Hashing, Rantai Blok, dan Konsensus.",
+  "Kamu tahu kapan blockchain tepat dipakai dan kapan cukup pakai database biasa.",
   "Kamu resmi kirim transaksi on-chain pertama dan membuktikannya sendiri di Block Explorer.",
 ] as const;
 
-export function Slide14Penutup({ onRestart }: Slide14PenutupProps) {
+export function Slide15Penutup({ onRestart }: Slide15PenutupProps) {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Tahap Pondasi Selesai"
+        eyebrow="What If? / Lanjut Ngoding"
         title="Transaksi Pertamamu Resmi On-Chain"
         rightSlot={
           <div className="flex items-center gap-2">
@@ -46,10 +46,7 @@ export function Slide14Penutup({ onRestart }: Slide14PenutupProps) {
                 transition={AGAR_SPRING}
                 className="liquid-pill rounded-full px-3.5 py-2 text-xs font-semibold text-[#0F172A] inline-flex items-center gap-1.5 hover:border-[#7DD3FC] cursor-pointer"
               >
-                <RotateCcw
-                  className="w-3.5 h-3.5 text-[#0284C7]"
-                  strokeWidth={1.6}
-                />
+                <RotateCcw className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={1.6} />
                 <span>Ulang</span>
               </motion.button>
             )}
@@ -58,7 +55,6 @@ export function Slide14Penutup({ onRestart }: Slide14PenutupProps) {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* Left 5 Cols: Proof of Build Checkpoint + Concise Takeaways */}
         <div className="lg:col-span-5 flex flex-col gap-4">
           <motion.div
             custom={0}
@@ -111,10 +107,7 @@ export function Slide14Penutup({ onRestart }: Slide14PenutupProps) {
             </span>
             {TAKEAWAYS.map((line) => (
               <div key={line} className="flex items-start gap-2.5">
-                <CheckCircle2
-                  className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5"
-                  strokeWidth={1.8}
-                />
+                <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" strokeWidth={1.8} />
                 <p className="text-[13.5px] text-[#0F172A] leading-snug font-medium">
                   {line}
                 </p>
@@ -123,7 +116,6 @@ export function Slide14Penutup({ onRestart }: Slide14PenutupProps) {
           </motion.div>
         </div>
 
-        {/* Right 7 Cols: Next Stage (Tahap Solidity: KasKelas.sol in Remix IDE) */}
         <motion.div
           custom={2}
           initial="hidden"
@@ -143,11 +135,11 @@ export function Slide14Penutup({ onRestart }: Slide14PenutupProps) {
             </div>
 
             <h3 className="text-[26px] sm:text-[30px] font-extrabold text-[#0F172A] tracking-tight leading-tight mb-2.5">
-              Ngoding Smart Contract KasKelas.sol
+              Gimana Kalau Buku Kas Tadi Kita Koding Sendiri?
             </h3>
 
             <p className="text-[15.5px] text-[#0F172A] leading-relaxed font-medium">
-              Pertemuan berikutnya kita langsung ubah algoritma dasar (
+              Pertemuan berikutnya kita ubah algoritma dasar (
               <code className="font-mono text-[13px] bg-white/85 px-1.5 py-0.5 rounded text-[#0284C7]">
                 variabel
               </code>
@@ -159,12 +151,11 @@ export function Slide14Penutup({ onRestart }: Slide14PenutupProps) {
               <code className="font-mono text-[13px] bg-white/85 px-1.5 py-0.5 rounded text-[#0284C7]">
                 fungsi
               </code>
-              ) menjadi Smart Contract asli lewat{" "}
+              ) menjadi Smart Contract <strong>KasKelas.sol</strong> di{" "}
               <strong>Remix IDE</strong> tanpa install berat.
             </p>
           </div>
 
-          {/* Crisp Dark Editor Code Preview tying back to the Kas Kelas thread */}
           <div className="rounded-[20px] bg-[#0F172A] p-4 sm:p-5 font-mono text-[12.5px] sm:text-[13.5px] leading-relaxed text-[#E2E8F0] shadow-lg">
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-[11px] text-[#94A3B8]">
               <span>KasKelas.sol</span>
@@ -185,16 +176,14 @@ export function Slide14Penutup({ onRestart }: Slide14PenutupProps) {
               <span className="text-[#38BDF8]">uint</span> nominal){" "}
               <span className="text-[#F472B6]">public</span> {"{"}
             </div>
-            <div className="pl-8">
-              totalKas += nominal;
-            </div>
+            <div className="pl-8">totalKas += nominal;</div>
             <div className="pl-4">{"}"}</div>
             <div>{"}"}</div>
           </div>
 
           <div className="pt-3 border-t border-[#0284C7]/20 flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-xs font-semibold text-[#0284C7]">
-              Siap ubah logika dasar jadi kode on-chain
+              Dari buku kas kertas ke Smart Contract on-chain
             </span>
             <a
               href="https://remix.ethereum.org/"

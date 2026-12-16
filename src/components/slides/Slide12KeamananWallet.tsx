@@ -12,18 +12,16 @@ import {
 import { SlideHeader } from "@/components/deck/GlassSurface";
 import { FADE_UP_ITEM } from "@/lib/motion";
 
-export function Slide11KeamananWallet() {
+export function Slide12KeamananWallet() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Wajib Paham Dulu"
+        eyebrow="Wajib Paham Sebelum Install"
         title='Tidak Ada Tombol "Lupa Password"'
         subtitle="Di blockchain tidak ada customer service. Bedakan mana yang boleh dibagi dan mana yang rahasia mutlak."
       />
 
-      {/* Dramatic High-Clarity Safe vs Danger Split */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
-        {/* SAFE: Public Address */}
         <motion.div
           custom={0}
           initial="hidden"
@@ -58,7 +56,6 @@ export function Slide11KeamananWallet() {
           </div>
         </motion.div>
 
-        {/* DANGER: Seed Phrase */}
         <motion.div
           custom={1}
           initial="hidden"
@@ -100,7 +97,6 @@ export function Slide11KeamananWallet() {
         </motion.div>
       </div>
 
-      {/* Permanent Risk Reminder Strip */}
       <motion.div
         custom={2}
         initial="hidden"
@@ -109,20 +105,14 @@ export function Slide11KeamananWallet() {
         className="grid grid-cols-1 md:grid-cols-2 gap-3"
       >
         <div className="liquid-glass-subtle rounded-[18px] px-4 py-3.5 flex items-center gap-3">
-          <KeyRound
-            className="w-4 h-4 text-[#E11D48] shrink-0"
-            strokeWidth={1.75}
-          />
+          <KeyRound className="w-4 h-4 text-[#E11D48] shrink-0" strokeWidth={1.75} />
           <p className="text-[14px] text-[#0F172A] leading-snug">
             <strong>Seed Phrase hilang = akses hilang permanen.</strong> Tidak
             ada tombol reset lewat email kampus.
           </p>
         </div>
         <div className="liquid-glass-subtle rounded-[18px] px-4 py-3.5 flex items-center gap-3">
-          <AlertTriangle
-            className="w-4 h-4 text-[#E11D48] shrink-0"
-            strokeWidth={1.75}
-          />
+          <AlertTriangle className="w-4 h-4 text-[#E11D48] shrink-0" strokeWidth={1.75} />
           <p className="text-[14px] text-[#0F172A] leading-snug">
             <strong>Salah alamat = tidak bisa dibatalkan.</strong> Gunakan
             dompet khusus latihan, jangan isi uang asli.

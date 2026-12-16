@@ -108,7 +108,7 @@ const PRESETS = [
   { label: "Input Kosong", value: "" },
 ] as const;
 
-export function Slide07LiveHashing() {
+export function Slide05TambalanHash() {
   const [input, setInput] = useState<string>(BASELINE_INPUT);
   const [baselineHash, setBaselineHash] = useState<string>(() =>
     sha256Fallback(BASELINE_INPUT)
@@ -174,9 +174,9 @@ export function Slide07LiveHashing() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Kunci Mesin 01"
-        title="Hashing: Sidik Jari Digital"
-        subtitle="Seperti blender satu arah. Ubah 1 spasi di data kas kelas, seluruh 64 karakter langsung berubah."
+        eyebrow="Rakit 02 / Sidik Jari Digital"
+        title="Cek 10.000 Baris dalam 1 Detik"
+        subtitle="Peras seluruh isi buku kas menjadi 1 kode sidik jari. Beda satu spasi, seluruh kodenya langsung berubah."
         rightSlot={
           <span className="liquid-glass-azure rounded-full px-3.5 py-1.5 font-mono text-xs font-bold text-[#0284C7] inline-flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5" strokeWidth={1.6} />
@@ -192,14 +192,13 @@ export function Slide07LiveHashing() {
         variants={FADE_UP_ITEM}
         className="liquid-glass rounded-[28px] p-5 sm:p-6 space-y-4"
       >
-        {/* Input Row + Campus Story Presets */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="sha256-live-input"
               className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#475569]"
             >
-              Data Input ({input.length} karakter)
+              Isi Buku Kas ({input.length} karakter)
             </label>
             <button
               type="button"
@@ -244,7 +243,6 @@ export function Slide07LiveHashing() {
           </div>
         </div>
 
-        {/* Live 64-Char Visual Diff Output */}
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2">
@@ -253,7 +251,7 @@ export function Slide07LiveHashing() {
                 strokeWidth={1.6}
               />
               <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#0F172A]">
-                Hash SHA-256 (Selalu 64 Karakter)
+                Hasil Sidik Jari (Selalu 64 Karakter)
               </span>
             </div>
 
@@ -305,7 +303,7 @@ export function Slide07LiveHashing() {
           </div>
         </div>
 
-        {/* Status Bar + Git/HTTPS Engineering Tie-In */}
+        {/* Status + Earn the Name ("Hashing") + Git/HTTPS */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
           <div
             className={`lg:col-span-7 rounded-[16px] px-4 py-3 flex items-center gap-3 ${
@@ -331,19 +329,19 @@ export function Slide07LiveHashing() {
               }`}
             >
               {diffMetrics.isIdentical
-                ? "100% identik dengan data asli. Input sama selalu menghasilkan hash sama."
-                : `Avalanche Effect: ${diffMetrics.changedHex}/64 karakter (${diffMetrics.hexPct}%) dan ~${diffMetrics.bitPct}% bit langsung berubah!`}
+                ? "100% cocok dengan buku asli. Input sama selalu keluar kode sama."
+                : `Avalanche Effect: ${diffMetrics.changedHex}/64 karakter (${diffMetrics.hexPct}%) langsung berubah total!`}
             </span>
           </div>
 
-          <div className="lg:col-span-5 liquid-glass-subtle rounded-[16px] px-4 py-3 flex items-center gap-2.5 text-[13.5px] text-[#0F172A]">
+          <div className="lg:col-span-5 liquid-glass-azure rounded-[16px] px-4 py-3 flex items-center gap-2.5 text-[13.5px] text-[#0F172A]">
             <LockKeyhole
               className="w-4 h-4 text-[#0284C7] shrink-0"
               strokeWidth={1.6}
             />
             <span>
-              Mesin hash yang sama juga menjaga{" "}
-              <strong className="text-[#0284C7]">Git, HTTPS, &amp; SSH</strong>.
+              Inilah <strong className="text-[#0284C7]">Hashing</strong>. Mesin
+              yang sama menjaga <strong>Git, HTTPS, &amp; SSH</strong>.
             </span>
           </div>
         </div>

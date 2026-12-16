@@ -21,7 +21,7 @@ const RECEIPT_FIELDS = [
     id: "txhash",
     label: "Transaction Hash",
     value: "0x9f4a8c2e71b0d53e4a912c8f...d31e2b",
-    theoryTag: "Hashing",
+    theoryTag: "Rakit 02: Hashing",
     theoryTitle: "Nomor Resi Unik Transaksi",
     explanation:
       "Sidik jari kriptografi dari transaksimu. Beda satu angka nominal atau alamat tujuan, kode hash ini langsung berubah total.",
@@ -33,7 +33,7 @@ const RECEIPT_FIELDS = [
     label: "Status",
     value: "Success",
     isStatusPill: true,
-    theoryTag: "Jaringan Node",
+    theoryTag: "Rakit 01: Node",
     theoryTitle: "Disetujui Mayoritas Node",
     explanation:
       "Tanda tangan dompet dan saldomu sudah dicek, lalu dicatat serentak oleh jaringan komputer Node independen.",
@@ -44,11 +44,11 @@ const RECEIPT_FIELDS = [
     id: "block",
     label: "Block",
     value: "#7,412,908 (Finalized)",
-    theoryTag: "Immutability",
+    theoryTag: "Rakit 03: Blockchain",
     theoryTitle: "Terkunci di Blok Hijau Permanen",
     explanation:
-      "Nomor blok tempat transaksimu terkunci dalam rantai. Status Finalized artinya permanen dan tidak bisa dihapus lagi.",
-    analogyLink: "Blok hijau terkunci seperti di simulasi Anders Brownworth.",
+      "Nomor halaman blok tempat transaksimu terkunci dalam rantai. Status Finalized artinya permanen dan tidak bisa dihapus lagi.",
+    analogyLink: "Halaman blok yang dilem seperti di simulasi Anders Brownworth.",
     icon: Lock,
   },
   {
@@ -67,7 +67,7 @@ const RECEIPT_FIELDS = [
     id: "fee",
     label: "Transaction Fee",
     value: "0.000042 ETH (21,000 Gas)",
-    theoryTag: "Gas Fee & PoS",
+    theoryTag: "Rakit 04: Gas Fee & PoS",
     theoryTitle: "Upah Validator Proof of Stake",
     explanation:
       "Ongkos komputasi yang dibayarkan ke validator jaringan Sepolia/Ethereum untuk memproses blok dan mencegah spam.",
@@ -76,7 +76,7 @@ const RECEIPT_FIELDS = [
   },
 ] as const;
 
-export function Slide13BlockExplorer() {
+export function Slide14BlockExplorer() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const activeField = RECEIPT_FIELDS[selectedIndex];
   const ActiveIcon = activeField.icon;
@@ -84,13 +84,12 @@ export function Slide13BlockExplorer() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Bukti Nyata"
+        eyebrow="Momen Aha!"
         title="Bedah Struk di Block Explorer"
-        subtitle="Klik tiap baris struk transaksi Sepolia untuk melihat semua teori mesin tadi bekerja nyata."
+        subtitle="Klik tiap baris struk transaksi Sepolia untuk melihat semua bagian yang kita rakit tadi bekerja nyata."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* Left: Interactive Mock Block Explorer Receipt */}
         <motion.div
           custom={0}
           initial="hidden"
@@ -100,10 +99,7 @@ export function Slide13BlockExplorer() {
         >
           <div className="px-5 py-3.5 border-b border-[#0F172A]/[0.08] bg-white/55 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <SearchCheck
-                className="w-4 h-4 text-[#0284C7]"
-                strokeWidth={1.75}
-              />
+              <SearchCheck className="w-4 h-4 text-[#0284C7]" strokeWidth={1.75} />
               <span className="font-mono text-xs font-bold text-[#0F172A]">
                 sepolia.etherscan.io
               </span>
@@ -141,10 +137,7 @@ export function Slide13BlockExplorer() {
                   ) : "isFromTo" in field && field.isFromTo ? (
                     <span className="inline-flex items-center gap-2 font-mono text-[13px] sm:text-[13.5px] font-semibold text-[#0F172A]">
                       <span>0x71C7...976F</span>
-                      <ArrowRight
-                        className="w-3.5 h-3.5 text-[#0284C7] shrink-0"
-                        strokeWidth={1.75}
-                      />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#0284C7] shrink-0" strokeWidth={1.75} />
                       <span>0x3bE2...41C0</span>
                     </span>
                   ) : (
@@ -158,7 +151,6 @@ export function Slide13BlockExplorer() {
           </div>
         </motion.div>
 
-        {/* Right: Theory Connection Inspector */}
         <div className="lg:col-span-5 flex flex-col">
           <AnimatePresence mode="wait">
             <motion.div
@@ -175,10 +167,7 @@ export function Slide13BlockExplorer() {
                     {activeField.theoryTag}
                   </span>
                   <div className="h-10 w-10 rounded-2xl bg-[#E0F2FE] border border-[#BAE6FD] flex items-center justify-center shrink-0">
-                    <ActiveIcon
-                      className="w-5 h-5 text-[#0284C7]"
-                      strokeWidth={1.5}
-                    />
+                    <ActiveIcon className="w-5 h-5 text-[#0284C7]" strokeWidth={1.5} />
                   </div>
                 </div>
 
@@ -199,7 +188,7 @@ export function Slide13BlockExplorer() {
               <div className="mt-6 pt-4 border-t border-[#0F172A]/[0.08] flex items-end justify-between gap-3">
                 <div>
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0284C7] block mb-1">
-                    Nyambung ke Teori Tadi
+                    Nyambung ke Rakit Mesin
                   </span>
                   <p className="text-[14px] text-[#475569] font-medium leading-snug">
                     {activeField.analogyLink}

@@ -7,10 +7,11 @@ Dibangun menggunakan **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**,
 ## Daftar Deck
 
 - **Deck Kickoff (`/kickoff`, 9 Slide):** Perkenalan komunitas UBIC (University Community Partner DevWeb3 Jogja), profil mentor, simulasi Web2 vs Web3 (`Saat Normal` vs `1 Server Mati`), jalur belajar 5 tahap, persiapan alat, dan checklist interaktif.
-- **Deck Tahap Pondasi (`/`, 14 Slide):** Alur sebab-akibat berbasis studi kasus kampus (`Kas Kelas` / `Voting BEM`):
-  - **Live SHA-256 Playground** (Slide 7) memakai Web Crypto API (`crypto.subtle.digest`) langsung di browser dengan visual diff karakter dan persentase *Avalanche Effect*.
-  - **Simulasi Rantai Blok & Mine Ulang** (Slide 8) yang membuktikan efek domino `Prev Hash` sebelum lanjut live demo di Anders Brownworth (`Block`, `Blockchain`, `Distributed`).
-  - **Diagram Analogi Jalan Tol** (Slide 3), **Blockchain Trilemma Interaktif** (Slide 6), **Konsep Web3 Wallet & Keamanan Seed Phrase** (Slide 10-11), dan **Inspektor Struk Block Explorer** (Slide 13).
+- **Deck Tahap Pondasi (`/`, 15 Slide):** Disusun memakai kerangka **4MAT (Why -> What -> How -> What If)** dan pendekatan **3Blue1Brown** (merakit mesin blockchain dari nol lewat teka-teki Buku Kas Tongkrongan):
+  - **Simulasi Teka-Teki Buku Kas & 5 Salinan Node** (Slide 3-4) untuk merasakan akar masalah kepercayaan dan menemukan konsep *Node* secara intuitif.
+  - **Live SHA-256 Playground** (Slide 5) memakai Web Crypto API (`crypto.subtle.digest`) langsung di browser dengan visual diff karakter dan persentase *Avalanche Effect*.
+  - **Simulasi Rantai Blok & Mine Ulang** (Slide 6) yang membuktikan efek domino `Prev Hash` sebelum lanjut live demo di Anders Brownworth (`Block`, `Blockchain`, `Distributed`).
+  - **Peta Besar Sejarah + Analogi Jalan Tol** (Slide 8), **Database vs. Blockchain + Trilemma** (Slide 9), **Cek Fakta Netralitas, MUI & OJK/BI** (Slide 10), **Keamanan Wallet & Testnet** (Slide 11-13), serta **Inspektor Struk Block Explorer** (Slide 14).
 - **Navigasi Lengkap:** Ikhtisar Slide (`G`), scrubbable progress bar, Fullscreen (`F`), URL deep-link (`#slide-N`), serta touch drag swipe untuk tablet dan ponsel.
 
 ## Pintasan Keyboard
