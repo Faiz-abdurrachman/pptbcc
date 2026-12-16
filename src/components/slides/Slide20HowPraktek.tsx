@@ -25,33 +25,33 @@ const STEPS = [
   {
     num: "02",
     title: "Buat Dompet Latihan",
-    detail: "Buat password lokal dan catat 12 kata Seed Phrase di kertas atau catatan offline.",
+    detail: "Buat password lokal dan catat 12 kata Seed Phrase di kertas offline.",
     badge: "Tanpa Uang Asli",
     icon: ShieldCheck,
   },
   {
     num: "03",
     title: "Pindah Sepolia & Isi Saldo",
-    detail: "Aktifkan Show test networks, pilih Sepolia / Base Sepolia, lalu klaim Faucet atau kirim 0x ke grup.",
+    detail: "Aktifkan Show test networks, pilih Sepolia, lalu klaim Faucet atau drop 0x di grup.",
     badge: "ETH Gratis",
     icon: Network,
   },
   {
     num: "04",
     title: "Kirim 0.001 ETH ke Teman",
-    detail: "Tukar Public Address dengan teman sebangku, kirim 0.001 ETH, lalu klik Confirm.",
+    detail: "Tukar Public Address dengan teman sebangku, kirim 0.001 ETH, klik Confirm.",
     badge: "On-Chain!",
     icon: Send,
   },
 ] as const;
 
-export function Slide11HowPraktek() {
+export function Slide20HowPraktek() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
         eyebrow="03 HOW / Hands-On"
         title="Misi: Kirim 0.001 ETH di Testnet"
-        subtitle="Empat langkah mengirim transaksi Web3 pertamamu pakai saldo uji gratis."
+        subtitle="Empat langkah mengirim transaksi Web3 pertamamu langsung dari browser."
         rightSlot={
           <motion.a
             href="https://metamask.io/download/"

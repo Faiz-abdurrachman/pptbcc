@@ -9,7 +9,6 @@ import {
   Zap,
   Copy,
   Check,
-  LockKeyhole,
 } from "lucide-react";
 import { SlideHeader } from "@/components/deck/GlassSurface";
 import { AGAR_SPRING, FADE_UP_ITEM } from "@/lib/motion";
@@ -108,7 +107,7 @@ const PRESETS = [
   { label: "Input Kosong", value: "" },
 ] as const;
 
-export function Slide08HowHashing() {
+export function Slide13HowHashing() {
   const [input, setInput] = useState<string>(BASELINE_INPUT);
   const [baselineHash, setBaselineHash] = useState<string>(() =>
     sha256Fallback(BASELINE_INPUT)
@@ -163,9 +162,9 @@ export function Slide08HowHashing() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="03 HOW / Cara Kerja Mesin 01"
-        title="Hashing: Sidik Jari Anti-Edit"
-        subtitle="Cara Web3 mendeteksi perubahan data dalam 1 detik. Tambah 1 spasi saja, seluruh kode langsung berubah."
+        eyebrow="03 HOW / Cara Kerja 02"
+        title="Hashing: Sidik Jari Digital"
+        subtitle="Ubah 1 spasi saja di data buku kas, seluruh 64 karakter sidik jari langsung berubah total."
         rightSlot={
           <span className="liquid-glass-azure rounded-full px-3.5 py-1.5 font-mono text-xs font-bold text-[#0284C7] inline-flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5" strokeWidth={1.6} />
@@ -179,7 +178,7 @@ export function Slide08HowHashing() {
         initial="hidden"
         animate="visible"
         variants={FADE_UP_ITEM}
-        className="liquid-glass rounded-[28px] p-5 sm:p-6 space-y-4"
+        className="liquid-glass rounded-[30px] p-6 sm:p-7 space-y-5"
       >
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -206,7 +205,7 @@ export function Slide08HowHashing() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.stopPropagation()}
             placeholder="Ketik teks apa saja di sini..."
-            className="w-full rounded-[18px] bg-white/85 border border-[#BAE6FD] focus:border-[#0284C7] focus:ring-4 focus:ring-[#0EA5E9]/15 outline-none px-4 py-3 font-mono text-[16px] sm:text-[18px] font-semibold text-[#0F172A] shadow-[inset_0_2px_4px_rgba(15,23,42,0.04)] transition-all"
+            className="w-full rounded-[18px] bg-white/90 border border-[#BAE6FD] focus:border-[#0284C7] focus:ring-4 focus:ring-[#0EA5E9]/15 outline-none px-4 py-3.5 font-mono text-[17px] sm:text-[19px] font-semibold text-[#0F172A] transition-all"
           />
 
           <div className="flex flex-wrap gap-2">
@@ -260,8 +259,8 @@ export function Slide08HowHashing() {
             </button>
           </div>
 
-          <div className="rounded-[20px] bg-white/85 border border-white p-4 sm:p-5 shadow-[inset_0_1px_3px_rgba(15,23,42,0.05)]">
-            <div className="font-mono text-[15px] sm:text-[18px] lg:text-[20px] font-bold tracking-[0.06em] leading-[1.75] break-all select-all">
+          <div className="rounded-[20px] bg-white/90 border border-white p-5 shadow-[inset_0_1px_3px_rgba(15,23,42,0.05)]">
+            <div className="font-mono text-[15px] sm:text-[18px] lg:text-[21px] font-bold tracking-[0.06em] leading-[1.75] break-all select-all">
               {currentHash.split("").map((char, idx) => {
                 const changed = char !== baselineHash[idx];
                 const isGroupBreak = idx > 0 && idx % 8 === 0;
@@ -282,37 +281,27 @@ export function Slide08HowHashing() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
-          <div
-            className={`lg:col-span-7 rounded-[16px] px-4 py-3 flex items-center gap-3 ${
-              diffMetrics.isIdentical
-                ? "liquid-glass-emerald"
-                : "liquid-glass-coral"
+        <div
+          className={`rounded-[18px] px-4 py-3.5 flex items-center gap-3 ${
+            diffMetrics.isIdentical
+              ? "liquid-glass-emerald"
+              : "liquid-glass-coral"
+          }`}
+        >
+          {diffMetrics.isIdentical ? (
+            <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0" strokeWidth={1.75} />
+          ) : (
+            <Zap className="w-5 h-5 text-[#E11D48] shrink-0" strokeWidth={1.75} />
+          )}
+          <span
+            className={`text-[14.5px] font-bold leading-snug ${
+              diffMetrics.isIdentical ? "text-[#059669]" : "text-[#E11D48]"
             }`}
           >
-            {diffMetrics.isIdentical ? (
-              <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0" strokeWidth={1.75} />
-            ) : (
-              <Zap className="w-5 h-5 text-[#E11D48] shrink-0" strokeWidth={1.75} />
-            )}
-            <span
-              className={`text-[14px] font-bold leading-snug ${
-                diffMetrics.isIdentical ? "text-[#059669]" : "text-[#E11D48]"
-              }`}
-            >
-              {diffMetrics.isIdentical
-                ? "100% cocok dengan data asli. Input sama selalu keluar sidik jari sama."
-                : `Avalanche Effect: ${diffMetrics.changedHex}/64 karakter (${diffMetrics.hexPct}%) langsung berubah total!`}
-            </span>
-          </div>
-
-          <div className="lg:col-span-5 liquid-glass-azure rounded-[16px] px-4 py-3 flex items-center gap-2.5 text-[13.5px] text-[#0F172A]">
-            <LockKeyhole className="w-4 h-4 text-[#0284C7] shrink-0" strokeWidth={1.6} />
-            <span>
-              Mesin hash yang sama juga menjaga{" "}
-              <strong className="text-[#0284C7]">Git, HTTPS, &amp; SSH</strong>.
-            </span>
-          </div>
+            {diffMetrics.isIdentical
+              ? "100% identik dengan data asli. Input sama selalu menghasilkan sidik jari sama."
+              : `Avalanche Effect: ${diffMetrics.changedHex}/64 karakter (${diffMetrics.hexPct}%) langsung berubah total!`}
+          </span>
         </div>
       </motion.div>
     </div>

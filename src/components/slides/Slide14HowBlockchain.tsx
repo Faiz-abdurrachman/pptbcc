@@ -6,42 +6,18 @@ import {
   ExternalLink,
   Link2,
   Unlink,
-  Network,
   CheckCircle2,
   AlertOctagon,
   MonitorPlay,
   Pickaxe,
   RotateCcw,
-  ShieldCheck,
-  Fuel,
 } from "lucide-react";
 import { SlideHeader } from "@/components/deck/GlassSurface";
 import { AGAR_SPRING, FADE_UP_ITEM } from "@/lib/motion";
 
 type ChainState = "clean" | "tampered" | "remined2";
 
-const NETWORK_PILLARS = [
-  {
-    title: "Node (50 Buku Kas)",
-    detail:
-      "Ribuan komputer memegang salinan identik. Satu komputer curang langsung ditolak mayoritas.",
-    icon: Network,
-  },
-  {
-    title: "Konsensus (PoW vs. PoS)",
-    detail:
-      "Bitcoin adu listrik (Mining); Ethereum pakai jaminan Staking dan hukuman Slashing (99% lebih hemat).",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Gas Fee (Anti-Spam)",
-    detail:
-      "Upah proses untuk validator sekaligus rem agar orang iseng tidak bisa bikin spam jaringan.",
-    icon: Fuel,
-  },
-] as const;
-
-export function Slide09HowChainAndNetwork() {
+export function Slide14HowBlockchain() {
   const [chainState, setChainState] = useState<ChainState>("clean");
 
   const blocks = [
@@ -88,17 +64,17 @@ export function Slide09HowChainAndNetwork() {
 
   const statusNote =
     chainState === "clean"
-      ? "Tiap blok menyimpan Hash blok sebelumnya (Prev). Rantai saling mengunci."
+      ? "Setiap blok mengunci Hash blok sebelumnya (Prev). Rantai saling terhubung."
       : chainState === "tampered"
-        ? "Block #2 diedit jadi 50jt -> Hash berubah -> Block #3 ikut merah!"
+        ? "Block #2 diedit jadi 50jt -> Hash rusak -> Block #3 langsung ikut merah!"
         : "Walau Block #2 di-Mine ulang jadi hijau (0000f8a1), Block #3 TETAP MERAH karena Prev-nya beda!";
 
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="03 HOW / Cara Kerja Mesin 02"
-        title="Rantai Blok, Node & Gas Fee"
-        subtitle="Empat penjaga keamanan di balik aplikasi Web3 dalam satu tampilan."
+        eyebrow="03 HOW / Cara Kerja 03"
+        title="Rantai Blok & Efek Domino"
+        subtitle="Tiap blok menyimpan sidik jari blok sebelumnya. Ubah masa lalu, seluruh rantai di depannya putus."
         rightSlot={
           <motion.a
             href="https://andersbrownworth.com/blockchain/block"
@@ -116,22 +92,21 @@ export function Slide09HowChainAndNetwork() {
         }
       />
 
-      {/* Top: Interactive 3-Block Chain Simulator */}
       <motion.div
         custom={0}
         initial="hidden"
         animate="visible"
         variants={FADE_UP_ITEM}
-        className="liquid-glass rounded-[28px] p-5 mb-4 space-y-3.5"
+        className="liquid-glass rounded-[30px] p-6 sm:p-8 space-y-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <motion.button
               type="button"
               onClick={() => setChainState("tampered")}
               whileTap={{ scale: 0.97 }}
               transition={AGAR_SPRING}
-              className={`rounded-full px-4 py-1.5 font-mono text-xs font-bold cursor-pointer transition-colors ${
+              className={`rounded-full px-4 py-2 font-mono text-xs font-bold cursor-pointer transition-colors ${
                 chainState === "tampered"
                   ? "bg-[#E11D48] text-white shadow-sm"
                   : "liquid-pill text-[#E11D48] border-[#FDA4AF] hover:bg-[#FFF1F2]"
@@ -145,7 +120,7 @@ export function Slide09HowChainAndNetwork() {
               onClick={() => setChainState("remined2")}
               whileTap={{ scale: 0.97 }}
               transition={AGAR_SPRING}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-xs font-bold cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-xs font-bold cursor-pointer transition-colors ${
                 chainState === "remined2"
                   ? "bg-[#0284C7] text-white shadow-sm"
                   : "liquid-pill text-[#0284C7] hover:border-[#7DD3FC]"
@@ -161,7 +136,7 @@ export function Slide09HowChainAndNetwork() {
                 onClick={() => setChainState("clean")}
                 whileTap={{ scale: 0.97 }}
                 transition={AGAR_SPRING}
-                className="inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold text-[#059669] bg-[#ECFDF5] border border-[#A7F3D0] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full px-4 py-2 font-mono text-xs font-semibold text-[#059669] bg-[#ECFDF5] border border-[#A7F3D0] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
                 <span>Reset</span>
@@ -169,12 +144,12 @@ export function Slide09HowChainAndNetwork() {
             )}
           </div>
 
-          <span className="font-mono text-[11px] font-semibold text-[#475569]">
+          <span className="font-mono text-xs font-semibold text-[#475569]">
             Syarat blok sah: Hash diawali <strong className="text-[#059669]">0000</strong>
           </span>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch gap-2.5 sm:gap-2">
+        <div className="flex flex-col sm:flex-row items-stretch gap-3 sm:gap-2.5">
           {blocks.map((block, idx) => {
             const linkBroken = chainState !== "clean" && idx === 1;
             return (
@@ -182,19 +157,16 @@ export function Slide09HowChainAndNetwork() {
                 <motion.div
                   layout
                   transition={AGAR_SPRING}
-                  className={`flex-1 rounded-[18px] p-3.5 transition-colors ${
+                  className={`flex-1 rounded-[22px] p-5 transition-colors ${
                     block.valid ? "liquid-glass-emerald" : "liquid-glass-coral"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="font-mono text-xs font-extrabold text-[#0F172A]">
-                      Block {block.id}{" "}
-                      <span className="font-medium text-[#64748B]">
-                        (Nonce: {block.nonce})
-                      </span>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-mono text-sm font-extrabold text-[#0F172A]">
+                      Block {block.id}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase ${
+                      className={`inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase ${
                         block.valid ? "text-[#059669]" : "text-[#E11D48]"
                       }`}
                     >
@@ -212,7 +184,8 @@ export function Slide09HowChainAndNetwork() {
                     </span>
                   </div>
 
-                  <div className="space-y-0.5 font-mono text-[11.5px]">
+                  <div className="space-y-1.5 font-mono text-xs">
+                    <div className="text-[#64748B]">Nonce: {block.nonce}</div>
                     <div className="text-[#0F172A] font-bold truncate">
                       Data: {block.data}
                     </div>
@@ -230,7 +203,7 @@ export function Slide09HowChainAndNetwork() {
                 {idx < blocks.length - 1 && (
                   <div className="flex sm:flex-col items-center justify-center shrink-0 px-0.5 py-0.5">
                     <div
-                      className={`h-8 w-8 rounded-full flex items-center justify-center border ${
+                      className={`h-9 w-9 rounded-full flex items-center justify-center border ${
                         linkBroken
                           ? "bg-[#FFF1F2] border-[#FDA4AF] text-[#E11D48]"
                           : "bg-[#ECFDF5] border-[#A7F3D0] text-[#059669]"
@@ -250,43 +223,12 @@ export function Slide09HowChainAndNetwork() {
         </div>
 
         <p
-          className={`text-[13.5px] font-bold px-1 ${
+          className={`text-[15.5px] font-bold px-1 ${
             chainState === "clean" ? "text-[#059669]" : "text-[#E11D48]"
           }`}
         >
           {statusNote}
         </p>
-      </motion.div>
-
-      {/* Bottom: Compact 3-Card Summary of Node + PoW/PoS + Gas Fee */}
-      <motion.div
-        custom={1}
-        initial="hidden"
-        animate="visible"
-        variants={FADE_UP_ITEM}
-        className="grid grid-cols-1 md:grid-cols-3 gap-3"
-      >
-        {NETWORK_PILLARS.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={item.title}
-              className="liquid-glass-subtle rounded-[20px] p-4 flex items-start gap-3"
-            >
-              <div className="h-9 w-9 rounded-xl bg-[#E0F2FE] border border-[#BAE6FD] flex items-center justify-center shrink-0">
-                <Icon className="w-4 h-4 text-[#0284C7]" strokeWidth={1.6} />
-              </div>
-              <div>
-                <h3 className="text-[14.5px] font-extrabold text-[#0F172A] leading-snug">
-                  {item.title}
-                </h3>
-                <p className="text-[13px] text-[#475569] leading-snug mt-1">
-                  {item.detail}
-                </p>
-              </div>
-            </div>
-          );
-        })}
       </motion.div>
     </div>
   );

@@ -7,10 +7,11 @@ Dibangun menggunakan **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**,
 ## Daftar Deck
 
 - **Deck Kickoff (`/kickoff`, 9 Slide):** Perkenalan komunitas UBIC (University Community Partner DevWeb3 Jogja), profil mentor, simulasi Web2 vs Web3 (`Saat Normal` vs `1 Server Mati`), jalur belajar 5 tahap, persiapan alat, dan checklist interaktif.
-- **Deck Tahap Pondasi (`/`, 13 Slide):** Alur seimbang Web3 dan Blockchain dengan kerangka **Mitos -> WHAT -> WHY -> HOW**:
-  - **WHAT (Slide 3-5):** Evolusi Web1 -> Web2 -> Web3, Blockchain vs. Crypto (Analogi Jalan Tol + kasus kampus), dan anatomi aplikasi Web3 (dApp: Frontend + Wallet + Smart Contract).
-  - **WHY (Slide 6-7):** Masalah kepercayaan 1 admin (simulasi interaktif), Aturan Emas Database vs. Blockchain, serta Cek Fakta Netralitas, MUI 2021, OJK/BI, dan peluang anak IT.
-  - **HOW (Slide 8-13):** Live SHA-256 Playground, simulasi Rantai Blok + Mine Ulang + Anders Brownworth + Node/PoW/PoS/Gas, Web3 Wallet & Keamanan Seed Phrase, Praktek kirim 0.001 ETH Sepolia, Bedah Struk Block Explorer, dan jembatan ke `KasKelas.sol`.
+- **Deck Tahap Pondasi (`/`, 22 Slide Minimalis, 1 Slide = 1 Ide):** Alur storytelling berurutan **Mitos -> WHAT -> WHY -> HOW** agar tiap konsep dibahas satu per satu dengan lega tanpa bertumpuk:
+  - **Pembukaan & Mitos (Slide 1-2):** Cover Web3 & Blockchain + Trader vs. Builder.
+  - **01 WHAT (Slide 3-7):** Web1 & Web2 -> Web3 (Read-Write-Own) -> Blockchain vs. Crypto (Jalan Tol) -> Bitcoin ke Ethereum -> Anatomi Aplikasi Web3 (dApp).
+  - **02 WHY (Slide 8-11):** Masalah 1 Admin Curang -> Database Biasa vs. Web3 -> Cek Fakta Netralitas, MUI & OJK/BI -> Peluang Anak Informatika.
+  - **03 HOW (Slide 12-22):** Node (5 Buku) -> Live SHA-256 -> Rantai Blok & Anders Brownworth -> PoW vs. PoS -> Gas Fee -> Web3 Wallet -> Keamanan Seed Phrase -> Testnet & Faucet -> Praktek Kirim 0.001 ETH -> Bedah Block Explorer -> Penutup & `KasKelas.sol`.
 - **Navigasi Lengkap:** Ikhtisar Slide (`G`), scrubbable progress bar, Fullscreen (`F`), URL deep-link (`#slide-N`), serta touch drag swipe untuk tablet dan ponsel.
 
 ## Pintasan Keyboard

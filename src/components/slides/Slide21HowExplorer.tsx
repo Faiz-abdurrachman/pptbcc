@@ -37,7 +37,7 @@ const RECEIPT_FIELDS = [
     theoryTitle: "Disetujui Mayoritas Node",
     explanation:
       "Tanda tangan dompet dan saldomu sudah dicek, lalu dicatat serentak oleh jaringan komputer Node independen.",
-    analogyLink: "Ribuan komputer sepakat mencatat transaksimu tanpa 1 bank.",
+    analogyLink: "Seperti 50 buku kas kelas yang sepakat mencatat transaksimu.",
     icon: Network,
   },
   {
@@ -71,12 +71,12 @@ const RECEIPT_FIELDS = [
     theoryTitle: "Upah Validator Proof of Stake",
     explanation:
       "Ongkos proses yang dibayar ke validator jaringan Sepolia/Ethereum untuk mencatat blok dan mencegah spam.",
-    analogyLink: "Tarif tol jaringan, dibayar pakai ETH testnet gratis.",
+    analogyLink: "Tarif ojol komputasi, dibayar pakai ETH testnet gratis.",
     icon: Fuel,
   },
 ] as const;
 
-export function Slide12HowExplorer() {
+export function Slide21HowExplorer() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const activeField = RECEIPT_FIELDS[selectedIndex];
   const ActiveIcon = activeField.icon;
