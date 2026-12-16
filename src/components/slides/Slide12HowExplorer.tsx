@@ -21,7 +21,7 @@ const RECEIPT_FIELDS = [
     id: "txhash",
     label: "Transaction Hash",
     value: "0x9f4a8c2e71b0d53e4a912c8f...d31e2b",
-    theoryTag: "Rakit 02: Hashing",
+    theoryTag: "Hashing",
     theoryTitle: "Nomor Resi Unik Transaksi",
     explanation:
       "Sidik jari kriptografi dari transaksimu. Beda satu angka nominal atau alamat tujuan, kode hash ini langsung berubah total.",
@@ -33,22 +33,22 @@ const RECEIPT_FIELDS = [
     label: "Status",
     value: "Success",
     isStatusPill: true,
-    theoryTag: "Rakit 01: Node",
+    theoryTag: "Jaringan Node",
     theoryTitle: "Disetujui Mayoritas Node",
     explanation:
       "Tanda tangan dompet dan saldomu sudah dicek, lalu dicatat serentak oleh jaringan komputer Node independen.",
-    analogyLink: "Seperti 50 buku kas kelas yang sepakat mencatat setoranmu.",
+    analogyLink: "Ribuan komputer sepakat mencatat transaksimu tanpa 1 bank.",
     icon: Network,
   },
   {
     id: "block",
     label: "Block",
     value: "#7,412,908 (Finalized)",
-    theoryTag: "Rakit 03: Blockchain",
-    theoryTitle: "Terkunci di Blok Hijau Permanen",
+    theoryTag: "Rantai Blok",
+    theoryTitle: "Terkunci Permanen di Rantai",
     explanation:
-      "Nomor halaman blok tempat transaksimu terkunci dalam rantai. Status Finalized artinya permanen dan tidak bisa dihapus lagi.",
-    analogyLink: "Halaman blok yang dilem seperti di simulasi Anders Brownworth.",
+      "Nomor blok tempat transaksimu terkunci. Status Finalized artinya permanen dan tidak bisa dihapus lagi.",
+    analogyLink: "Blok hijau terkunci seperti di simulasi Anders Brownworth.",
     icon: Lock,
   },
   {
@@ -57,26 +57,26 @@ const RECEIPT_FIELDS = [
     value: "0x71C7...976F ke 0x3bE2...41C0",
     isFromTo: true,
     theoryTag: "Public Address",
-    theoryTitle: "Kirim Langsung Tanpa Server Bank",
+    theoryTitle: "Kirim Langsung Antar Dompet",
     explanation:
-      "Perpindahan 0.001 ETH langsung dari dompetmu ke dompet teman. Yang tampil ke publik hanya nomor rekening 0x, bukan Seed Phrase.",
-    analogyLink: "Public Address terbuka untuk audit seperti cek resi paket.",
+      "Perpindahan 0.001 ETH dari dompetmu ke teman. Yang tampil ke publik hanya nomor rekening 0x, bukan Seed Phrase.",
+    analogyLink: "Terbuka untuk audit publik seperti cek resi paket.",
     icon: ArrowRightLeft,
   },
   {
     id: "fee",
     label: "Transaction Fee",
     value: "0.000042 ETH (21,000 Gas)",
-    theoryTag: "Rakit 04: Gas Fee & PoS",
+    theoryTag: "Gas Fee & PoS",
     theoryTitle: "Upah Validator Proof of Stake",
     explanation:
-      "Ongkos komputasi yang dibayarkan ke validator jaringan Sepolia/Ethereum untuk memproses blok dan mencegah spam.",
-    analogyLink: "Tarif ojol komputasi, dibayar pakai ETH testnet gratis.",
+      "Ongkos proses yang dibayar ke validator jaringan Sepolia/Ethereum untuk mencatat blok dan mencegah spam.",
+    analogyLink: "Tarif tol jaringan, dibayar pakai ETH testnet gratis.",
     icon: Fuel,
   },
 ] as const;
 
-export function Slide14BlockExplorer() {
+export function Slide12HowExplorer() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const activeField = RECEIPT_FIELDS[selectedIndex];
   const ActiveIcon = activeField.icon;
@@ -84,9 +84,9 @@ export function Slide14BlockExplorer() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Momen Aha!"
+        eyebrow="03 HOW / Momen Aha!"
         title="Bedah Struk di Block Explorer"
-        subtitle="Klik tiap baris struk transaksi Sepolia untuk melihat semua bagian yang kita rakit tadi bekerja nyata."
+        subtitle="Klik tiap baris struk transaksi Sepolia untuk melihat semua konsep tadi bekerja nyata."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
@@ -188,7 +188,7 @@ export function Slide14BlockExplorer() {
               <div className="mt-6 pt-4 border-t border-[#0F172A]/[0.08] flex items-end justify-between gap-3">
                 <div>
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0284C7] block mb-1">
-                    Nyambung ke Rakit Mesin
+                    Bukti Nyata di Layar
                   </span>
                   <p className="text-[14px] text-[#475569] font-medium leading-snug">
                     {activeField.analogyLink}

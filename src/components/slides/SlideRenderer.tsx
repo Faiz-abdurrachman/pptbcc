@@ -3,19 +3,17 @@
 import React from "react";
 import { Slide01Cover } from "./Slide01Cover";
 import { Slide02TraderVsBuilder } from "./Slide02TraderVsBuilder";
-import { Slide03MasalahBukuKas } from "./Slide03MasalahBukuKas";
-import { Slide04TambalanNode } from "./Slide04TambalanNode";
-import { Slide05TambalanHash } from "./Slide05TambalanHash";
-import { Slide06TambalanBlockchain } from "./Slide06TambalanBlockchain";
-import { Slide07TambalanKonsensus } from "./Slide07TambalanKonsensus";
-import { Slide08SejarahJalanTol } from "./Slide08SejarahJalanTol";
-import { Slide09KapanPakaiTrilemma } from "./Slide09KapanPakaiTrilemma";
-import { Slide10HukumEtika } from "./Slide10HukumEtika";
-import { Slide11Web3Wallet } from "./Slide11Web3Wallet";
-import { Slide12KeamananWallet } from "./Slide12KeamananWallet";
-import { Slide13PraktekTestnet } from "./Slide13PraktekTestnet";
-import { Slide14BlockExplorer } from "./Slide14BlockExplorer";
-import { Slide15Penutup } from "./Slide15Penutup";
+import { Slide03WhatIsWeb3 } from "./Slide03WhatIsWeb3";
+import { Slide04WhatIsBlockchain } from "./Slide04WhatIsBlockchain";
+import { Slide05Web3Architecture } from "./Slide05Web3Architecture";
+import { Slide06WhyWeb3AndWhen } from "./Slide06WhyWeb3AndWhen";
+import { Slide07WhyLegalAndEthics } from "./Slide07WhyLegalAndEthics";
+import { Slide08HowHashing } from "./Slide08HowHashing";
+import { Slide09HowChainAndNetwork } from "./Slide09HowChainAndNetwork";
+import { Slide10HowWalletAndSafety } from "./Slide10HowWalletAndSafety";
+import { Slide11HowPraktek } from "./Slide11HowPraktek";
+import { Slide12HowExplorer } from "./Slide12HowExplorer";
+import { Slide13Closing } from "./Slide13Closing";
 
 interface SlideRendererProps {
   index: number;
@@ -30,31 +28,27 @@ export function SlideRenderer({ index, onNext, onRestart }: SlideRendererProps) 
     case 1:
       return <Slide02TraderVsBuilder />;
     case 2:
-      return <Slide03MasalahBukuKas />;
+      return <Slide03WhatIsWeb3 />;
     case 3:
-      return <Slide04TambalanNode />;
+      return <Slide04WhatIsBlockchain />;
     case 4:
-      return <Slide05TambalanHash />;
+      return <Slide05Web3Architecture />;
     case 5:
-      return <Slide06TambalanBlockchain />;
+      return <Slide06WhyWeb3AndWhen />;
     case 6:
-      return <Slide07TambalanKonsensus />;
+      return <Slide07WhyLegalAndEthics />;
     case 7:
-      return <Slide08SejarahJalanTol />;
+      return <Slide08HowHashing />;
     case 8:
-      return <Slide09KapanPakaiTrilemma />;
+      return <Slide09HowChainAndNetwork />;
     case 9:
-      return <Slide10HukumEtika />;
+      return <Slide10HowWalletAndSafety />;
     case 10:
-      return <Slide11Web3Wallet />;
+      return <Slide11HowPraktek />;
     case 11:
-      return <Slide12KeamananWallet />;
+      return <Slide12HowExplorer />;
     case 12:
-      return <Slide13PraktekTestnet />;
-    case 13:
-      return <Slide14BlockExplorer />;
-    case 14:
-      return <Slide15Penutup onRestart={onRestart} />;
+      return <Slide13Closing onRestart={onRestart} />;
     default:
       return <Slide01Cover onStart={onNext} />;
   }

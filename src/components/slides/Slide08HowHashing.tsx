@@ -108,7 +108,7 @@ const PRESETS = [
   { label: "Input Kosong", value: "" },
 ] as const;
 
-export function Slide05TambalanHash() {
+export function Slide08HowHashing() {
   const [input, setInput] = useState<string>(BASELINE_INPUT);
   const [baselineHash, setBaselineHash] = useState<string>(() =>
     sha256Fallback(BASELINE_INPUT)
@@ -140,24 +140,13 @@ export function Slide05TambalanHash() {
 
   const diffMetrics = useMemo(() => {
     let changedHex = 0;
-    let changedBits = 0;
     for (let i = 0; i < 64; i++) {
-      const a = parseInt(baselineHash[i] ?? "0", 16);
-      const b = parseInt(currentHash[i] ?? "0", 16);
-      if (a !== b) {
-        changedHex++;
-        let xor = a ^ b;
-        while (xor > 0) {
-          changedBits += xor & 1;
-          xor >>= 1;
-        }
-      }
+      if (baselineHash[i] !== currentHash[i]) changedHex++;
     }
     return {
       isIdentical: changedHex === 0,
       changedHex,
       hexPct: Math.round((changedHex / 64) * 100),
-      bitPct: Math.round((changedBits / 256) * 100),
     };
   }, [baselineHash, currentHash]);
 
@@ -174,9 +163,9 @@ export function Slide05TambalanHash() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Rakit 02 / Sidik Jari Digital"
-        title="Cek 10.000 Baris dalam 1 Detik"
-        subtitle="Peras seluruh isi buku kas menjadi 1 kode sidik jari. Beda satu spasi, seluruh kodenya langsung berubah."
+        eyebrow="03 HOW / Cara Kerja Mesin 01"
+        title="Hashing: Sidik Jari Anti-Edit"
+        subtitle="Cara Web3 mendeteksi perubahan data dalam 1 detik. Tambah 1 spasi saja, seluruh kode langsung berubah."
         rightSlot={
           <span className="liquid-glass-azure rounded-full px-3.5 py-1.5 font-mono text-xs font-bold text-[#0284C7] inline-flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5" strokeWidth={1.6} />
@@ -198,7 +187,7 @@ export function Slide05TambalanHash() {
               htmlFor="sha256-live-input"
               className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#475569]"
             >
-              Isi Buku Kas ({input.length} karakter)
+              Data Input ({input.length} karakter)
             </label>
             <button
               type="button"
@@ -246,12 +235,9 @@ export function Slide05TambalanHash() {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2">
-              <Fingerprint
-                className="w-4 h-4 text-[#0284C7]"
-                strokeWidth={1.6}
-              />
+              <Fingerprint className="w-4 h-4 text-[#0284C7]" strokeWidth={1.6} />
               <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#0F172A]">
-                Hasil Sidik Jari (Selalu 64 Karakter)
+                Hash SHA-256 (Selalu 64 Karakter)
               </span>
             </div>
 
@@ -262,10 +248,7 @@ export function Slide05TambalanHash() {
             >
               {copied ? (
                 <>
-                  <Check
-                    className="w-3.5 h-3.5 text-[#059669]"
-                    strokeWidth={1.75}
-                  />
+                  <Check className="w-3.5 h-3.5 text-[#059669]" strokeWidth={1.75} />
                   <span className="text-[#059669]">Tersalin</span>
                 </>
               ) : (
@@ -284,14 +267,10 @@ export function Slide05TambalanHash() {
                 const isGroupBreak = idx > 0 && idx % 8 === 0;
                 return (
                   <React.Fragment key={idx}>
-                    {isGroupBreak && (
-                      <span className="inline-block w-2.5 sm:w-3" />
-                    )}
+                    {isGroupBreak && <span className="inline-block w-2.5 sm:w-3" />}
                     <span
                       className={`inline-block rounded-[4px] px-[1px] transition-colors duration-200 ${
-                        changed
-                          ? "bg-[#FFE4E6] text-[#E11D48]"
-                          : "text-[#0F172A]"
+                        changed ? "bg-[#FFE4E6] text-[#E11D48]" : "text-[#0F172A]"
                       }`}
                     >
                       {char}
@@ -303,7 +282,6 @@ export function Slide05TambalanHash() {
           </div>
         </div>
 
-        {/* Status + Earn the Name ("Hashing") + Git/HTTPS */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
           <div
             className={`lg:col-span-7 rounded-[16px] px-4 py-3 flex items-center gap-3 ${
@@ -313,15 +291,9 @@ export function Slide05TambalanHash() {
             }`}
           >
             {diffMetrics.isIdentical ? (
-              <CheckCircle2
-                className="w-5 h-5 text-[#059669] shrink-0"
-                strokeWidth={1.75}
-              />
+              <CheckCircle2 className="w-5 h-5 text-[#059669] shrink-0" strokeWidth={1.75} />
             ) : (
-              <Zap
-                className="w-5 h-5 text-[#E11D48] shrink-0"
-                strokeWidth={1.75}
-              />
+              <Zap className="w-5 h-5 text-[#E11D48] shrink-0" strokeWidth={1.75} />
             )}
             <span
               className={`text-[14px] font-bold leading-snug ${
@@ -329,19 +301,16 @@ export function Slide05TambalanHash() {
               }`}
             >
               {diffMetrics.isIdentical
-                ? "100% cocok dengan buku asli. Input sama selalu keluar kode sama."
+                ? "100% cocok dengan data asli. Input sama selalu keluar sidik jari sama."
                 : `Avalanche Effect: ${diffMetrics.changedHex}/64 karakter (${diffMetrics.hexPct}%) langsung berubah total!`}
             </span>
           </div>
 
           <div className="lg:col-span-5 liquid-glass-azure rounded-[16px] px-4 py-3 flex items-center gap-2.5 text-[13.5px] text-[#0F172A]">
-            <LockKeyhole
-              className="w-4 h-4 text-[#0284C7] shrink-0"
-              strokeWidth={1.6}
-            />
+            <LockKeyhole className="w-4 h-4 text-[#0284C7] shrink-0" strokeWidth={1.6} />
             <span>
-              Inilah <strong className="text-[#0284C7]">Hashing</strong>. Mesin
-              yang sama menjaga <strong>Git, HTTPS, &amp; SSH</strong>.
+              Mesin hash yang sama juga menjaga{" "}
+              <strong className="text-[#0284C7]">Git, HTTPS, &amp; SSH</strong>.
             </span>
           </div>
         </div>

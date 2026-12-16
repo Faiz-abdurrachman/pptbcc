@@ -39,10 +39,13 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
             variants={FADE_UP_ITEM}
             className="text-[38px] sm:text-[50px] lg:text-[60px] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#0F172A]"
           >
-            Pondasi
-            <br />
+            Pondasi{" "}
             <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#0369A1] bg-clip-text text-transparent">
-              Blockchain
+              Web3
+            </span>
+            <br />
+            <span className="text-[28px] sm:text-[36px] lg:text-[42px] text-[#334155]">
+              &amp; Blockchain
             </span>
           </motion.h1>
 
@@ -53,16 +56,35 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
             variants={FADE_UP_ITEM}
             className="mt-5 text-[16px] sm:text-[18px] text-[#475569] leading-[1.55] max-w-md font-medium"
           >
-            Bongkar cara kerja mesinnya, buat dompet testnet sendiri, lalu
-            verifikasi transaksi on-chain pertamamu.
+            Pahami apa itu Web3 dan blockchain, kenapa penting buat anak IT,
+            sampai praktek kirim transaksi on-chain pertamamu.
           </motion.p>
 
+          {/* Quiet What-Why-How Roadmap Pills */}
           <motion.div
             custom={3}
             initial="hidden"
             animate="visible"
             variants={FADE_UP_ITEM}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold"
+          >
+            <span className="rounded-full bg-white/80 border border-white px-3 py-1 text-[#0284C7]">
+              01 WHAT (Web3 &amp; dApp)
+            </span>
+            <span className="rounded-full bg-white/80 border border-white px-3 py-1 text-[#475569]">
+              02 WHY (Masalah &amp; Fakta)
+            </span>
+            <span className="rounded-full bg-white/80 border border-white px-3 py-1 text-[#059669]">
+              03 HOW (Mesin &amp; Praktek)
+            </span>
+          </motion.div>
+
+          <motion.div
+            custom={4}
+            initial="hidden"
+            animate="visible"
+            variants={FADE_UP_ITEM}
+            className="mt-7 flex flex-wrap items-center gap-3.5"
           >
             {onStart && (
               <motion.button
@@ -90,7 +112,7 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
           </motion.div>
         </div>
 
-        {/* Right Bespoke Layered Visual: Chained Block + Wallet Key + Verified Receipt */}
+        {/* Right Bespoke Layered Web3 App + Smart Contract + Verified Block Visual */}
         <motion.div
           initial={{ opacity: 0, y: 16, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -102,27 +124,27 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
               viewBox="0 0 480 340"
               className="w-full h-auto"
               role="img"
-              aria-label="Ilustrasi Tahap Pondasi: rantai blok tervalidasi, dompet Web3 testnet, dan struk transaksi Sepolia Explorer"
+              aria-label="Ilustrasi aplikasi Web3: tampilan web dengan tombol Connect Wallet, kode Smart Contract KasKelas, dan bukti blok terverifikasi"
             >
               <defs>
-                <linearGradient id="fondasiWin" x1="0" y1="0" x2="1" y2="1">
+                <linearGradient id="w3Win" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#FFFFFF" />
                   <stop offset="100%" stopColor="#F0F9FF" />
                 </linearGradient>
-                <linearGradient id="fondasiBlue" x1="0" y1="0" x2="1" y2="1">
+                <linearGradient id="w3Blue" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#0284C7" />
                   <stop offset="100%" stopColor="#0EA5E9" />
                 </linearGradient>
               </defs>
 
-              {/* Main Explorer / Ledger Window */}
+              {/* Main Web3 Browser Window */}
               <rect
                 x="14"
                 y="16"
                 width="368"
-                height="242"
+                height="240"
                 rx="18"
-                fill="url(#fondasiWin)"
+                fill="url(#w3Win)"
                 stroke="#BAE6FD"
                 strokeWidth="1.8"
               />
@@ -133,7 +155,7 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
               <circle cx="34" cy="34" r="4.5" fill="#F43F5E" />
               <circle cx="49" cy="34" r="4.5" fill="#F59E0B" />
               <circle cx="64" cy="34" r="4.5" fill="#10B981" />
-              <rect x="86" y="25" width="214" height="18" rx="9" fill="#FFFFFF" />
+              <rect x="86" y="25" width="164" height="18" rx="9" fill="#FFFFFF" />
               <text
                 x="100"
                 y="37"
@@ -142,242 +164,188 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
                 fontWeight="600"
                 fontFamily="var(--font-jetbrains-mono), monospace"
               >
-                sepolia.etherscan.io/tx/0x9f4a...
+                kas-kelas.ubic.app
               </text>
-
-              {/* Chained Block Row Inside Window */}
-              <rect
-                x="28"
-                y="68"
-                width="102"
-                height="86"
-                rx="12"
-                fill="#ECFDF5"
-                stroke="#6EE7B7"
-                strokeWidth="1.5"
-              />
+              {/* Connect Wallet Pill in Navbar */}
+              <rect x="262" y="24" width="106" height="20" rx="10" fill="url(#w3Blue)" />
               <text
-                x="40"
-                y="88"
-                fill="#059669"
-                fontSize="8.5"
-                fontWeight="800"
-                fontFamily="var(--font-jetbrains-mono), monospace"
-              >
-                BLOCK #1
-              </text>
-              <text
-                x="40"
-                y="108"
-                fill="#0F172A"
-                fontSize="8.5"
-                fontWeight="700"
-                fontFamily="var(--font-plus-jakarta), sans-serif"
-              >
-                Kas: Budi 50rb
-              </text>
-              <text
-                x="40"
-                y="126"
-                fill="#64748B"
-                fontSize="7.5"
-                fontFamily="var(--font-jetbrains-mono), monospace"
-              >
-                Prev: 000000
-              </text>
-              <text
-                x="40"
-                y="141"
-                fill="#059669"
-                fontSize="7.5"
-                fontWeight="700"
-                fontFamily="var(--font-jetbrains-mono), monospace"
-              >
-                Hash: 0000a9
-              </text>
-
-              {/* Link connector 1 -> 2 */}
-              <line
-                x1="130"
-                y1="111"
-                x2="156"
-                y2="111"
-                stroke="#0284C7"
-                strokeWidth="2.2"
-                strokeDasharray="4 3"
-              />
-              <circle cx="143" cy="111" r="6" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.5" />
-
-              {/* Block #2 */}
-              <rect
-                x="156"
-                y="68"
-                width="102"
-                height="86"
-                rx="12"
-                fill="#ECFDF5"
-                stroke="#059669"
-                strokeWidth="1.7"
-              />
-              <text
-                x="168"
-                y="88"
-                fill="#059669"
-                fontSize="8.5"
-                fontWeight="800"
-                fontFamily="var(--font-jetbrains-mono), monospace"
-              >
-                BLOCK #2
-              </text>
-              <text
-                x="168"
-                y="108"
-                fill="#0F172A"
-                fontSize="8.5"
-                fontWeight="700"
-                fontFamily="var(--font-plus-jakarta), sans-serif"
-              >
-                Kas: Sari 50rb
-              </text>
-              <text
-                x="168"
-                y="126"
-                fill="#0284C7"
-                fontSize="7.5"
-                fontWeight="700"
-                fontFamily="var(--font-jetbrains-mono), monospace"
-              >
-                Prev: 0000a9
-              </text>
-              <text
-                x="168"
-                y="141"
-                fill="#059669"
-                fontSize="7.5"
-                fontWeight="700"
-                fontFamily="var(--font-jetbrains-mono), monospace"
-              >
-                Hash: 0000c4
-              </text>
-
-              {/* Link connector 2 -> 3 */}
-              <line
-                x1="258"
-                y1="111"
-                x2="284"
-                y2="111"
-                stroke="#0284C7"
-                strokeWidth="2.2"
-                strokeDasharray="4 3"
-              />
-              <circle cx="271" cy="111" r="6" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.5" />
-
-              {/* Block #3 */}
-              <rect
-                x="284"
-                y="68"
-                width="84"
-                height="86"
-                rx="12"
-                fill="#E0F2FE"
-                stroke="#0284C7"
-                strokeWidth="1.6"
-              />
-              <text
-                x="295"
-                y="88"
-                fill="#0284C7"
-                fontSize="8.5"
-                fontWeight="800"
-                fontFamily="var(--font-jetbrains-mono), monospace"
-              >
-                BLOCK #3
-              </text>
-              <text
-                x="295"
-                y="108"
-                fill="#0F172A"
-                fontSize="8.5"
-                fontWeight="700"
-                fontFamily="var(--font-plus-jakarta), sans-serif"
-              >
-                Tx Kamu
-              </text>
-              <text
-                x="295"
-                y="126"
-                fill="#0284C7"
-                fontSize="7.5"
-                fontWeight="700"
-                fontFamily="var(--font-jetbrains-mono), monospace"
-              >
-                Prev: 0000c4
-              </text>
-              <text
-                x="295"
-                y="141"
-                fill="#0284C7"
-                fontSize="7.5"
-                fontWeight="700"
-                fontFamily="var(--font-jetbrains-mono), monospace"
-              >
-                FINALIZED
-              </text>
-
-              {/* SHA-256 Digest Bar inside Window */}
-              <rect
-                x="28"
-                y="170"
-                width="340"
-                height="70"
-                rx="12"
-                fill="#0F172A"
-              />
-              <text
-                x="42"
-                y="191"
-                fill="#38BDF8"
-                fontSize="8.5"
-                fontWeight="700"
-                fontFamily="var(--font-jetbrains-mono), monospace"
-              >
-                SHA-256 SIDIK JARI TRANSAKSI
-              </text>
-              <text
-                x="42"
-                y="212"
+                x="315"
+                y="37"
+                textAnchor="middle"
                 fill="#FFFFFF"
-                fontSize="10"
-                fontWeight="700"
-                fontFamily="var(--font-jetbrains-mono), monospace"
-              >
-                0x9f4a8c2e 71b0d53e 4a91...
-              </text>
-              <text
-                x="42"
-                y="229"
-                fill="#34D399"
                 fontSize="8"
                 fontWeight="700"
                 fontFamily="var(--font-jetbrains-mono), monospace"
               >
-                TERVERIFIKASI MAYORITAS NODE
+                0x71C7...976F
               </text>
 
-              {/* Overlapping Floating Web3 Wallet Card (Right Bottom) */}
+              {/* Web3 App UI Preview Top Half */}
               <rect
-                x="274"
+                x="28"
+                y="66"
+                width="160"
+                height="86"
+                rx="12"
+                fill="#FFFFFF"
+                stroke="#BAE6FD"
+                strokeWidth="1.5"
+              />
+              <text
+                x="42"
+                y="86"
+                fill="#0284C7"
+                fontSize="8"
+                fontWeight="800"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                FRONTEND WEB3 (dApp)
+              </text>
+              <text
+                x="42"
+                y="107"
+                fill="#0F172A"
+                fontSize="12"
+                fontWeight="800"
+                fontFamily="var(--font-plus-jakarta), sans-serif"
+              >
+                Kas Kelas UNU
+              </text>
+              <text
+                x="42"
+                y="124"
+                fill="#475569"
+                fontSize="9"
+                fontWeight="600"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                Saldo: 0.45 ETH
+              </text>
+              <rect x="42" y="133" width="76" height="12" rx="6" fill="#ECFDF5" />
+              <text
+                x="80"
+                y="141.5"
+                textAnchor="middle"
+                fill="#059669"
+                fontSize="7"
+                fontWeight="800"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                TERBUKA 24/7
+              </text>
+
+              {/* Smart Contract Snippet Right Half */}
+              <rect
+                x="200"
+                y="66"
+                width="168"
+                height="86"
+                rx="12"
+                fill="#0F172A"
+              />
+              <text
+                x="212"
+                y="84"
+                fill="#38BDF8"
+                fontSize="7.8"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                KasKelas.sol
+              </text>
+              <text
+                x="212"
+                y="102"
+                fill="#F472B6"
+                fontSize="8.2"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                contract <tspan fill="#FFFFFF" fontWeight="700">Kas</tspan> {"{"}
+              </text>
+              <text
+                x="220"
+                y="118"
+                fill="#94A3B8"
+                fontSize="8"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                <tspan fill="#38BDF8">uint</tspan> saldo = <tspan fill="#34D399">50000</tspan>;
+              </text>
+              <text
+                x="220"
+                y="134"
+                fill="#94A3B8"
+                fontSize="8"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                <tspan fill="#F472B6">function</tspan> setor() ...
+              </text>
+              <text
+                x="212"
+                y="146"
+                fill="#F472B6"
+                fontSize="8.2"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                {"}"}
+              </text>
+
+              {/* Blockchain Ledger Strip Inside Bottom of Window */}
+              <rect
+                x="28"
+                y="166"
+                width="340"
+                height="74"
+                rx="12"
+                fill="#E0F2FE"
+                stroke="#7DD3FC"
+                strokeWidth="1.4"
+              />
+              <text
+                x="42"
+                y="186"
+                fill="#0284C7"
+                fontSize="8.2"
+                fontWeight="800"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                TERKUNCI DI JARINGAN BLOCKCHAIN
+              </text>
+              <text
+                x="42"
+                y="206"
+                fill="#0F172A"
+                fontSize="9.5"
+                fontWeight="700"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                Tx: 0x9f4a8c2e 71b0d53e...
+              </text>
+              <text
+                x="42"
+                y="224"
+                fill="#059669"
+                fontSize="8"
+                fontWeight="800"
+                fontFamily="var(--font-jetbrains-mono), monospace"
+              >
+                SHA-256 + MAYORITAS NODE VERIFIED
+              </text>
+
+              {/* Floating Wallet Card Bottom Right */}
+              <rect
+                x="278"
                 y="196"
-                width="192"
+                width="188"
                 height="128"
                 rx="18"
                 fill="#FFFFFF"
                 stroke="#0284C7"
                 strokeWidth="1.8"
               />
-              <rect x="290" y="212" width="96" height="20" rx="10" fill="#E0F2FE" />
+              <rect x="294" y="212" width="96" height="20" rx="10" fill="#E0F2FE" />
               <text
-                x="338"
+                x="342"
                 y="225"
                 textAnchor="middle"
                 fill="#0284C7"
@@ -385,38 +353,38 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
                 fontWeight="800"
                 fontFamily="var(--font-jetbrains-mono), monospace"
               >
-                SEPOLIA TESTNET
+                WEB3 WALLET
               </text>
               <text
-                x="290"
+                x="294"
                 y="252"
                 fill="#64748B"
                 fontSize="8"
                 fontWeight="700"
                 fontFamily="var(--font-jetbrains-mono), monospace"
               >
-                PUBLIC ADDRESS
+                SEPOLIA TESTNET
               </text>
               <text
-                x="290"
+                x="294"
                 y="269"
                 fill="#0F172A"
                 fontSize="11"
                 fontWeight="800"
                 fontFamily="var(--font-jetbrains-mono), monospace"
               >
-                0x71C7...976F
+                0.050 ETH (Gratis)
               </text>
               <rect
-                x="290"
+                x="294"
                 y="283"
-                width="160"
+                width="156"
                 height="26"
                 rx="13"
-                fill="url(#fondasiBlue)"
+                fill="url(#w3Blue)"
               />
               <text
-                x="370"
+                x="372"
                 y="300"
                 textAnchor="middle"
                 fill="#FFFFFF"
@@ -424,14 +392,14 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
                 fontWeight="700"
                 fontFamily="var(--font-plus-jakarta), sans-serif"
               >
-                Kirim 0.001 ETH Gratis
+                Sign &amp; Kirim Transaksi
               </text>
 
-              {/* Floating Verified Pill (Bottom Left) */}
+              {/* Verified Badge Bottom Left */}
               <rect
                 x="26"
                 y="276"
-                width="224"
+                width="228"
                 height="44"
                 rx="22"
                 fill="#ECFDF5"

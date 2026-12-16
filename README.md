@@ -7,11 +7,10 @@ Dibangun menggunakan **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**,
 ## Daftar Deck
 
 - **Deck Kickoff (`/kickoff`, 9 Slide):** Perkenalan komunitas UBIC (University Community Partner DevWeb3 Jogja), profil mentor, simulasi Web2 vs Web3 (`Saat Normal` vs `1 Server Mati`), jalur belajar 5 tahap, persiapan alat, dan checklist interaktif.
-- **Deck Tahap Pondasi (`/`, 15 Slide):** Disusun memakai kerangka **4MAT (Why -> What -> How -> What If)** dan pendekatan **3Blue1Brown** (merakit mesin blockchain dari nol lewat teka-teki Buku Kas Tongkrongan):
-  - **Simulasi Teka-Teki Buku Kas & 5 Salinan Node** (Slide 3-4) untuk merasakan akar masalah kepercayaan dan menemukan konsep *Node* secara intuitif.
-  - **Live SHA-256 Playground** (Slide 5) memakai Web Crypto API (`crypto.subtle.digest`) langsung di browser dengan visual diff karakter dan persentase *Avalanche Effect*.
-  - **Simulasi Rantai Blok & Mine Ulang** (Slide 6) yang membuktikan efek domino `Prev Hash` sebelum lanjut live demo di Anders Brownworth (`Block`, `Blockchain`, `Distributed`).
-  - **Peta Besar Sejarah + Analogi Jalan Tol** (Slide 8), **Database vs. Blockchain + Trilemma** (Slide 9), **Cek Fakta Netralitas, MUI & OJK/BI** (Slide 10), **Keamanan Wallet & Testnet** (Slide 11-13), serta **Inspektor Struk Block Explorer** (Slide 14).
+- **Deck Tahap Pondasi (`/`, 13 Slide):** Alur seimbang Web3 dan Blockchain dengan kerangka **Mitos -> WHAT -> WHY -> HOW**:
+  - **WHAT (Slide 3-5):** Evolusi Web1 -> Web2 -> Web3, Blockchain vs. Crypto (Analogi Jalan Tol + kasus kampus), dan anatomi aplikasi Web3 (dApp: Frontend + Wallet + Smart Contract).
+  - **WHY (Slide 6-7):** Masalah kepercayaan 1 admin (simulasi interaktif), Aturan Emas Database vs. Blockchain, serta Cek Fakta Netralitas, MUI 2021, OJK/BI, dan peluang anak IT.
+  - **HOW (Slide 8-13):** Live SHA-256 Playground, simulasi Rantai Blok + Mine Ulang + Anders Brownworth + Node/PoW/PoS/Gas, Web3 Wallet & Keamanan Seed Phrase, Praktek kirim 0.001 ETH Sepolia, Bedah Struk Block Explorer, dan jembatan ke `KasKelas.sol`.
 - **Navigasi Lengkap:** Ikhtisar Slide (`G`), scrubbable progress bar, Fullscreen (`F`), URL deep-link (`#slide-N`), serta touch drag swipe untuk tablet dan ponsel.
 
 ## Pintasan Keyboard

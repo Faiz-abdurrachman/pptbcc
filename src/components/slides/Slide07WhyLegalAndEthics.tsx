@@ -2,20 +2,19 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Cpu, BookCheck, Landmark, Scale } from "lucide-react";
+import { Cpu, BookCheck, Landmark, Globe2 } from "lucide-react";
 import { SlideHeader } from "@/components/deck/GlassSurface";
 import { FADE_UP_ITEM } from "@/lib/motion";
 
-export function Slide10HukumEtika() {
+export function Slide07WhyLegalAndEthics() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Peta Besar 03"
-        title="Cek Fakta: Netral, Etika & Legalitas RI"
-        subtitle="Pisahkan teknologinya (buku kas bersama) dari cara orang memakainya."
+        eyebrow="02 WHY / Cek Fakta & Peluang"
+        title="Netral, Legalitas RI & Peluang Anak IT"
+        subtitle="Pisahkan teknologinya dari spekulasi koin sebelum kita masuk ke cara kerja dan praktek."
       />
 
-      {/* Clean 3-Column Editorial Strip (Zero Brochure Overload) */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5 items-stretch">
         {/* Col 1: Technology Neutrality */}
         <motion.div
@@ -42,13 +41,13 @@ export function Slide10HukumEtika() {
               Seperti Internet atau Pisau
             </h3>
             <p className="text-[14.5px] text-[#0F172A] leading-relaxed">
-              Struktur blockchain hanyalah buku catatan transparan anti-curang.
-              Hukumnya kembali ke niat dan cara kita memakainya.
+              Struktur Web3 hanyalah buku catatan transparan anti-curang.
+              Hukumnya kembali ke cara kita merancang dan memakainya.
             </p>
           </div>
 
           <span className="font-mono text-[11px] font-semibold text-[#0284C7] pt-3 border-t border-[#0284C7]/20">
-            Alat untuk transparansi publik
+            Fokus pada karya bermanfaat
           </span>
         </motion.div>
 
@@ -83,7 +82,7 @@ export function Slide10HukumEtika() {
                   Dilarang
                 </span>
                 <p className="text-[13.5px] text-[#0F172A] leading-snug mt-0.5">
-                  Mata uang bayar, judi (<em>maisir</em>), utang bunga (
+                  Alat bayar mata uang, judi (<em>maisir</em>), utang bunga (
                   <em>riba</em>), aset tak jelas (<em>gharar</em>).
                 </p>
               </div>
@@ -100,7 +99,7 @@ export function Slide10HukumEtika() {
           </div>
         </motion.div>
 
-        {/* Col 3: Indonesia Law */}
+        {/* Col 3: Indonesia Regulation */}
         <motion.div
           custom={2}
           initial="hidden"
@@ -149,7 +148,7 @@ export function Slide10HukumEtika() {
         </motion.div>
       </div>
 
-      {/* Engineering Stance Strip */}
+      {/* Builder Opportunity Strip */}
       <motion.div
         custom={3}
         initial="hidden"
@@ -157,10 +156,11 @@ export function Slide10HukumEtika() {
         variants={FADE_UP_ITEM}
         className="liquid-glass-subtle rounded-[18px] px-5 py-3.5 flex items-center gap-3 text-[14.5px] text-[#0F172A]"
       >
-        <Scale className="w-4 h-4 text-[#0284C7] shrink-0" strokeWidth={1.7} />
+        <Globe2 className="w-4 h-4 text-[#0284C7] shrink-0" strokeWidth={1.7} />
         <span>
-          <strong>Posisi Study Jam UBIC:</strong> 100% fokus membangun rekayasa
-          perangkat lunak bermanfaat, bukan trading atau spekulasi koin.
+          <strong>Peluang Anak Informatika:</strong> Belajar kriptografi
+          terapan (Git/HTTPS/SSH), melatih ngoding aman, dan ikut proyek
+          open-source hingga hackathon global.
         </span>
       </motion.div>
     </div>

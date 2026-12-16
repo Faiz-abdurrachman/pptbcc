@@ -45,13 +45,13 @@ const STEPS = [
   },
 ] as const;
 
-export function Slide13PraktekTestnet() {
+export function Slide11HowPraktek() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="Hands-On / Praktek"
+        eyebrow="03 HOW / Hands-On"
         title="Misi: Kirim 0.001 ETH di Testnet"
-        subtitle="Empat langkah mengirim transaksi on-chain pertamamu pakai saldo uji gratis."
+        subtitle="Empat langkah mengirim transaksi Web3 pertamamu pakai saldo uji gratis."
         rightSlot={
           <motion.a
             href="https://metamask.io/download/"

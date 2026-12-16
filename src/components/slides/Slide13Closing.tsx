@@ -14,21 +14,21 @@ import {
 import { SlideHeader } from "@/components/deck/GlassSurface";
 import { AGAR_SPRING, FADE_UP_ITEM } from "@/lib/motion";
 
-interface Slide15PenutupProps {
+interface Slide13ClosingProps {
   onRestart?: () => void;
 }
 
 const TAKEAWAYS = [
-  "Kamu merakit sendiri cara kerja blockchain dari nol: Node, Hashing, Rantai Blok, dan Konsensus.",
-  "Kamu tahu kapan blockchain tepat dipakai dan kapan cukup pakai database biasa.",
-  "Kamu resmi kirim transaksi on-chain pertama dan membuktikannya sendiri di Block Explorer.",
+  "WHAT: Web3 menggabungkan frontend web biasa dengan Wallet dan Smart Contract di blockchain.",
+  "WHY: Dipakai hanya saat transparansi lintas pihak wajib ada, bukan pengganti semua MySQL.",
+  "HOW: Kamu sudah uji SHA-256, rantai blok, dan kirim transaksi on-chain pertamamu sendiri.",
 ] as const;
 
-export function Slide15Penutup({ onRestart }: Slide15PenutupProps) {
+export function Slide13Closing({ onRestart }: Slide13ClosingProps) {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="What If? / Lanjut Ngoding"
+        eyebrow="Tahap Pondasi Selesai"
         title="Transaksi Pertamamu Resmi On-Chain"
         rightSlot={
           <div className="flex items-center gap-2">
@@ -103,7 +103,7 @@ export function Slide15Penutup({ onRestart }: Slide15PenutupProps) {
             className="flex-1 liquid-glass rounded-[26px] p-5 space-y-3"
           >
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#0284C7] block">
-              Yang Sudah Kamu Kuasai
+              Ringkasan What, Why, How
             </span>
             {TAKEAWAYS.map((line) => (
               <div key={line} className="flex items-start gap-2.5">
@@ -135,7 +135,7 @@ export function Slide15Penutup({ onRestart }: Slide15PenutupProps) {
             </div>
 
             <h3 className="text-[26px] sm:text-[30px] font-extrabold text-[#0F172A] tracking-tight leading-tight mb-2.5">
-              Gimana Kalau Buku Kas Tadi Kita Koding Sendiri?
+              Ngoding Smart Contract KasKelas.sol
             </h3>
 
             <p className="text-[15.5px] text-[#0F172A] leading-relaxed font-medium">
@@ -151,8 +151,8 @@ export function Slide15Penutup({ onRestart }: Slide15PenutupProps) {
               <code className="font-mono text-[13px] bg-white/85 px-1.5 py-0.5 rounded text-[#0284C7]">
                 fungsi
               </code>
-              ) menjadi Smart Contract <strong>KasKelas.sol</strong> di{" "}
-              <strong>Remix IDE</strong> tanpa install berat.
+              ) menjadi Smart Contract asli lewat <strong>Remix IDE</strong>{" "}
+              tanpa install berat.
             </p>
           </div>
 
@@ -183,7 +183,7 @@ export function Slide15Penutup({ onRestart }: Slide15PenutupProps) {
 
           <div className="pt-3 border-t border-[#0284C7]/20 flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-xs font-semibold text-[#0284C7]">
-              Dari buku kas kertas ke Smart Contract on-chain
+              Lanjut bangun backend Smart Contract untuk dApp kamu
             </span>
             <a
               href="https://remix.ethereum.org/"
