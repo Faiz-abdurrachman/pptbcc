@@ -21,6 +21,7 @@ interface PresentationDeckProps {
   brandName?: string;
   overviewTitle?: string;
   durationLabel?: string;
+  headerAction?: React.ReactNode;
   renderSlide?: (
     index: number,
     helpers: { onNext: () => void; onRestart: () => void }
@@ -56,6 +57,7 @@ export function PresentationDeck({
   brandName = "UBIC Study Jam Web3",
   overviewTitle = "Ikhtisar Tahap Pondasi Blockchain",
   durationLabel = "Tahap Pondasi",
+  headerAction,
   renderSlide,
 }: PresentationDeckProps) {
   const totalSlides = slides.length;
@@ -288,20 +290,23 @@ export function PresentationDeck({
             </span>
           </button>
 
-          {/* Right: Quiet desktop shortcut cues */}
-          <div className="hidden lg:flex items-center gap-4 font-mono text-[11px] text-[#475569] shrink-0">
-            <span>
-              <strong className="text-[#0F172A]">G</strong> Grid
-            </span>
-            <span>
-              <strong className="text-[#0F172A]">F</strong> Fullscreen
-            </span>
-            <span>
-              <strong className="text-[#0F172A]">
-                {totalSlides >= 9 ? "1-9" : `1-${totalSlides}`}
-              </strong>{" "}
-              Lompat
-            </span>
+          {/* Right: Optional deck switcher + quiet desktop shortcut cues */}
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+            <div className="hidden lg:flex items-center gap-4 font-mono text-[11px] text-[#475569]">
+              <span>
+                <strong className="text-[#0F172A]">G</strong> Grid
+              </span>
+              <span>
+                <strong className="text-[#0F172A]">F</strong> Fullscreen
+              </span>
+              <span>
+                <strong className="text-[#0F172A]">
+                  {totalSlides >= 9 ? "1-9" : `1-${totalSlides}`}
+                </strong>{" "}
+                Lompat
+              </span>
+            </div>
+            {headerAction}
           </div>
         </div>
       </header>

@@ -1,5 +1,5 @@
-import { PresentationDeck } from "@/components/deck/PresentationDeck";
+import { SimpleDeck } from "@/components/simple/SimpleDeck";
 
 export default function HomePage() {
-  return <PresentationDeck />;
+  return <SimpleDeck />;
 }

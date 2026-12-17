@@ -41,14 +41,20 @@ const CASES = [
   },
 ] as const;
 
-export function Slide05BlockchainJalanTol() {
+interface Slide05BlockchainJalanTolProps {
+  eyebrow?: string;
+}
+
+export function Slide05BlockchainJalanTol({
+  eyebrow = "01 WHAT / Jangan Sampai Ketuker",
+}: Slide05BlockchainJalanTolProps) {
   const [activeId, setActiveId] = useState<string>(CASES[0].id);
   const current = CASES.find((c) => c.id === activeId) ?? CASES[0];
 
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="01 WHAT / Jangan Sampai Ketuker"
+        eyebrow={eyebrow}
         title="Bedanya Blockchain dan Crypto"
         subtitle="Bayangkan jalan tol: Blockchain adalah jalannya, Crypto adalah saldo e-Toll-nya."
       />
