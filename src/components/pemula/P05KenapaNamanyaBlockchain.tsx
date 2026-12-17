@@ -2,42 +2,19 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Link2, Unlink, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { PemulaHeader, CALM_EASE } from "./PemulaHeader";
 
 export function P05KenapaNamanyaBlockchain() {
   const [changed, setChanged] = useState(false);
 
-  const blocks = [
-    {
-      num: "Blok 1",
-      prev: "Awal",
-      isi: "Ani bayar Rp 50.000",
-      kode: "#A12",
-      ok: true,
-    },
-    {
-      num: "Blok 2",
-      prev: "#A12",
-      isi: changed ? "Budi bayar Rp 50 juta" : "Budi bayar Rp 50.000",
-      kode: changed ? "#X99" : "#B47",
-      ok: !changed,
-    },
-    {
-      num: "Blok 3",
-      prev: "#B47",
-      isi: "Sari bayar Rp 50.000",
-      kode: "#C83",
-      ok: !changed,
-    },
-  ] as const;
-
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
         step="04 / Kenapa data lama sulit diubah?"
+        analogy="Segel kuitansi berantai"
         title='Kenapa namanya "Block-Chain"?'
-        subtitle="Setiap halaman catatan (Blok) punya kode kunci unik yang disambung ke Blok sebelumnya seperti rantai."
+        subtitle="Setiap Blok menyimpan segel kode Blok sebelumnya hingga saling mengunci."
         action={
           <div className="flex items-center gap-2">
             <button
@@ -46,7 +23,7 @@ export function P05KenapaNamanyaBlockchain() {
               className={`rounded-full px-5 py-2.5 text-[14px] font-medium transition-colors cursor-pointer ${
                 changed
                   ? "bg-[#E11D48] text-white"
-                  : "bg-white/85 border border-[#0F172A]/12 text-[#0F172A] hover:border-[#E11D48]"
+                  : "bg-white/90 border border-[#0F172A]/12 text-[#0F172A] hover:border-[#E11D48]"
               }`}
             >
               {changed ? "Isi Blok 2 sudah diubah" : "Coba ubah isi Blok 2"}
@@ -56,7 +33,7 @@ export function P05KenapaNamanyaBlockchain() {
                 type="button"
                 onClick={() => setChanged(false)}
                 aria-label="Kembalikan semula"
-                className="rounded-full p-2.5 bg-white/80 border border-[#0F172A]/12 text-[#475569] hover:text-[#0F172A] cursor-pointer"
+                className="rounded-full p-2.5 bg-white/85 border border-[#0F172A]/12 text-[#475569] hover:text-[#0F172A] cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" strokeWidth={1.6} />
               </button>
@@ -69,100 +46,191 @@ export function P05KenapaNamanyaBlockchain() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: CALM_EASE }}
-        className="liquid-glass rounded-[28px] p-7 sm:p-9 space-y-7"
+        className="liquid-glass rounded-[28px] p-6 sm:p-8 space-y-5"
       >
-        <div className="flex flex-col md:flex-row items-stretch gap-3">
-          {blocks.map((blk, idx) => {
-            const brokenLink = changed && idx === 1;
-            return (
-              <React.Fragment key={blk.num}>
-                <div
-                  className={`flex-1 rounded-[22px] p-5 sm:p-6 border space-y-4 transition-colors ${
-                    blk.ok
-                      ? "bg-white/85 border-white"
-                      : "bg-[#FFF1F2] border-[#FDA4AF]"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[16px] font-semibold text-[#0F172A]">
-                      {blk.num}
-                    </span>
-                    <span
-                      className={`text-[12.5px] font-medium ${
-                        blk.ok ? "text-[#059669]" : "text-[#E11D48]"
-                      }`}
-                    >
-                      {blk.ok ? "Tersambung" : idx === 1 ? "Kode berubah" : "Tidak cocok"}
-                    </span>
-                  </div>
+        {/* Precision Interlocking Block-Chain SVG */}
+        <svg
+          viewBox="0 0 820 245"
+          className="w-full h-auto max-h-[260px]"
+          role="img"
+          aria-label="Diagram 3 blok terhubung oleh kode segel; mengubah Blok 2 mengubah segelnya menjadi #X99 sehingga rantai ke Blok 3 putus"
+        >
+          {/* BLOCK 1 */}
+          <g>
+            <rect x="18" y="24" width="222" height="196" rx="20" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="1.6" />
+            <rect x="34" y="40" width="190" height="28" rx="8" fill="#F0F9FF" />
+            <text x="46" y="58" fill="#0F172A" fontSize="13" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Blok 1
+            </text>
+            <text x="212" y="58" textAnchor="end" fill="#059669" fontSize="11" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Terkunci
+            </text>
 
-                  <div className="rounded-xl bg-[#F8FAFC] border border-[#0F172A]/8 px-3.5 py-2.5">
-                    <p className="text-[12px] text-[#64748B]">Catatan</p>
-                    <p
-                      className={`text-[15px] font-medium mt-0.5 ${
-                        !blk.ok && idx === 1 ? "text-[#E11D48]" : "text-[#0F172A]"
-                      }`}
-                    >
-                      {blk.isi}
-                    </p>
-                  </div>
+            <rect x="34" y="82" width="190" height="52" rx="12" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1" />
+            <text x="46" y="100" fill="#64748B" fontSize="10.5" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Isi catatan
+            </text>
+            <text x="46" y="121" fill="#0F172A" fontSize="14" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Ani bayar Rp 50.000
+            </text>
 
-                  <div className="space-y-1.5 text-[13.5px] font-mono">
-                    <div className="flex items-center justify-between text-[#64748B]">
-                      <span>Kunci lalu</span>
-                      <span
-                        className={
-                          !blk.ok && idx === 2
-                            ? "text-[#E11D48] font-semibold"
-                            : "text-[#334155]"
-                        }
-                      >
-                        {blk.prev}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-[#64748B]">
-                      <span>Kode blok</span>
-                      <span
-                        className={`font-semibold ${
-                          blk.ok ? "text-[#0284C7]" : "text-[#E11D48]"
-                        }`}
-                      >
-                        {blk.kode}
-                      </span>
-                    </div>
-                  </div>
-                </div>
+            <text x="36" y="162" fill="#64748B" fontSize="11.5" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Segel lalu
+            </text>
+            <text x="220" y="162" textAnchor="end" fill="#475569" fontSize="12" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Awal
+            </text>
 
-                {idx < blocks.length - 1 && (
-                  <div className="flex md:flex-col items-center justify-center shrink-0 py-1">
-                    <div
-                      className={`h-9 w-9 rounded-full flex items-center justify-center border transition-colors ${
-                        brokenLink
-                          ? "bg-[#FFF1F2] border-[#FDA4AF] text-[#E11D48]"
-                          : "bg-[#E0F2FE] border-[#7DD3FC] text-[#0284C7]"
-                      }`}
-                    >
-                      {brokenLink ? (
-                        <Unlink className="w-4 h-4" strokeWidth={1.8} />
-                      ) : (
-                        <Link2 className="w-4 h-4" strokeWidth={1.8} />
-                      )}
-                    </div>
-                  </div>
-                )}
-              </React.Fragment>
-            );
-          })}
-        </div>
+            <rect x="34" y="176" width="190" height="28" rx="8" fill="#E0F2FE" />
+            <text x="46" y="194" fill="#0369A1" fontSize="11.5" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Segel Blok 1
+            </text>
+            <text x="212" y="194" textAnchor="end" fill="#0284C7" fontSize="13" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              #A12
+            </text>
+          </g>
+
+          {/* CHAIN LINK 1 -> 2 (Always Intact) */}
+          <g>
+            <path d="M240 190 C272 190, 266 158, 298 158" fill="none" stroke="#0284C7" strokeWidth="2.4" />
+            <circle cx="270" cy="174" r="14" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.6" />
+            <rect x="263" y="170" width="8" height="8" rx="4" fill="none" stroke="#0284C7" strokeWidth="1.8" />
+            <rect x="269" y="170" width="8" height="8" rx="4" fill="none" stroke="#0284C7" strokeWidth="1.8" />
+          </g>
+
+          {/* BLOCK 2 */}
+          <g>
+            <rect
+              x="298"
+              y="24"
+              width="222"
+              height="196"
+              rx="20"
+              fill={changed ? "#FFF1F2" : "#FFFFFF"}
+              stroke={changed ? "#FB7185" : "#BAE6FD"}
+              strokeWidth="1.8"
+            />
+            <rect x="314" y="40" width="190" height="28" rx="8" fill={changed ? "#FFE4E6" : "#F0F9FF"} />
+            <text x="326" y="58" fill="#0F172A" fontSize="13" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Blok 2
+            </text>
+            <text x="492" y="58" textAnchor="end" fill={changed ? "#E11D48" : "#059669"} fontSize="11" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              {changed ? "Segel berubah" : "Terkunci"}
+            </text>
+
+            <rect
+              x="314"
+              y="82"
+              width="190"
+              height="52"
+              rx="12"
+              fill={changed ? "#FFFFFF" : "#F8FAFC"}
+              stroke={changed ? "#FDA4AF" : "#E2E8F0"}
+              strokeWidth="1.2"
+            />
+            <text x="326" y="100" fill="#64748B" fontSize="10.5" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Isi catatan
+            </text>
+            <text x="326" y="121" fill={changed ? "#E11D48" : "#0F172A"} fontSize="14" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              {changed ? "Budi bayar Rp 50 juta" : "Budi bayar Rp 50.000"}
+            </text>
+
+            <text x="316" y="162" fill="#64748B" fontSize="11.5" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Segel lalu
+            </text>
+            <text x="500" y="162" textAnchor="end" fill="#0284C7" fontSize="12" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              #A12
+            </text>
+
+            <rect x="314" y="176" width="190" height="28" rx="8" fill={changed ? "#E11D48" : "#E0F2FE"} />
+            <text x="326" y="194" fill={changed ? "#FFE4E6" : "#0369A1"} fontSize="11.5" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Segel Blok 2
+            </text>
+            <text x="492" y="194" textAnchor="end" fill={changed ? "#FFFFFF" : "#0284C7"} fontSize="13" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              {changed ? "#X99" : "#B47"}
+            </text>
+          </g>
+
+          {/* CHAIN LINK 2 -> 3 (Snaps on change) */}
+          <g>
+            <path
+              d="M520 190 C552 190, 546 158, 578 158"
+              fill="none"
+              stroke={changed ? "#E11D48" : "#0284C7"}
+              strokeWidth="2.4"
+              strokeDasharray={changed ? "5 5" : "none"}
+            />
+            <circle
+              cx="550"
+              cy="174"
+              r="14"
+              fill={changed ? "#FFF1F2" : "#E0F2FE"}
+              stroke={changed ? "#E11D48" : "#0284C7"}
+              strokeWidth="1.6"
+            />
+            {changed ? (
+              <path d="M545 169 L555 179 M555 169 L545 179" stroke="#E11D48" strokeWidth="2.2" strokeLinecap="round" />
+            ) : (
+              <>
+                <rect x="543" y="170" width="8" height="8" rx="4" fill="none" stroke="#0284C7" strokeWidth="1.8" />
+                <rect x="549" y="170" width="8" height="8" rx="4" fill="none" stroke="#0284C7" strokeWidth="1.8" />
+              </>
+            )}
+          </g>
+
+          {/* BLOCK 3 */}
+          <g>
+            <rect
+              x="578"
+              y="24"
+              width="222"
+              height="196"
+              rx="20"
+              fill={changed ? "#FFF1F2" : "#FFFFFF"}
+              stroke={changed ? "#FB7185" : "#BAE6FD"}
+              strokeWidth="1.6"
+            />
+            <rect x="594" y="40" width="190" height="28" rx="8" fill={changed ? "#FFE4E6" : "#F0F9FF"} />
+            <text x="606" y="58" fill="#0F172A" fontSize="13" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Blok 3
+            </text>
+            <text x="772" y="58" textAnchor="end" fill={changed ? "#E11D48" : "#059669"} fontSize="11" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              {changed ? "Rantai putus" : "Terkunci"}
+            </text>
+
+            <rect x="594" y="82" width="190" height="52" rx="12" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="1" />
+            <text x="606" y="100" fill="#64748B" fontSize="10.5" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Isi catatan
+            </text>
+            <text x="606" y="121" fill="#0F172A" fontSize="14" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Sari bayar Rp 50.000
+            </text>
+
+            <text x="596" y="162" fill="#64748B" fontSize="11.5" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Segel lalu
+            </text>
+            <text x="780" y="162" textAnchor="end" fill={changed ? "#E11D48" : "#0284C7"} fontSize="12" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              #B47 {changed ? "(beda)" : ""}
+            </text>
+
+            <rect x="594" y="176" width="190" height="28" rx="8" fill={changed ? "#FFE4E6" : "#E0F2FE"} />
+            <text x="606" y="194" fill={changed ? "#9F1239" : "#0369A1"} fontSize="11.5" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Segel Blok 3
+            </text>
+            <text x="772" y="194" textAnchor="end" fill={changed ? "#E11D48" : "#0284C7"} fontSize="13" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              #C83
+            </text>
+          </g>
+        </svg>
 
         <p
-          className={`text-[15.5px] font-medium text-center ${
+          className={`text-[15px] font-medium text-center ${
             changed ? "text-[#E11D48]" : "text-[#475569]"
           }`}
         >
           {changed
-            ? "Begitu isi Blok 2 diubah, kodenya berubah jadi #X99. Blok 3 masih menyimpan #B47 sehingga rantainya langsung putus."
-            : "Perhatikan: Blok 3 menyimpan kode milik Blok 2 (#B47). Kalau masa lalu diubah, satu rantai langsung ketahuan rusak."}
+            ? "Segel Blok 2 berubah jadi #X99, sementara Blok 3 masih mencatat #B47 sehingga rantai langsung putus."
+            : "Segel Blok 2 (#B47) langsung dikunci ke dalam Blok 3."}
         </p>
       </motion.div>
     </div>

@@ -14,7 +14,9 @@ import { SLIDE_VARIANTS } from "@/lib/motion";
 import { FluidBackdrop } from "./FluidBackdrop";
 import { FloatingDock } from "./FloatingDock";
 import { OverviewGrid } from "./OverviewGrid";
+import { PresenterNotesPanel } from "./PresenterNotesPanel";
 import { SlideRenderer } from "@/components/slides/SlideRenderer";
+import type { SlideScript } from "@/data/pemulaScripts";
 
 interface PresentationDeckProps {
   slides?: SlideMeta[];
@@ -23,6 +25,7 @@ interface PresentationDeckProps {
   durationLabel?: string;
   headerAction?: React.ReactNode;
   overviewExtra?: React.ReactNode;
+  presenterScripts?: Record<number, SlideScript>;
   renderSlide?: (
     index: number,
     helpers: { onNext: () => void; onRestart: () => void }
@@ -60,6 +63,7 @@ export function PresentationDeck({
   durationLabel = "Tahap Pondasi",
   headerAction,
   overviewExtra,
+  presenterScripts,
   renderSlide,
 }: PresentationDeckProps) {
   const totalSlides = slides.length;
@@ -68,6 +72,7 @@ export function PresentationDeck({
     direction: 1,
   });
   const [isGridOpen, setIsGridOpen] = useState(false);
+  const [isNotesOpen, setIsNotesOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const isTouchDevice = useSyncExternalStore(
@@ -185,7 +190,17 @@ export function PresentationDeck({
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.key === "Escape") {
-        if (isGridOpen) setIsGridOpen(false);
+        if (isGridOpen) {
+          setIsGridOpen(false);
+        } else if (isNotesOpen) {
+          setIsNotesOpen(false);
+        }
+        return;
+      }
+
+      if ((e.key === "n" || e.key === "N") && presenterScripts) {
+        e.preventDefault();
+        setIsNotesOpen((prev) => !prev);
         return;
       }
 
@@ -249,7 +264,16 @@ export function PresentationDeck({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [goNext, goPrev, goToSlide, isGridOpen, toggleFullscreen, totalSlides]);
+  }, [
+    goNext,
+    goPrev,
+    goToSlide,
+    isGridOpen,
+    isNotesOpen,
+    presenterScripts,
+    toggleFullscreen,
+    totalSlides,
+  ]);
 
   // Framer Motion drag end handler for native mobile/tablet swipe
   const handleDragEnd = (
@@ -273,99 +297,112 @@ export function PresentationDeck({
   };
 
   return (
-    <div className="relative h-[100dvh] w-full overflow-hidden flex flex-col">
+    <div className="relative h-[100dvh] w-full overflow-hidden flex flex-col lg:flex-row">
       <FluidBackdrop />
 
-      {/* Top Minimal Header Bar */}
-      <header className="relative z-20 shrink-0 px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4 pb-1">
-        <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
-          {/* Left: Single clean brand button */}
-          <button
-            type="button"
-            onClick={() => goToSlide(0)}
-            aria-label="Kembali ke slide cover"
-            className="inline-flex items-center gap-2 text-[#0F172A] hover:text-[#0284C7] transition-colors cursor-pointer py-1"
-          >
-            <Layers className="w-4 h-4 text-[#0284C7]" strokeWidth={1.6} />
-            <span className="font-bold text-xs sm:text-[13px] tracking-tight">
-              {brandName}
-            </span>
-          </button>
-
-          {/* Right: Optional deck switcher + quiet desktop shortcut cues */}
-          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
-            <div className="hidden lg:flex items-center gap-4 font-mono text-[11px] text-[#475569]">
-              <span>
-                <strong className="text-[#0F172A]">G</strong> Grid
-              </span>
-              <span>
-                <strong className="text-[#0F172A]">F</strong> Fullscreen
-              </span>
-              <span>
-                <strong className="text-[#0F172A]">
-                  {totalSlides >= 9 ? "1-9" : `1-${totalSlides}`}
-                </strong>{" "}
-                Lompat
-              </span>
-            </div>
-            {headerAction}
-          </div>
-        </div>
-      </header>
-
-      {/* Main Presentation Stage */}
-      <main
-        ref={stageScrollRef}
-        className="relative z-10 flex-1 w-full overflow-y-auto overflow-x-hidden glass-scroll px-4 sm:px-6 lg:px-10 pt-2 pb-24 sm:pb-28 flex flex-col"
-      >
-        <div className="max-w-[1200px] w-full mx-auto my-auto py-2 sm:py-4">
-          <AnimatePresence mode="wait" custom={slideState.direction} initial={false}>
-            <motion.section
-              key={currentSlide.id}
-              custom={slideState.direction}
-              variants={SLIDE_VARIANTS}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              drag={isTouchDevice ? "x" : false}
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.16}
-              dragDirectionLock
-              onDragEnd={isTouchDevice ? handleDragEnd : undefined}
-              aria-roledescription="slide"
-              aria-label={`Slide ${currentSlide.id} dari ${totalSlides}: ${currentSlide.title}`}
-              className="w-full"
+      {/* Main Slide Workspace (never covered when presenter script opens) */}
+      <div className="relative flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden">
+        {/* Top Minimal Header Bar */}
+        <header className="relative z-20 shrink-0 px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4 pb-1">
+          <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
+            {/* Left: Single clean brand button */}
+            <button
+              type="button"
+              onClick={() => goToSlide(0)}
+              aria-label="Kembali ke slide cover"
+              className="inline-flex items-center gap-2 text-[#0F172A] hover:text-[#0284C7] transition-colors cursor-pointer py-1"
             >
-              {renderSlide ? (
-                renderSlide(currentIndex, {
-                  onNext: goNext,
-                  onRestart: () => goToSlide(0),
-                })
-              ) : (
-                <SlideRenderer
-                  index={currentIndex}
-                  onNext={goNext}
-                  onRestart={() => goToSlide(0)}
-                />
-              )}
-            </motion.section>
-          </AnimatePresence>
-        </div>
-      </main>
+              <Layers className="w-4 h-4 text-[#0284C7]" strokeWidth={1.6} />
+              <span className="font-bold text-xs sm:text-[13px] tracking-tight">
+                {brandName}
+              </span>
+            </button>
 
-      {/* Floating Liquid Glass Bottom Dock */}
-      <FloatingDock
-        slides={slides}
-        currentIndex={currentIndex}
-        totalSlides={totalSlides}
-        isGridOpen={isGridOpen}
-        isFullscreen={isFullscreen}
-        onPrev={goPrev}
-        onNext={goNext}
-        onJump={goToSlide}
-        onToggleGrid={() => setIsGridOpen((prev) => !prev)}
-        onToggleFullscreen={() => void toggleFullscreen()}
-      />
+            {/* Right: Optional deck switcher + quiet desktop shortcut cues */}
+            <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+              <div className="hidden lg:flex items-center gap-4 text-[11.5px] text-[#475569]">
+                <span>
+                  <strong className="text-[#0F172A]">G</strong> Grid
+                </span>
+                <span>
+                  <strong className="text-[#0F172A]">F</strong> Fullscreen
+                </span>
+                <span>
+                  <strong className="text-[#0F172A]">
+                    {totalSlides >= 9 ? "1-9" : `1-${totalSlides}`}
+                  </strong>{" "}
+                  Lompat
+                </span>
+              </div>
+              {headerAction}
+            </div>
+          </div>
+        </header>
+
+        {/* Main Presentation Stage */}
+        <main
+          ref={stageScrollRef}
+          className="relative z-10 flex-1 w-full overflow-y-auto overflow-x-hidden glass-scroll px-4 sm:px-6 lg:px-10 pt-2 pb-24 sm:pb-28 flex flex-col"
+        >
+          <div className="max-w-[1200px] w-full mx-auto my-auto py-2 sm:py-4">
+            <AnimatePresence mode="wait" custom={slideState.direction} initial={false}>
+              <motion.section
+                key={currentSlide.id}
+                custom={slideState.direction}
+                variants={SLIDE_VARIANTS}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                drag={isTouchDevice ? "x" : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.16}
+                dragDirectionLock
+                onDragEnd={isTouchDevice ? handleDragEnd : undefined}
+                aria-roledescription="slide"
+                aria-label={`Slide ${currentSlide.id} dari ${totalSlides}: ${currentSlide.title}`}
+                className="w-full"
+              >
+                {renderSlide ? (
+                  renderSlide(currentIndex, {
+                    onNext: goNext,
+                    onRestart: () => goToSlide(0),
+                  })
+                ) : (
+                  <SlideRenderer
+                    index={currentIndex}
+                    onNext={goNext}
+                    onRestart={() => goToSlide(0)}
+                  />
+                )}
+              </motion.section>
+            </AnimatePresence>
+          </div>
+        </main>
+
+        {/* Floating Liquid Glass Bottom Dock (centered inside slide workspace) */}
+        <FloatingDock
+          slides={slides}
+          currentIndex={currentIndex}
+          totalSlides={totalSlides}
+          isGridOpen={isGridOpen}
+          isFullscreen={isFullscreen}
+          onPrev={goPrev}
+          onNext={goNext}
+          onJump={goToSlide}
+          onToggleGrid={() => setIsGridOpen((prev) => !prev)}
+          onToggleFullscreen={() => void toggleFullscreen()}
+        />
+      </div>
+
+      {/* Stealth Presenter Script Panel (toggled exclusively via N key) */}
+      {isNotesOpen && presenterScripts && (
+        <PresenterNotesPanel
+          slides={slides}
+          currentIndex={currentIndex}
+          scripts={presenterScripts}
+          onClose={() => setIsNotesOpen(false)}
+        />
+      )}
 
       {/* Visual Slide Overview Grid Overlay */}
       <OverviewGrid

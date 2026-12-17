@@ -84,7 +84,7 @@ export function FloatingDock({
   return (
     <nav
       aria-label="Navigasi slide presentasi"
-      className="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-20px)] sm:w-auto max-w-[680px] pb-[env(safe-area-inset-bottom)]"
+      className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-20px)] sm:w-auto max-w-[680px] pb-[env(safe-area-inset-bottom)]"
     >
       <div className="liquid-glass-elevated rounded-full px-2 sm:px-3 py-1.5 sm:py-2 flex items-center justify-between sm:justify-center gap-1.5 sm:gap-2.5">
         {/* Prev button */}

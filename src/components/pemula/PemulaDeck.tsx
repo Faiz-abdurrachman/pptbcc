@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PresentationDeck } from "@/components/deck/PresentationDeck";
 import { PEMULA_SLIDES } from "@/data/pemulaSlides";
+import { PEMULA_SCRIPTS } from "@/data/pemulaScripts";
 import { P01Cover } from "./P01Cover";
 import { P02InternetSekarang } from "./P02InternetSekarang";
 import { P03ApaItuWeb3 } from "./P03ApaItuWeb3";
@@ -25,6 +26,7 @@ export function PemulaDeck() {
       brandName="UBIC Study Jam Web3"
       overviewTitle="Kenalan dengan Web3 & Blockchain (12 Slide)"
       durationLabel="Panduan Pemula"
+      presenterScripts={PEMULA_SCRIPTS}
       overviewExtra={
         <div className="flex flex-wrap items-center gap-2">
           <Link

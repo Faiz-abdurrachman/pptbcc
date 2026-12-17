@@ -2,65 +2,99 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { KeyRound, ShieldCheck, ArrowRight } from "lucide-react";
 import { PemulaHeader, CALM_EASE } from "./PemulaHeader";
 
 export function P09Web3Wallet() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="08 / Alat pertama buat masuk ke Web3"
+        step="08 / Alat masuk ke Web3"
+        analogy="Gantungan kunci loker bank"
         title="Apa itu Web3 Wallet?"
-        subtitle="Namanya memang dompet, tapi bukan tempat menyimpan uang di HP seperti GoPay. Dompet Web3 itu seperti gantungan kunci."
+        subtitle="Bukan dompet tempat uang disimpan di HP, tapi gantungan kunci pembuka lokermu di Blockchain."
       />
 
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: CALM_EASE }}
-        className="liquid-glass rounded-[28px] p-7 sm:p-10 space-y-8"
+        className="liquid-glass rounded-[28px] p-6 sm:p-8 space-y-5"
       >
-        <div className="grid grid-cols-1 md:grid-cols-11 gap-6 items-center">
-          {/* Left: Wallet = Keychain */}
-          <div className="md:col-span-5 rounded-[22px] bg-white/90 border border-white p-6 space-y-3">
-            <div className="h-11 w-11 rounded-2xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center">
-              <KeyRound className="w-5 h-5" strokeWidth={1.7} />
-            </div>
-            <p className="text-[13px] font-medium text-[#0284C7]">
-              Di HP atau browser kamu (MetaMask / Rabby)
-            </p>
-            <h3 className="text-[21px] font-medium text-[#0F172A]">
-              Hanya menyimpan kunci akses
-            </h3>
-            <p className="text-[14.5px] text-[#475569] leading-[1.6]">
-              Dipakai untuk membuka pintu aplikasi Web3 dan menyetujui pengiriman aset.
-            </p>
-          </div>
+        {/* Precision Keychain-to-Blockchain-Vault SVG */}
+        <svg
+          viewBox="0 0 820 225"
+          className="w-full h-auto max-h-[245px]"
+          role="img"
+          aria-label="Diagram Web3 Wallet di HP hanya memegang kunci akses, sedangkan saldo dan aset hidup di loker jaringan Blockchain"
+        >
+          {/* Left: Phone / Browser Holding Key Only */}
+          <g>
+            <rect x="24" y="18" width="290" height="188" rx="22" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="1.8" />
+            <rect x="44" y="34" width="166" height="24" rx="12" fill="#E0F2FE" />
+            <text x="127" y="50" textAnchor="middle" fill="#0284C7" fontSize="11.5" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
+              HP / Browser (MetaMask)
+            </text>
 
-          {/* Center Connector */}
-          <div className="md:col-span-1 flex flex-col items-center justify-center gap-1 text-[#0284C7]">
-            <ArrowRight className="w-5 h-5 rotate-90 md:rotate-0" strokeWidth={1.7} />
-          </div>
+            {/* Precision Key Illustration */}
+            <g>
+              <circle cx="84" cy="110" r="24" fill="#F0F9FF" stroke="#0284C7" strokeWidth="2" />
+              <circle cx="84" cy="110" r="8" fill="none" stroke="#0284C7" strokeWidth="2.2" />
+              <line x1="108" y1="110" x2="152" y2="110" stroke="#0284C7" strokeWidth="3.5" strokeLinecap="round" />
+              <line x1="136" y1="110" x2="136" y2="120" stroke="#0284C7" strokeWidth="3" strokeLinecap="round" />
+              <line x1="148" y1="110" x2="148" y2="122" stroke="#0284C7" strokeWidth="3" strokeLinecap="round" />
+            </g>
 
-          {/* Right: Blockchain = Vault */}
-          <div className="md:col-span-5 rounded-[22px] bg-[#0F172A] p-6 text-white space-y-3">
-            <div className="h-11 w-11 rounded-2xl bg-white/10 text-[#38BDF8] flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5" strokeWidth={1.7} />
-            </div>
-            <p className="text-[13px] font-medium text-[#38BDF8]">
-              Di jaringan Blockchain
-            </p>
-            <h3 className="text-[21px] font-medium text-white">
-              Saldo &amp; asetmu disimpan di sini
-            </h3>
-            <p className="text-[14.5px] text-[#CBD5E1] leading-[1.6]">
-              Semua catatan asetmu hidup aman di jaringan, bukan di memori HP.
-            </p>
-          </div>
-        </div>
+            <text x="44" y="164" fill="#0F172A" fontSize="16" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Hanya pegang kunci akses
+            </text>
+            <text x="44" y="185" fill="#64748B" fontSize="12.5" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Membuka pintu &amp; menyetujui kirim aset
+            </text>
+          </g>
 
-        <p className="text-[15.5px] text-[#0F172A] text-center font-medium">
-          Jadi kalau HP atau laptopmu rusak, asetmu tidak ikut hilang selama kamu masih menyimpan kuncinya.
+          {/* Center Signal Bridge */}
+          <g>
+            <line x1="322" y1="112" x2="490" y2="112" stroke="#0284C7" strokeWidth="2.2" strokeDasharray="6 6" />
+            <polygon points="494,112 484,106 484,118" fill="#0284C7" />
+            <rect x="348" y="84" width="118" height="24" rx="12" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="1.2" />
+            <text x="407" y="100" textAnchor="middle" fill="#0284C7" fontSize="11.5" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Buka &amp; setujui
+            </text>
+          </g>
+
+          {/* Right: Blockchain Vault Holding Actual Assets */}
+          <g>
+            <rect x="504" y="18" width="292" height="188" rx="22" fill="#0F172A" stroke="#334155" strokeWidth="1.6" />
+            <rect x="524" y="34" width="142" height="24" rx="12" fill="rgba(56,189,248,0.16)" />
+            <text x="595" y="50" textAnchor="middle" fill="#38BDF8" fontSize="11.5" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Loker di Blockchain
+            </text>
+
+            {/* Vault Safe Door Icon + Asset Chips */}
+            <rect x="524" y="74" width="66" height="66" rx="16" fill="rgba(255,255,255,0.06)" stroke="#38BDF8" strokeWidth="1.6" />
+            <circle cx="557" cy="107" r="15" fill="none" stroke="#38BDF8" strokeWidth="2" />
+            <circle cx="557" cy="107" r="4" fill="#34D399" />
+
+            <rect x="606" y="76" width="170" height="26" rx="8" fill="rgba(255,255,255,0.08)" />
+            <text x="618" y="93" fill="#FFFFFF" fontSize="12" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Saldo &amp; Token Digital
+            </text>
+            <rect x="606" y="110" width="170" height="26" rx="8" fill="rgba(255,255,255,0.08)" />
+            <text x="618" y="127" fill="#BAE6FD" fontSize="12" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Sertifikat &amp; Item Web3
+            </text>
+
+            <text x="524" y="168" fill="#FFFFFF" fontSize="15.5" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Asetmu tersimpan di sini
+            </text>
+            <text x="524" y="188" fill="#94A3B8" fontSize="12" fontFamily="var(--font-plus-jakarta), sans-serif">
+              Hidup aman di jaringan, bukan di memori HP
+            </text>
+          </g>
+        </svg>
+
+        <p className="text-[15px] text-[#0F172A] text-center font-medium">
+          HP rusak atau ganti laptop, aset tetap aman selama kuncinya kamu simpan.
         </p>
       </motion.div>
     </div>
