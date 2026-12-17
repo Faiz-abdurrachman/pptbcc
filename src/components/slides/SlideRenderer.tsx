@@ -21,6 +21,7 @@ import { Slide15HowConsensus } from "./Slide15HowConsensus";
 import { Slide16HowGasFee } from "./Slide16HowGasFee";
 import { Slide17HowWallet } from "./Slide17HowWallet";
 import { Slide18HowSecurity } from "./Slide18HowSecurity";
+import { SlideWalletPrivacyAudit } from "./SlideWalletPrivacyAudit";
 import { Slide19HowTestnetFaucet } from "./Slide19HowTestnetFaucet";
 import { Slide20HowPraktek } from "./Slide20HowPraktek";
 import { Slide21HowExplorer } from "./Slide21HowExplorer";
@@ -75,12 +76,14 @@ export function SlideRenderer({ index, onNext, onRestart }: SlideRendererProps) 
     case 19:
       return <Slide18HowSecurity />;
     case 20:
-      return <Slide19HowTestnetFaucet />;
+      return <SlideWalletPrivacyAudit />;
     case 21:
-      return <Slide20HowPraktek />;
+      return <Slide19HowTestnetFaucet />;
     case 22:
-      return <Slide21HowExplorer />;
+      return <Slide20HowPraktek />;
     case 23:
+      return <Slide21HowExplorer />;
+    case 24:
       return <Slide22Closing onRestart={onRestart} />;
     default:
       return <Slide01Cover onStart={onNext} />;
