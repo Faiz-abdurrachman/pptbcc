@@ -22,7 +22,7 @@ export default function LengkapPage() {
           className="liquid-pill rounded-full px-3 py-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#0284C7] hover:border-[#7DD3FC] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.8} />
-          <span>Versi Simple</span>
+          <span>Deck Pengantar</span>
         </Link>
       }
     />
