@@ -9,7 +9,7 @@ export function P10DuaHalDiDompetmu() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="09 / Aturan aman"
+        step="11 / Aturan aman"
         analogy="Nomor rekening vs kunci brankas"
         title="Dua hal di dalam dompetmu"
         subtitle="Cukup kenali dua benda ini dan jangan pernah sampai tertukar."

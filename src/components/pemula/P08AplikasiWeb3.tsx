@@ -8,7 +8,7 @@ export function P08AplikasiWeb3() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="07 / Wujud aslinya di layar"
+        step="09 / Wujud aslinya di layar"
         analogy="Dapur tertutup vs open kitchen"
         title="Apa itu Aplikasi Web3 (dApp)?"
         subtitle="Tampilan luarnya tetap website biasa, hanya mesin belakangnya yang terbuka."

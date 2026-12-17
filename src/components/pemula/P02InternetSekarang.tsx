@@ -11,10 +11,10 @@ export function P02InternetSekarang() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="01 / Web2 sekarang"
+        step="02 / Babak kedua internet (Web2)"
         analogy="Seperti kamar kos"
         title="Internet yang kita pakai sekarang"
-        subtitle="Semua akun, foto, dan item game dititipkan di server milik satu perusahaan."
+        subtitle="Kita sudah bisa upload foto dan bikin konten, tapi semuanya dititipkan di server milik satu perusahaan."
         action={
           <div className="flex items-center gap-2">
             <button
@@ -221,14 +221,24 @@ export function P02InternetSekarang() {
           </g>
         </svg>
 
-        {/* Single Crisp Bottom Takeaway */}
-        <div className="pt-4 border-t border-[#0F172A]/10 flex flex-wrap items-center justify-between gap-2 text-[14.5px]">
-          <span className={banned ? "text-[#E11D48] font-medium" : "text-[#0F172A] font-medium"}>
-            {banned
-              ? "Begitu akses dicabut, followers dan item tidak bisa dipindahkan."
-              : "Selama nurut aturan pemilik server, semuanya lancar dipakai."}
+        {/* Bottom Evolution Progress Strip */}
+        <div className="pt-4 border-t border-[#0F172A]/10 flex flex-wrap items-center justify-between gap-3 text-[13.5px]">
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-white/70 border border-[#0F172A]/10 text-[#64748B] px-3 py-1 text-[12px] font-medium">
+              Web1: Baca
+            </span>
+            <span className="text-[#94A3B8]">-&gt;</span>
+            <span className="rounded-full bg-[#0284C7] text-white px-3 py-1 text-[12px] font-semibold">
+              Web2: Baca + Tulis
+            </span>
+            <span className="text-[#94A3B8]">-&gt;</span>
+            <span className="rounded-full bg-white/70 border border-[#0F172A]/10 text-[#94A3B8] px-3 py-1 text-[12px] font-medium">
+              Web3: Baca + Tulis + Miliki
+            </span>
+          </div>
+          <span className={banned ? "text-[#E11D48] font-medium" : "text-[#475569] font-medium"}>
+            {banned ? "Akses dicabut, data tertahan" : "Menumpang di server pusat"}
           </span>
-          <span className="text-[13px] text-[#64748B]">Status: Menumpang di server pusat</span>
         </div>
       </motion.div>
     </div>

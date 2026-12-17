@@ -1,164 +1,164 @@
 import type { SlideMeta } from "./slides";
+import { PEMULA_SCRIPTS } from "./pemulaScripts";
 
-export const PEMULA_SLIDES: SlideMeta[] = [
+type PemulaSlideBase = Omit<SlideMeta, "notes">;
+
+const BASE_SLIDES: PemulaSlideBase[] = [
   {
     id: 1,
-    slug: "mulai",
+    slug: "kenalan-web3",
+    title: "Kenalan dengan Web3 & Blockchain",
     chapter: "Mulai",
     chapterShort: "Mulai",
-    title: "Kenalan dengan Web3 & Blockchain",
-    summary: "Panduan paling ringan untuk kamu yang baru pertama kali mendengar Web3.",
-    notes: {
-      duration: "00:00 - 00:03",
-      goal: "Buka dengan santai, tanpa istilah rumit.",
-      talkingPoints: ["Hari ini kita bahas pakai bahasa sehari-hari supaya langsung kebayang."],
-    },
+    summary:
+      "Panduan paling ringan dari sejarah internet Web1 sampai praktik Web3 pertama untuk pemula dari nol.",
   },
   {
     id: 2,
-    slug: "internet-sekarang",
-    chapter: "01 Kenapa Lahir",
-    chapterShort: "Web2 Sekarang",
-    title: "Internet yang Kita Pakai Sekarang",
-    summary: "Di Instagram, TikTok, dan game online, akun dan datamu disimpan di komputer satu perusahaan.",
-    interactiveBadge: "Coba Klik",
-    notes: {
-      duration: "00:03 - 00:08",
-      goal: "Tunjukkan masalah akun menumpang di server perusahaan.",
-      talkingPoints: ["Klik tombol Kalau akun di-banned untuk melihat apa yang terjadi."],
-    },
+    slug: "web1-baca-saja",
+    title: "Dulu, Internet Cuma Bisa Dibaca (Web1)",
+    chapter: "Evolusi Internet",
+    chapterShort: "Babak 1: Web1",
+    summary:
+      "Internet awal (1990-2004) bersifat satu arah seperti koran: pengunjung hanya membaca halaman statis.",
   },
   {
     id: 3,
-    slug: "apa-itu-web3",
-    chapter: "01 Kenapa Lahir",
-    chapterShort: "Apa Itu Web3",
-    title: "Lalu, Apa Itu Web3?",
-    summary: "Internet baru di mana akun, followers, dan barang digital benar-benar jadi milikmu sendiri.",
-    notes: {
-      duration: "00:08 - 00:13",
-      goal: "Buat peserta langsung paham beda Web2 dan Web3 lewat contoh pindah aplikasi.",
-      talkingPoints: ["Di Web2 pindah aplikasi mulai dari 0; di Web3 akun bisa ikut dibawa."],
-    },
+    slug: "web2-sekarang",
+    title: "Internet yang Kita Pakai Sekarang (Web2)",
+    chapter: "Evolusi Internet",
+    chapterShort: "Babak 2: Web2",
+    interactiveBadge: "Coba Banned",
+    summary:
+      "Kita bisa upload konten dan bangun followers, tapi semuanya dititipkan di server milik satu perusahaan.",
   },
   {
     id: 4,
-    slug: "apa-itu-blockchain",
-    chapter: "02 Cara Kerja",
-    chapterShort: "Blockchain",
-    title: "Apa Itu Blockchain?",
-    summary: "Buku catatan bersama yang disalin ke banyak komputer sekaligus supaya tidak ada satu pun yang bisa berbohong.",
-    interactiveBadge: "Coba Curangi",
-    notes: {
-      duration: "00:13 - 00:19",
-      goal: "Jelaskan inti blockchain lewat 3 komputer yang saling mencocokkan catatan.",
-      talkingPoints: ["Klik Coba curangi Komputer 2 untuk lihat data palsu langsung ditolak."],
-    },
+    slug: "apa-itu-web3",
+    title: "Lalu, Apa Itu Web3?",
+    chapter: "Evolusi Internet",
+    chapterShort: "Babak 3: Web3",
+    interactiveBadge: "Pindah App",
+    summary:
+      "Babak ketiga internet: baca, tulis, sekaligus miliki akun dan followers sendiri lewat kunci pribadi.",
   },
   {
     id: 5,
-    slug: "kenapa-namanya-blockchain",
-    chapter: "02 Cara Kerja",
-    chapterShort: "Rantai Blok",
-    title: 'Kenapa Namanya "Block-Chain"?',
-    summary: "Setiap halaman catatan (Blok) dikunci dan disambung ke halaman sebelumnya seperti rantai.",
-    interactiveBadge: "Ubah Blok",
-    notes: {
-      duration: "00:19 - 00:25",
-      goal: "Tunjukkan secara visual kenapa catatan lama di blockchain tidak bisa diubah diam-diam.",
-      talkingPoints: ["Klik Ubah isi Blok 2: kode kunci berubah dan rantai ke Blok 3 langsung putus."],
-    },
+    slug: "masalah-satu-pusat",
+    title: "Masalah Saat Semuanya Lewat Satu Pusat",
+    chapter: "Kenapa Blockchain",
+    chapterShort: "Masalah Pusat",
+    interactiveBadge: "Uji Pusat",
+    summary:
+      "Kalau satu admin pusat tutup atau curang, semua pengguna kena imbasnya. Solusinya: jaringan bersama.",
   },
   {
     id: 6,
-    slug: "blockchain-dan-crypto",
-    chapter: "02 Cara Kerja",
-    chapterShort: "Blockchain vs Crypto",
-    title: "Bedanya Blockchain dan Crypto",
-    summary: "Blockchain adalah jalannya (teknologinya), sedangkan Crypto adalah uang digital yang dipakai di atasnya.",
-    notes: {
-      duration: "00:25 - 00:30",
-      goal: "Luruskan anggapan bahwa Blockchain cuma soal jual-beli koin.",
-      talkingPoints: ["Blockchain juga bisa untuk voting, cek ijazah asli, dan catatan donasi."],
-    },
+    slug: "apa-itu-blockchain",
+    title: "Apa Itu Blockchain?",
+    chapter: "Mesin Blockchain",
+    chapterShort: "Blockchain",
+    interactiveBadge: "Coba Curangi",
+    summary:
+      "Buku catatan bersama yang difotokopi ke ribuan komputer sekaligus supaya tidak ada satu pun yang bisa berbohong.",
   },
   {
     id: 7,
-    slug: "smart-contract",
-    chapter: "03 Aplikasi",
-    chapterShort: "Smart Contract",
-    title: "Apa Itu Smart Contract?",
-    summary: "Aturan yang ditulis jadi program di Blockchain: syarat cocok, langsung jalan otomatis seperti mesin minuman.",
-    interactiveBadge: "Coba Mesin",
-    notes: {
-      duration: "00:30 - 00:36",
-      goal: "Bikin Smart Contract langsung kebayang lewat simulasi mesin minuman otomatis.",
-      talkingPoints: ["Klik Masukkan Rp 10.000 untuk lihat aturan jalan sendiri tanpa kasir."],
-    },
+    slug: "kenapa-namanya-blockchain",
+    title: 'Kenapa Namanya "Block-Chain"?',
+    chapter: "Mesin Blockchain",
+    chapterShort: "Rantai Blok",
+    interactiveBadge: "Ubah Blok",
+    summary:
+      "Setiap halaman catatan (Blok) mengunci segel kode Blok sebelumnya seperti nomor seri kuitansi berantai.",
   },
   {
     id: 8,
-    slug: "aplikasi-web3",
-    chapter: "03 Aplikasi",
-    chapterShort: "Aplikasi Web3",
-    title: "Apa Itu Aplikasi Web3 (dApp)?",
-    summary: "Tampilan luarnya tetap website biasa yang kamu kenal, cuma mesin belakangnya tersambung ke Blockchain.",
-    notes: {
-      duration: "00:36 - 00:41",
-      goal: "Tunjukkan bahwa aplikasi Web3 bentuknya tetap seperti website biasa.",
-      talkingPoints: ["Contohnya situs voting transparan atau tempat tukar aset digital."],
-    },
+    slug: "blockchain-dan-crypto",
+    title: "Bedanya Blockchain dan Crypto",
+    chapter: "Mesin Blockchain",
+    chapterShort: "Jalan & e-Toll",
+    interactiveBadge: "Ganti Truk",
+    summary:
+      "Blockchain adalah jalan tolnya (teknologi pencatatannya), sedangkan Crypto adalah saldo e-Toll untuk lewat.",
   },
   {
     id: 9,
-    slug: "web3-wallet",
-    chapter: "04 Mulai Coba",
-    chapterShort: "Web3 Wallet",
-    title: "Apa Itu Web3 Wallet?",
-    summary: "Bukan tempat menyimpan uang di HP seperti GoPay, tapi gantungan kunci untuk membuka asetmu di Blockchain.",
-    notes: {
-      duration: "00:41 - 00:46",
-      goal: "Luruskan cara kerja dompet Web3 (MetaMask / Rabby) dengan gambar paling jelas.",
-      talkingPoints: ["HP rusak pun asetmu tetap ada di Blockchain selama kamu pegang kuncinya."],
-    },
+    slug: "smart-contract",
+    title: "Apa Itu Smart Contract?",
+    chapter: "Aturan & Aplikasi",
+    chapterShort: "Smart Contract",
+    interactiveBadge: "Coba Mesin",
+    summary:
+      "Aturan yang ditanam jadi program di Blockchain: syarat cocok, hasil langsung jalan otomatis seperti mesin minuman.",
   },
   {
     id: 10,
-    slug: "alamat-dan-12-kata",
-    chapter: "04 Mulai Coba",
-    chapterShort: "Aturan Aman",
-    title: "Dua Hal di Dompetmu",
-    summary: "Alamat Dompet (boleh dibagi kayak nomor rekening) dan 12 Kata Rahasia (tidak boleh dilihat siapa pun).",
-    notes: {
-      duration: "00:46 - 00:52",
-      goal: "Tanamkan aturan keamanan paling penting sebelum peserta membuat dompet.",
-      talkingPoints: ["Tidak ada tombol Lupa Password; jangan pernah foto atau kirim 12 kata rahasia."],
-    },
+    slug: "aplikasi-web3",
+    title: "Apa Itu Aplikasi Web3 (dApp)?",
+    chapter: "Aturan & Aplikasi",
+    chapterShort: "Aplikasi Web3",
+    summary:
+      "Tampilan depannya tetap website akrab seperti biasa, tapi dapurnya terbuka jalan 24 jam di Blockchain.",
   },
   {
     id: 11,
-    slug: "tiga-istilah-penting",
-    chapter: "04 Mulai Coba",
-    chapterShort: "3 Istilah",
-    title: "Tiga Istilah yang Bakal Sering Kamu Lihat",
-    summary: "Cukup pahami Gas Fee (ongkos kirim), Testnet (ruang latihan gratis), dan Block Explorer (cek struk).",
-    notes: {
-      duration: "00:52 - 00:58",
-      goal: "Bekali 3 istilah yang pasti muncul di layar saat praktek pertama.",
-      talkingPoints: ["Semua istilah ini langsung kepakai di slide terakhir."],
-    },
+    slug: "web3-wallet",
+    title: "Apa Itu Web3 Wallet?",
+    chapter: "Alat Penggunamu",
+    chapterShort: "Web3 Wallet",
+    summary:
+      "Bukan dompet tempat uang disimpan di HP, tapi gantungan kunci pembuka loker asetmu di jaringan Blockchain.",
   },
   {
     id: 12,
+    slug: "dua-hal-di-dompetmu",
+    title: "Dua Hal di Dalam Dompetmu",
+    chapter: "Alat Penggunamu",
+    chapterShort: "Aturan Aman",
+    summary:
+      "Alamat Dompet (boleh dibagi seperti nomor rekening) dan 12 Kata Rahasia (kunci brankas yang rahasia mutlak).",
+  },
+  {
+    id: 13,
+    slug: "alur-transaksi",
+    title: 'Apa yang Terjadi Saat Klik "Kirim"?',
+    chapter: "Praktik Transaksi",
+    chapterShort: "Alur Kirim",
+    interactiveBadge: "Simulasi Kirim",
+    summary:
+      "Empat langkah lengkap saat mengirim aset Web3: alamat tujuan, setujui + Gas Fee, catat Blok, terbit resi.",
+  },
+  {
+    id: 14,
+    slug: "tiga-istilah-penting",
+    title: "Tiga Istilah yang Sering Muncul",
+    chapter: "Praktik Transaksi",
+    chapterShort: "3 Istilah",
+    summary:
+      "Padanan sehari-hari untuk Gas Fee (ongkir), Testnet (uang Monopoli gratis), dan Block Explorer (cek resi).",
+  },
+  {
+    id: 15,
     slug: "coba-sendiri",
-    chapter: "Praktek",
+    title: "Coba Sendiri dalam 5 Menit",
+    chapter: "Praktik Transaksi",
     chapterShort: "Coba Gratis",
-    title: "Coba Sendiri dalam 5 Menit (Gratis)",
-    summary: "Tiga langkah ringan mengirim transaksi pertama pakai uang mainan gratis, plus akses ke Materi Lengkap.",
-    notes: {
-      duration: "00:58 - 01:15",
-      goal: "Ajak peserta mencoba langsung tanpa takut rugi dan arahkan ke Grup WA UBIC serta /lengkap.",
-      talkingPoints: ["Kalau mau bedah lebih teknis nanti, tinggal buka Materi Lengkap (26 slide)."],
-    },
+    summary:
+      "Tiga langkah ringan mengirim transaksi pertamamu pakai uang mainan gratis di Testnet Sepolia.",
   },
 ];
+
+export const PEMULA_SLIDES: SlideMeta[] = BASE_SLIDES.map((slide) => {
+  const script = PEMULA_SCRIPTS[slide.id];
+  return {
+    ...slide,
+    notes: {
+      duration: script?.duration ?? "2 menit",
+      goal: script?.analogy ?? slide.summary,
+      scriptQuote: script?.opening,
+      talkingPoints: script?.paragraphs ?? [],
+      stageTip: script?.interactionCue,
+    },
+  };
+});

@@ -11,10 +11,10 @@ export function P03ApaItuWeb3() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="02 / Kenalan dengan Web3"
+        step="03 / Babak ketiga internet (Web3)"
         analogy="Pindah rumah bawa koper sendiri"
         title="Lalu, apa itu Web3?"
-        subtitle="Internet baru di mana akun dan followers menempel pada kuncimu sendiri."
+        subtitle="Di babak ketiga ini, kita bisa baca, tulis, sekaligus memiliki akun dan barang digital sendiri."
         action={
           <div className="flex items-center gap-2">
             <button
@@ -174,6 +174,26 @@ export function P03ApaItuWeb3() {
               />
             </svg>
           </div>
+        </div>
+
+        {/* Bottom Evolution Progress Strip */}
+        <div className="mt-5 pt-4 border-t border-[#0F172A]/10 flex flex-wrap items-center justify-between gap-3 text-[13.5px]">
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-white/70 border border-[#0F172A]/10 text-[#64748B] px-3 py-1 text-[12px] font-medium">
+              Web1: Baca
+            </span>
+            <span className="text-[#94A3B8]">-&gt;</span>
+            <span className="rounded-full bg-white/70 border border-[#0F172A]/10 text-[#64748B] px-3 py-1 text-[12px] font-medium">
+              Web2: Baca + Tulis
+            </span>
+            <span className="text-[#94A3B8]">-&gt;</span>
+            <span className="rounded-full bg-[#0284C7] text-white px-3 py-1 text-[12px] font-semibold">
+              Web3: Baca + Tulis + Miliki
+            </span>
+          </div>
+          <span className="text-[#059669] font-medium">
+            Data &amp; akun ikut ke mana pun kamu pindah
+          </span>
         </div>
       </motion.div>
     </div>

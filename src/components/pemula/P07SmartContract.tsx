@@ -17,7 +17,7 @@ export function P07SmartContract() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="06 / Aturan otomatis"
+        step="08 / Aturan otomatis"
         analogy="Mesin minuman otomatis"
         title="Apa itu Smart Contract?"
         subtitle="Program aturan di Blockchain: begitu syarat cocok, hasilnya langsung jalan otomatis."

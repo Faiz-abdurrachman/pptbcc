@@ -12,184 +12,232 @@ export const PEMULA_SCRIPTS: Record<number, SlideScript> = {
   1: {
     slideId: 1,
     duration: "2 menit",
-    analogy: "Ngobrol santai dari nol, tidak perlu jago koding",
+    analogy: "Belajar dari sejarah besar internet lalu mengerucut ke praktik",
     opening:
-      "Halo semuanya, santai dulu ya. Hari ini kita bakal kenalan sama Web3 dan Blockchain pakai bahasa yang paling gampang dicerna.",
+      "Halo semuanya, santai dulu ya. Hari ini kita bakal kenalan sama Web3 dan Blockchain benar-benar dari awal banget, bukan langsung lompat ke istilah ribet.",
     paragraphs: [
-      "Kalau ada di antara kalian yang baru pertama kali dengar kata Web3, atau selama ini dengar Blockchain langsung kebayang grafik harga koin yang bikin pusing, tenang. Kita mulai dari nol banget.",
-      "Tujuan kita hari ini simpel: begitu keluar dari sesi ini, kalian ngerti cara kerja dasarnya, bisa ngebedain mana Blockchain mana Crypto, tahu cara kerja dompet Web3, dan bahkan bisa nyoba kirim transaksi sendiri secara gratis.",
-      "Slide yang kalian lihat di layar sengaja dibuat ringkas supaya enak dilihat dan bisa kalian baca ulang nanti. Penjelasan lengkap sama cerita contohnya bakal aku jelasin langsung di sini.",
+      "Kalau ada di antara kalian yang belum pernah sentuh Web3 sama sekali, atau selama ini dengar Blockchain langsung kebayang grafik harga koin yang bikin pusing, tenang. Kita bakal jalan bareng pelan-pelan dari gambaran paling luas: gimana sih internet berkembang dari zaman dulu sampai sekarang.",
+      "Dari gambaran luas itu nanti kita kerucutkan sedikit demi sedikit: kenapa Web3 muncul, kenapa butuh teknologi Blockchain, apa bedanya sama Crypto, sampai alat apa yang kita pegang dan gimana cara kirim transaksi pertama secara gratis.",
+      "Slide di layar sengaja dibuat simpel dan lega biar kalian enak melihat alurnya. Cerita dan contoh sehari-harinya bakal aku jelasin langsung sambil kita jalan.",
     ],
     bridgeToNext:
-      "Sebelum kita bahas istilah Web3 yang kedengarannya asing, kita mulai dulu dari sesuatu yang tiap pagi pasti kalian buka di HP.",
+      "Biar benar-benar mulai dari nol, yuk kita mundur sebentar ke babak paling pertama dari internet yang disebut Web1.",
   },
   2: {
     slideId: 2,
-    duration: "3 menit",
-    analogy: "Seperti ngekos: kita isi kamarnya, tapi kuncinya tetap dipegang ibu kos",
+    duration: "2 menit",
+    analogy: "Seperti koran pagi atau papan pengumuman di kampus",
     opening:
-      "Coba ingat aplikasi yang tiap hari kalian buka. Instagram, TikTok, Mobile Legends, atau Spotify. Internet yang kita pakai sekarang itu disebut Web2.",
+      "Sebelum kita kenal Instagram atau TikTok, internet punya babak pertama yang namanya Web1, sekitar tahun 1990 sampai awal 2000-an.",
     paragraphs: [
-      "Cara kerjanya gampang dibayangin kayak orang lagi ngekos. Kalian sudah capek-capek ngumpulin 50 ribu followers, nyimpan ratusan foto kenangan, atau beli skin game mahal-mahal. Rasanya memang kayak milik kita sendiri.",
-      "Padahal aslinya, semua barang digital itu dititipkan di komputer besar milik satu perusahaan. Sama kayak kamar kos: selama kita nurut aturan dan bayar rutin, semuanya lancar-lancar aja.",
-      "Tapi kendali penuhnya tetap di tangan pemilik kos. Sewaktu-waktu kalau sistem mereka salah deteksi, akun kena suspend, atau game-nya tiba-tiba tutup server, semua yang kita bangun bertahun-tahun bisa lenyap gitu aja.",
+      "Cara paling gampang buat bayangin Web1 itu persis kayak koran atau papan pengumuman di lorong kampus. Ada satu pihak yang nulis dan menempel informasi di halaman website, lalu jutaan pengunjung yang datang cuma bisa baca doang.",
+      "Sifatnya benar-benar satu arah. Di zaman Web1, kalian tidak bisa klik tombol like, tidak bisa nulis komentar, tidak bisa upload foto profil, apalagi bikin akun media sosial. Tugas kita sebagai pengguna murni cuma membaca informasi statis.",
+      "Jadi ingat kata kunci babak pertama ini di bar bawah layar: Web1 itu era Baca saja.",
     ],
-    interactionCue:
-      "Klik tombol 'Kalau akun di-banned?' di kanan atas slide. Tunjuk visual gerbang server yang langsung terkunci dan barang digital di kiri yang otomatis terblokir.",
     bridgeToNext:
-      "Dari masalah 'cuma numpang' inilah muncul ide baru: bisa tidak sih akun dan barang digital itu benar-benar kita pegang sendiri? Nah, di situlah Web3 masuk.",
+      "Lama-lama internet terasa sepi kalau kita cuma jadi penonton. Akhirnya masuklah babak kedua di mana kita semua bisa ikut bikin konten, yaitu Web2.",
   },
   3: {
     slideId: 3,
-    duration: "3 menit",
-    analogy: "Pindah rumah bawa koper dan kunci sendiri",
+    duration: "2,5 menit",
+    analogy: "Seperti ngekos: kita isi kamarnya, tapi kuncinya tetap dipegang ibu kos",
     opening:
-      "Jadi kalau ditanya apa itu Web3 secara paling gampang: Web3 adalah cara baru berinternet di mana akun, followers, dan barang digitalmu benar-benar jadi milikmu sendiri.",
+      "Masuk babak kedua, yaitu Web2. Ini internet yang tiap pagi kalian buka sekarang: Instagram, TikTok, YouTube, sampai game online.",
     paragraphs: [
-      "Biar kebayang bedanya, coba lihat perbandingan di layar. Di internet sekarang, misalnya kamu sudah punya 100 ribu followers di TikTok, terus besok ada aplikasi video baru yang lebih keren. Pas kamu pindah ke aplikasi baru itu, followers kamu mulai dari nol lagi. Karena daftar followers itu nyangkut di server perusahaan lama.",
-      "Nah, di Web3 konsepnya dibalik. Akun dan daftar followers kamu tidak dikunci di dalam satu aplikasi, tapi menempel ke kunci digital milikmu sendiri.",
-      "Ibarat pindah rumah tapi bawa koper sendiri. Begitu kamu buka Aplikasi B pakai kuncimu yang sama, profil, 100 ribu followers, sampai item digitalmu langsung kebawa utuh. Tidak ada satu perusahaan pun yang bisa menahan datamu.",
+      "Bedanya sama Web1 tadi, di Web2 kita tidak cuma baca, tapi juga bisa menulis dan berkarya. Kalian bisa upload foto, bikin konten video, kumpulin 50 ribu followers, sampai beli skin game pakai uang asli.",
+      "Cuma ada satu sisi yang jarang kita sadari. Semua barang digital itu sejatinya dititipkan di server milik satu perusahaan besar. Persis kayak orang ngekos: kita yang beli perabotan dan rapihin kamar, tapi kuncinya tetap dipegang ibu kos.",
+      "Selama kita nurut aturan dan server mereka baik-baik saja, semuanya lancar. Tapi begitu akun kena salah deteksi, di-banned sepihak, atau server game-nya tutup, kita tidak bisa membawa barang digital kita pergi.",
     ],
     interactionCue:
-      "Klik tombol 'Simulasi pindah aplikasi' di slide. Tunjuk sisi kiri (Web2 kembali ke 0) versus sisi kanan (Web3 langsung bawa 100.000 followers ke Aplikasi B).",
+      "Klik tombol 'Kalau akun di-banned?' di kanan atas slide. Tunjuk gerbang server yang langsung terkunci merah dan 3 barang digital di kiri yang ikut tertahan.",
     bridgeToNext:
-      "Sekarang pasti muncul pertanyaan wajar: kalau datanya tidak disimpan di komputer satu perusahaan, terus disimpannya di mana? Jawabannya adalah Blockchain.",
+      "Nah, di Web1 kita cuma Baca. Di Web2 kita bisa Baca dan Tulis, tapi masih numpang. Dari situlah lahir babak ketiga internet: Web3.",
   },
   4: {
     slideId: 4,
-    duration: "3 menit",
-    analogy: "Buku kas kelas yang difotokopi dan dipegang semua anak sekelas",
+    duration: "2,5 menit",
+    analogy: "Pindah rumah bawa koper dan kunci sendiri",
     opening:
-      "Banyak orang mengira Blockchain itu hal yang super rumit. Padahal ide dasarnya sangat sederhana: buku catatan bersama.",
+      "Sekarang baru masuk akal kan kenapa namanya Web3? Karena ini lanjutan langsung dari dua babak tadi: Baca, Tulis, dan sekarang ditambah satu kata penting, yaitu Miliki.",
     paragraphs: [
-      "Bayangin di kelas kita ada uang kas Rp 50.000. Kalau buku kasnya cuma dipegang satu orang bendahara, ya bahaya. Kalau bendaharanya khilaf terus nambahin nol atau nyoret catatan, teman-teman lain susah ngecek benarnya.",
-      "Sekarang bayangin kalau setiap kali ada yang bayar kas, catatannya langsung difotokopi ke seluruh anak sekelas. Jadi Komputer 1, Komputer 2, Komputer 3, sampai ribuan komputer di seluruh dunia pegang buku catatan yang isinya persis sama.",
-      "Hasilnya? Tidak ada satu orang pun yang bisa diam-diam mengubah catatan semaunya. Karena begitu ada satu yang berbohong, ribuan salinan lainnya langsung jadi saksi.",
+      "Biar kelihatan nyata bedanya, coba lihat ilustrasi pindah aplikasi di layar. Di Web2 sebelah kiri, misalnya kamu sudah punya 100 ribu followers di TikTok. Pas kamu mau pindah ke aplikasi video baru yang lebih enak, followers kamu balik lagi dari nol. Karena daftar followers itu dikunci di server perusahaan lama.",
+      "Di Web3 sebelah kanan, cara kerjanya dibalik. Profil, followers, sampai barang digitalmu tidak dikunci di dalam satu aplikasi, tapi menempel di kunci pribadimu sendiri.",
+      "Ibarat pindah rumah tapi bawa koper sendiri. Begitu kamu buka Aplikasi B pakai kunci yang sama, 100 ribu followers tadi langsung kebawa utuh tanpa harus mulai ulang dari nol.",
     ],
     interactionCue:
-      "Klik tombol 'Coba curangi Komputer 2'. Ajak audiens melihat Komputer 2 berubah jadi Rp 50 juta tapi langsung kalah 2 lawan 1 dan ditolak oleh Komputer 1 dan 3.",
+      "Klik tombol 'Simulasi pindah aplikasi'. Tunjuk perbandingan Web2 (kembali ke 0) versus Web3 (Kunci Pribadi memindahkan 100.000 followers utuh ke Aplikasi B).",
     bridgeToNext:
-      "Oke, itu baru cara ngecek antar-komputer. Pertanyaan berikutnya: gimana caranya biar catatan lama yang sudah lewat kemarin-kemarin juga tidak bisa diutak-atik? Di sinilah asal nama Block-Chain.",
+      "Keren sih idenya, tapi sekarang muncul pertanyaan besar: kalau datanya tidak lagi disimpan di server milik satu perusahaan, terus siapa yang jaga catatannya biar aman?",
   },
   5: {
     slideId: 5,
-    duration: "3 menit",
-    analogy: "Nomor seri dan segel kuitansi yang saling mengunci",
+    duration: "2,5 menit",
+    analogy: "Bendahara kelas pegang satu buku kas sendirian",
     opening:
-      "Kenapa sih namanya harus Block-Chain, bukan cuma database biasa? Coba kita pecah dua katanya: Block itu halaman catatan, Chain itu rantai.",
+      "Sebelum nyebut kata Blockchain, kita lihat dulu akar masalahnya. Kenapa sih sistem yang bergantung ke satu pusat itu berisiko?",
     paragraphs: [
-      "Setiap kali ada sekumpulan transaksi baru, catatan itu dibungkus jadi satu halaman yang disebut Blok. Nah, setiap Blok otomatis punya kode segel unik yang dihitung dari isi di dalamnya. Di sini Blok 1 kodenya #A12, Blok 2 kodenya #B47.",
-      "Yang bikin jenius adalah aturan sambungannya: Blok 2 wajib menuliskan kode segel milik Blok 1. Blok 3 wajib menyimpan kode segel milik Blok 2, yaitu #B47. Ibarat kuitansi yang segelnya dikaitkan ke nomor halaman sebelumnya.",
-      "Jadi kalau ada orang iseng masuk ke masa lalu lalu mengubah isi Blok 2 dari 50 ribu jadi 50 juta, kode segel Blok 2 otomatis langsung berubah jadi #X99. Masalahnya, Blok 3 di depannya masih mencatat #B47. Langsung tidak cocok dan rantainya kelihatan putus seketika.",
+      "Di kehidupan sehari-hari, kita terbiasa menitipkan kepercayaan ke satu pihak tengah: bank buat catat saldo, notaris buat sertifikat, atau satu admin server buat akun kita. Bayangin kayak satu bendahara kelas yang pegang buku kas sendirian di tasnya.",
+      "Selama bendaharanya jujur dan sehat, semua aman. Tapi apa jadinya kalau bukunya hilang, server-nya mati, atau satu pihak pusat itu curang mengubah catatan? Semua orang yang terhubung ke titik pusat itu langsung kena imbasnya sekaligus.",
+      "Maka muncullah satu ide sederhana di sebelah kanan: gimana kalau buku catatannya tidak dipegang satu bos tunggal, tapi dipegang bersama oleh banyak komputer yang saling mengawasi 24 jam?",
     ],
     interactionCue:
-      "Klik tombol 'Coba ubah isi Blok 2'. Tunjuk kode Blok 2 yang berubah ke #X99 dan rantai menuju Blok 3 yang langsung putus merah karena tidak cocok dengan #B47.",
+      "Klik tombol 'Kalau pusat bermasalah?'. Tunjuk sisi kiri (1 admin bermasalah bikin semua pengguna lumpuh) versus sisi kanan (1 komputer mati, sisanya tetap jalan normal).",
     bridgeToNext:
-      "Sampai sini kalian sudah paham apa itu Blockchain. Nah, sekarang kita luruskan satu salah paham yang paling sering kejadian di luar sana: bedanya Blockchain sama Crypto.",
+      "Ide jaringan buku catatan bersama tanpa satu bos tunggal inilah yang kemudian melahirkan teknologi bernama Blockchain.",
   },
   6: {
     slideId: 6,
-    duration: "3 menit",
-    analogy: "Jalan tol dan kartu e-Toll",
+    duration: "2,5 menit",
+    analogy: "Buku kas kelas yang difotokopi ke seluruh anak sekelas",
     opening:
-      "Kalau kalian ngobrol sama teman terus nyebut Blockchain, biasanya langsung dijawab: oh, main koin Crypto ya? Padahal keduanya beda banget.",
+      "Nah, sekarang kita masuk ke mesin utamanya: apa itu Blockchain? Definisi paling gampangnya adalah buku catatan bersama.",
     paragraphs: [
-      "Cara paling gampang buat ngebedainnya, bayangin jalan tol dan kartu e-Toll.",
-      "Blockchain itu jalan tolnya. Dia adalah teknologi jalannya yang nyala 24 jam nonstop buat dilalui macam-macam kendaraan. Kendaraan yang lewat di atasnya bisa berupa pengiriman uang, tapi bisa juga dipakai untuk voting pemilihan ketua BEM, atau pengecekan keaslian ijazah kampus.",
-      "Terus Crypto itu apanya? Crypto kayak Bitcoin atau ETH itu saldo di kartu e-Toll-nya. Dipakai buat bayar ongkos lewat supaya transaksi kita bisa melaju di atas jalan tol Blockchain tadi.",
-      "Jadi ingat patokannya: Blockchain itu teknologinya, Crypto itu cuma salah satu alat bayar yang hidup di atasnya.",
+      "Lanjutan dari cerita bendahara tadi: daripada buku kas kelas cuma dipegang satu orang, setiap kali ada transaksi masuk, catatannya langsung difotokopi dan dibagikan ke semua anak sekelas.",
+      "Di layar kalian lihat ada Komputer 1, Komputer 2, dan Komputer 3. Semuanya pegang salinan catatan yang sama persis: kas kelas Rp 50.000. Di dunia nyata, jumlah komputernya bukan cuma tiga, tapi ribuan komputer yang tersebar di seluruh dunia.",
+      "Hasilnya, tidak ada satu orang pun yang bisa diam-diam memalsukan angka. Begitu ada satu komputer yang coba-coba bohong, mayoritas komputer lain yang jujur langsung menolak data palsu itu.",
     ],
     interactionCue:
-      "Klik ketiga tombol switcher 'Kirim uang', 'Voting BEM', dan 'Cek ijazah' satu per satu sambil menunjukkan truk di atas jalan tol berganti muatan, sementara jalan tolnya tetap sama.",
+      "Klik tombol 'Coba curangi Komputer 2'. Tunjuk Komputer 2 yang berubah ke Rp 50 juta lalu langsung kalah suara 2 lawan 1 dan otomatis ditolak.",
     bridgeToNext:
-      "Selain buat nyatat data biar tidak bisa dipalsukan, di atas jalan tol Blockchain ini kita juga bisa naruh program aturan otomatis. Namanya Smart Contract.",
+      "Itu cara jaringan ngecek kalau ada yang bohong hari ini. Pertanyaan berikutnya: gimana caranya biar catatan lama yang sudah terjadi minggu lalu atau tahun lalu juga tidak bisa diubah?",
   },
   7: {
     slideId: 7,
-    duration: "3 menit",
-    analogy: "Mesin minuman otomatis (Vending Machine)",
+    duration: "2,5 menit",
+    analogy: "Nomor seri dan segel kuitansi yang saling mengunci",
     opening:
-      "Dengar kata Smart Contract kadang kedengaran kayak dokumen hukum pengacara. Padahal wujud aslinya lebih dekat sama mesin minuman otomatis di stasiun atau mall.",
+      "Di sinilah asal nama Block-Chain. Kalau dipecah dua kata, Block itu satu halaman catatan transaksi, dan Chain itu rantai penguncinya.",
     paragraphs: [
-      "Coba perhatiin cara kerja vending machine. Di dalam mesin sudah ditanam satu aturan pasti: kalau ada orang masukin uang pas Rp 10.000, mesin wajib langsung keluarin minuman.",
-      "Ada kasirnya tidak? Tidak ada. Mesinnya bisa lupa, bisa pilih kasih, atau bisa bawa kabur uang kita? Tidak bisa, karena aturannya sudah dikunci di dalam program.",
-      "Nah, Smart Contract di Blockchain bekerja persis seperti itu. Aturan kesepakatan ditulis jadi kode program, lalu ditaruh di Blockchain. Begitu syarat terpenuhi, hasilnya jalan otomatis 24 jam.",
-      "Contoh sehari-harinya gampang: kayak belanja online di mana uang otomatis cair ke penjual begitu resi paket terkonfirmasi sampai, atau voting organisasi di mana satu mahasiswa otomatis cuma bisa memilih satu kali.",
+      "Setiap halaman catatan punya kode segel unik yang dihitung otomatis dari isi di dalamnya. Di contoh kita, Blok 1 punya segel #A12, dan Blok 2 punya segel #B47.",
+      "Uniknya, setiap Blok baru wajib menyalin kode segel milik Blok sebelumnya. Jadi Blok 2 menyimpan #A12, dan Blok 3 menyimpan #B47. Sama kayak kuitansi bersegel yang nomor halamannya saling mengunci satu sama lain.",
+      "Kalau ada orang iseng balik ke Blok 2 terus mengubah angka 50 ribu jadi 50 juta, segel Blok 2 otomatis berubah total jadi #X99. Karena Blok 3 di depannya masih mencatat #B47, rantainya langsung ketahuan putus seketika.",
     ],
     interactionCue:
-      "Klik tombol 'Masukkan Rp 10.000' di mesin minuman. Tunjuk botol minuman yang langsung keluar otomatis tanpa kasir.",
+      "Klik tombol 'Coba ubah isi Blok 2'. Tunjuk segel Blok 2 yang berubah ke #X99 dan sambungan ke Blok 3 yang langsung berubah merah dan putus.",
     bridgeToNext:
-      "Sekarang mungkin kalian mikir: terus kalau aku pakai aplikasi Web3 nanti, apakah tampilannya penuh kode layar hitam kayak hacker? Ternyata tidak sama sekali.",
+      "Sampai di sini kalian sudah paham banget cara kerja Blockchain. Nah, sekarang kita luruskan satu hal yang paling sering bikin orang luar ketukar: bedanya Blockchain sama Crypto.",
   },
   8: {
     slideId: 8,
     duration: "2,5 menit",
-    analogy: "Restoran dapur tertutup versus open kitchen (dapur transparan)",
+    analogy: "Jalan tol dan kartu e-Toll",
     opening:
-      "Aplikasi yang berjalan di atas Blockchain biasa disebut dApp, atau aplikasi Web3. Kabar baiknya, tampilan luarnya tetap website atau aplikasi HP biasa yang akrab kalian pakai.",
+      "Banyak orang mengira kalau kita belajar Blockchain berarti lagi bahas trading koin Crypto. Padahal keduanya adalah dua hal yang berbeda.",
     paragraphs: [
-      "Biar gampang dibayangin, anggap aja kayak dua restoran. Meja makan di depannya sama-sama nyaman, menunya sama-sama gampang dipesan. Yang beda cuma dapurnya di belakang.",
-      "Di website biasa atau Web2, kita masuk pakai Login Google, lalu semua proses dan data masuk ke dapur tertutup milik satu perusahaan. Kita tidak bisa lihat apa yang terjadi di dalam server mereka.",
-      "Di aplikasi Web3, tombol masuknya diganti jadi 'Hubungkan Dompet'. Kita tidak perlu bikin akun email atau isi formulir panjang lagi. Dan dapurnya bersifat open kitchen: aturannya berjalan di Blockchain dan Smart Contract yang terbuka 24 jam.",
+      "Analogi paling pas buat ngebedainnya adalah jalan tol dan kartu e-Toll.",
+      "Blockchain itu jalan tolnya. Dia adalah infrastruktur jalannya yang nyala 24 jam nonstop. Kendaraan yang melintas di atas jalan ini macam-macam: bisa dipakai buat kirim uang lintas negara, bisa buat sistem voting BEM biar suaranya tidak bisa dicurangi, dan bisa juga buat cek keaslian ijazah kampus.",
+      "Terus Crypto itu apanya? Koin seperti Bitcoin atau ETH itu ibarat saldo di kartu e-Toll-nya. Dipakai buat membayar biaya lewat supaya transaksi kita bisa melaju di atas jalan tol Blockchain tadi.",
+      "Jadi ingat ya: Blockchain adalah teknologinya, sementara Crypto adalah alat bayar di atasnya.",
     ],
+    interactionCue:
+      "Klik ketiga tombol switcher 'Kirim uang', 'Voting BEM', dan 'Cek ijazah' sambil menunjuk muatan truk yang berganti di atas jalan tol yang sama.",
     bridgeToNext:
-      "Tadi kita lihat tombolnya tulisannya 'Hubungkan Dompet'. Nah, dompet Web3 ini maksudnya apa? Apakah sama kayak GoPay atau OVO? Yuk kita bahas di slide berikutnya.",
+      "Selain buat nyatat data biar tidak bisa diubah, di atas jalan tol Blockchain kita juga bisa menaruh program aturan otomatis. Namanya Smart Contract.",
   },
   9: {
     slideId: 9,
-    duration: "3 menit",
-    analogy: "Gantungan kunci loker bank, bukan dompet kulit penyimpan uang",
+    duration: "2,5 menit",
+    analogy: "Mesin minuman otomatis (Vending Machine)",
     opening:
-      "Ini salah satu konsep yang paling sering bikin pemula salah paham, jadi penting banget kita luruskan pelan-pelan.",
+      "Sekarang kita makin mengerucut. Di atas Blockchain ada satu fitur penting yang bikin Web3 jadi pintar, namanya Smart Contract.",
     paragraphs: [
-      "Namanya memang Web3 Wallet atau dompet digital, contoh aplikasinya MetaMask atau Rabby. Tapi cara kerjanya beda sama GoPay atau dompet kulit di saku celana kita.",
-      "Di dompet kulit, kalau dompetnya jatuh atau hilang, ya uang di dalamnya ikut hilang. Di Web3 tidak begitu. Uang, token, atau sertifikat digital kita sebenarnya tidak pernah tersimpan di dalam memori HP atau aplikasi MetaMask.",
-      "Semua asetmu tetap tersimpan aman di dalam loker jaringan Blockchain. Aplikasi dompet di HP atau browser itu fungsinya murni kayak gantungan kunci loker buat membuka akses dan tanda tangan persetujuan saat kamu mau kirim aset.",
-      "Artinya apa? Kalau HP kamu rusak, hilang, atau laptop di-install ulang, asetmu di Blockchain sama sekali tidak hilang, selama kamu masih memegang kuncinya.",
+      "Jangan kebayang dokumen kontrak hukum pengacara yang tebal ya. Wujud paling dekat di kehidupan sehari-hari adalah mesin minuman otomatis atau vending machine.",
+      "Di dalam mesin itu sudah ditanam satu aturan pasti: jika ada orang memasukkan uang pas Rp 10.000, mesin wajib langsung mengeluarkan minuman. Tidak butuh kasir, tidak bisa pilih kasih, dan tidak bisa lupa karena aturannya sudah dikunci dalam program.",
+      "Smart Contract bekerja persis seperti itu. Aturan kesepakatan ditulis jadi kode di Blockchain dan jalan otomatis 24 jam.",
+      "Contoh sehari-harinya ada di kanan: belanja online di mana uang baru cair ke penjual setelah paket terkonfirmasi sampai, voting kampus biar tiap orang cuma bisa pilih sekali, atau patungan kas kelas yang saldonya terbuka.",
     ],
+    interactionCue:
+      "Klik tombol 'Masukkan Rp 10.000' di mesin minuman. Tunjuk botol yang otomatis muncul di kotak ambil tanpa ada kasir.",
     bridgeToNext:
-      "Karena semuanya bergantung pada kunci tadi, sebelum bikin dompet Web3 pertama kali, ada dua benda penting yang wajib kamu kenali dan jangan sampai tertukar.",
+      "Oke, kita sudah punya jalan tol Blockchain dan aturan otomatis Smart Contract. Pertanyaan selanjutnya: kalau orang biasa mau pakai, apakah layarnya penuh kode hitam kayak hacker?",
   },
   10: {
     slideId: 10,
-    duration: "3 menit",
-    analogy: "Nomor rekening bank (boleh dibagi) versus kunci brankas rumah (rahasia mutlak)",
+    duration: "2 menit",
+    analogy: "Restoran dapur tertutup versus open kitchen (dapur transparan)",
     opening:
-      "Begitu nanti kalian bikin dompet Web3, cuma ada dua hal utama yang harus kalian ingat baik-baik.",
+      "Jawabannya tidak. Aplikasi Web3 yang biasa disebut dApp tampilan luarnya tetap website atau aplikasi HP biasa yang ramah di mata.",
     paragraphs: [
-      "Yang pertama di sebelah kiri adalah Alamat Dompet, biasanya diawali huruf 0x lalu angka acak panjang. Ini fungsinya persis kayak nomor rekening bank. Aman banget kalau mau kamu bagiin ke teman supaya mereka bisa kirim aset ke kamu. Catatannya cuma satu: karena Blockchain itu terbuka, siapa pun yang tahu alamat ini bisa melihat riwayat transaksinya.",
-      "Yang kedua di sebelah kanan adalah 12 Kata Rahasia, atau sering disebut Seed Phrase. Contohnya 12 kata bahasa Inggris acak seperti apple, river, cloud, dan seterusnya.",
-      "Ini adalah kunci master brankas kamu. Bedanya sama Instagram atau m-banking, di Web3 tidak ada kantor pusat dan tidak ada tombol Lupa Password. Jadi kalau 12 kata ini hilang, tidak ada yang bisa bantu balikin. Dan kalau sampai difoto, di-screenshot, atau dikasih ke orang lain, mereka bisa langsung menguras isi dompetmu dari mana saja.",
-      "Ingat satu aturan emas: mentor, panitia, sampai CS resmi mana pun tidak akan pernah meminta 12 kata rahasiamu.",
+      "Bayangin kayak dua restoran. Ruang makannya di depan sama-sama rapi dan menunya gampang dipesan. Yang membedakan cuma dapurnya di belakang.",
+      "Di website Web2 sebelah kiri, kita masuk pakai Login Google, lalu semua datanya diproses di dapur tertutup milik satu server perusahaan. Kita tidak tahu apa yang terjadi di dalam sana.",
+      "Di Aplikasi Web3 sebelah kanan, tombol masuknya diganti jadi 'Hubungkan Dompet'. Kita tidak perlu bikin email atau password baru lagi. Dan di belakang layarnya bersifat open kitchen: semua aturan dan catatan jalan terbuka di Blockchain dan Smart Contract 24 jam.",
     ],
     bridgeToNext:
-      "Sedikit lagi kita bakal lihat langkah praktik gratisnya. Sebelum ke sana, ada tiga istilah kecil yang hampir pasti muncul di layar pas kalian mulai klik-klik nanti.",
+      "Nah, sekarang kita masuk ke bagian paling spesifik yang bakal langsung kalian pegang di tangan sendiri: apa sih tombol 'Hubungkan Dompet' atau Web3 Wallet itu?",
   },
   11: {
     slideId: 11,
     duration: "2,5 menit",
-    analogy: "Ongkos kirim paket, uang Monopoli, dan cek nomor resi",
+    analogy: "Gantungan kunci loker bank, bukan dompet kulit penyimpan uang",
     opening:
-      "Supaya nanti pas praktik kalian tidak kaget lihat kata-kata bahasa Inggris baru di layar, cukup hafalin tiga istilah ini pakai analogi sehari-hari.",
+      "Ini bagian yang paling sering disalahpahami orang baru, jadi yuk kita bedah pakai analogi loker bank.",
     paragraphs: [
-      "Pertama, Gas Fee. Anggap aja kayak ongkos kirim paket. Setiap kali kita kirim aset di Blockchain, ada ribuan komputer yang bantu memproses dan mencatat transaksi kita. Nah, Gas Fee itu ongkos kecil yang kita bayar ke jaringan supaya transaksi kita segera diproses.",
-      "Kedua, Testnet. Bayangin kayak uang mainan Monopoli atau mode latihan di game sebelum main ranked. Di jaringan Testnet, cara kerjanya 100 persen sama persis seperti Blockchain asli, tapi uangnya mainan dan gratis. Jadi kalian bebas latihan salah klik tanpa takut kehilangan uang beneran.",
-      "Ketiga, Block Explorer, contoh paling terkenalnya Etherscan. Ini persis kayak halaman cek resi paket JNE atau Shopee. Tinggal tempel kode transaksimu di sana, langsung kelihatan statusnya sudah terkirim, jam berapa masuknya, dan berapa ongkosnya.",
+      "Namanya memang Web3 Wallet atau dompet digital, contoh aplikasinya MetaMask atau Rabby. Tapi cara kerjanya beda banget sama dompet kulit di kantong atau saldo GoPay.",
+      "Uang digital, token, atau sertifikat Web3 kalian sebenarnya tidak pernah disimpan di dalam memori HP atau laptop. Semua asetmu tetap tersimpan aman di dalam loker jaringan Blockchain di sebelah kanan.",
+      "Aplikasi dompet di HP atau browser fungsinya murni kayak gantungan kunci loker. Dipakai untuk membuka pintu aplikasi Web3 dan memberi tanda tangan persetujuan setiap kali kamu mau mengirim aset.",
+      "Jadi kalau suatu hari HP kamu rusak, hilang, atau laptop di-install ulang, asetmu di Blockchain sama sekali tidak ikut hilang, selama kamu masih menjaga kuncinya.",
     ],
     bridgeToNext:
-      "Nah, semua konsep dari awal sampai tiga istilah barusan paling cepat nempel kalau langsung dicoba sendiri selama 5 menit. Yuk kita lihat caranya di slide terakhir.",
+      "Supaya tidak pernah salah jaga kunci tadi, sebelum bikin dompet Web3 pertama kali, cukup hafalkan dua benda penting di slide berikutnya.",
   },
   12: {
     slideId: 12,
+    duration: "2,5 menit",
+    analogy: "Nomor rekening bank (boleh dibagi) versus kunci brankas rumah (rahasia mutlak)",
+    opening:
+      "Begitu kalian install dompet Web3 nanti, ada dua benda utama di dalamnya yang wajib dibedakan dan jangan sampai ketukar.",
+    paragraphs: [
+      "Pertama di sisi kiri adalah Alamat Dompet, yang bentuknya diawali 0x lalu deretan huruf dan angka. Ini fungsinya persis kayak nomor rekening bank. Aman banget dibagikan ke teman kalau kamu mau dikirimi aset. Cuma ingat, karena Blockchain terbuka, siapa pun yang tahu alamat ini bisa melihat riwayat keluar-masuknya.",
+      "Kedua di sisi kanan adalah 12 Kata Rahasia atau Seed Phrase. Isinya 12 kata bahasa Inggris biasa yang urutannya unik khusus buat dompetmu.",
+      "Ini adalah kunci brankas utamamu. Karena di Web3 tidak ada kantor pusat, di sini tidak ada tombol Lupa Password. Catat rapi di kertas, simpan di tempat aman, dan jangan pernah difoto, di-screenshot, atau dikasih ke siapa pun.",
+      "Satu aturan emas: mentor, panitia, sampai admin resmi tidak akan pernah meminta 12 kata rahasiamu.",
+    ],
+    bridgeToNext:
+      "Sekarang semua potongan puzzle sudah lengkap: dari Web1 sampai dompetmu sendiri. Yuk kita gabungin semuanya untuk lihat apa yang terjadi pas kamu klik tombol Kirim.",
+  },
+  13: {
+    slideId: 13,
+    duration: "2,5 menit",
+    analogy: "Kirim paket lewat kurir sampai keluar nomor resi",
+    opening:
+      "Supaya seluruh materi dari awal sampai sini nyambung jadi satu gambaran utuh, coba kita lihat perjalanan 1 kali pengiriman aset Web3 dalam empat langkah.",
+    paragraphs: [
+      "Anggap aja persis kayak kamu kirim paket ke rumah teman.",
+      "Langkah pertama, kamu masukkan alamat dompet 0x temanmu dan nominalnya, sama seperti menulis alamat penerima di paket.",
+      "Langkah kedua, dompetmu bakal muncul minta persetujuan tanda tangan kunci sekaligus menampilkan sedikit ongkos kirim yang disebut Gas Fee.",
+      "Langkah ketiga, begitu kamu setuju, transaksi langsung dikirim ke ribuan komputer di jaringan Blockchain untuk dicek dan dikunci ke dalam Blok baru.",
+      "Langkah keempat, begitu tercatat permanen, langsung terbit bukti struk transaksi yang bisa kamu cek terbuka di Block Explorer, persis kayak mengecek nomor resi paket.",
+    ],
+    interactionCue:
+      "Klik tombol 'Simulasi kirim 0.001 ETH' bertahap sampai Langkah 4 sambil menjelaskan setiap kotak yang menyala berurutan.",
+    bridgeToNext:
+      "Barusan kita nyebut dua kata baru, Gas Fee dan Block Explorer, plus nanti kita bakal latihan pakai Testnet. Biar hafal di luar kepala, ini ringkasan tiga istilahnya.",
+  },
+  14: {
+    slideId: 14,
+    duration: "2 menit",
+    analogy: "Ongkos kirim paket, uang Monopoli, dan cek nomor resi",
+    opening:
+      "Tiga istilah ini yang paling sering muncul di layar begitu kalian mulai praktik nanti. Cukup ingat padanan sehari-harinya.",
+    paragraphs: [
+      "Pertama, Gas Fee. Ini ongkos kirim paketnya: biaya kecil yang dibayar ke jaringan supaya komputer di sana memproses transaksi kita.",
+      "Kedua, Testnet. Ini ibarat uang mainan Monopoli atau mode latihan di game. Cara kerjanya 100 persen sama persis seperti Blockchain asli, tapi saldonya gratis dan mainan, jadi kalian bebas salah klik tanpa takut rugi sepeser pun.",
+      "Ketiga, Block Explorer, contohnya Etherscan. Ini persis kayak halaman cek resi paket: tinggal tempel kode transaksi, langsung kelihatan bukti sah kalau pengirimanmu sudah masuk.",
+    ],
+    bridgeToNext:
+      "Semua teorinya sudah selesai dan super ringkas. Sekarang tinggal satu langkah terakhir biar semuanya benar-benar nempel: coba sendiri dalam lima menit gratis.",
+  },
+  15: {
+    slideId: 15,
     duration: "2 menit",
     analogy: "Langsung praktik pakai uang mainan, 0 rupiah keluar",
     opening:
-      "Biar semua materi hari ini tidak cuma lewat di telinga, kalian bisa langsung coba sendiri dalam lima menit tanpa keluar uang sepeser pun.",
+      "Cara paling cepat paham Web3 memang bukan cuma dengar presentasi, tapi nyobain langsung sekali saja.",
     paragraphs: [
-      "Langkah pertama, pasang ekstensi MetaMask atau Rabby di browser laptop, bikin dompet latihan baru, lalu biasakan catat 12 kata rahasianya di kertas, jangan di-screenshot.",
-      "Langkah kedua, ganti jaringan dompetnya ke Testnet Sepolia. Kalau butuh saldo ETH mainan gratis buat latihan kirim-kiriman sama teman sebelah, langsung minta aja di grup WhatsApp UBIC nanti kita kirimkan.",
-      "Langkah ketiga, setelah berhasil kirim 0,001 ETH mainan ke alamat temanmu, klik link bukti transaksinya buat buka Sepolia Etherscan. Di situ kalian bisa lihat langsung catatan transaksi pertama kalian sudah tercatat permanen di Blockchain.",
-      "Kalau ada yang bingung atau masih penasaran gimana daleman teknisnya, langsung gabung grup WA UBIC dan kita lanjut diskusi bareng di sana. Terima kasih semuanya.",
+      "Langkah pertama, pasang MetaMask atau Rabby di browser, buat dompet latihan baru, dan biasakan catat 12 kata rahasianya di kertas.",
+      "Langkah kedua, pindah jaringan dompetmu ke Testnet Sepolia yang 100 persen gratis. Kalau butuh saldo ETH mainan buat latihan kirim ke teman, langsung minta aja di grup WA UBIC nanti kita kirimin bareng-bareng.",
+      "Langkah ketiga, setelah kirim 0,001 ETH mainan ke alamat temanmu, buka link buktinya di Sepolia Etherscan untuk lihat transaksi pertamamu resmi tercatat di Blockchain.",
+      "Kalau ada pertanyaan atau mau lanjut ngulik sisi teknis lebih dalam bareng teman-teman, langsung gabung grup WA UBIC. Terima kasih semuanya.",
     ],
   },
 };
