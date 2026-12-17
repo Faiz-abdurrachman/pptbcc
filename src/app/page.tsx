@@ -1,5 +1,5 @@
-import { EditorialDeck } from "@/components/editorial/EditorialDeck";
+import { PemulaDeck } from "@/components/pemula/PemulaDeck";
 
 export default function HomePage() {
-  return <EditorialDeck />;
+  return <PemulaDeck />;
 }
