@@ -47,11 +47,14 @@ export const SIMPLE_SLIDES: SlideMeta[] = [
     chapter: "01 Kenalan",
     chapterShort: "Apa Itu Web3",
     title: "Kenalan dengan Web3",
-    summary: "Dari Web1 (Baca) -> Web2 (Baca & Tulis) -> Web3 (Baca, Tulis, dan Punya Sendiri).",
+    summary: "Dari Web1 (Baca) -> Web2 (Baca & Tulis) -> Web3 (Baca, Tulis, Punya) lewat analogi TikTok versi Web3 (Lens / Farcaster).",
     notes: {
       duration: "00:12 - 00:17 (5 menit)",
-      goal: "Ringkas beda Web1, Web2, dan Web3 dalam 1 pandangan 3 detik.",
-      talkingPoints: ["Inti Web3 cuma satu kata tambahan: OWN (punya sendiri), login cukup pakai Wallet."],
+      goal: "Ringkas beda Web1, Web2, dan Web3 lalu bikin langsung kebayang lewat analogi pindah aplikasi TikTok.",
+      talkingPoints: [
+        "Di TikTok biasa, 100rb followers dikunci server; pindah ke aplikasi lain mulai dari nol.",
+        "Di sosmed Web3 yang sudah ada (seperti Lens Protocol / Tape dan Farcaster), akun & followers menempel di Wallet sehingga bisa dibawa pindah aplikasi.",
+      ],
     },
   },
   {
