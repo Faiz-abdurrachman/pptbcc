@@ -75,7 +75,7 @@ export function Slide01Cover({ onStart }: Slide01CoverProps) {
               02 WHY (Masalah &amp; Fakta)
             </span>
             <span className="rounded-full bg-white/80 border border-white px-3 py-1 text-[#059669]">
-              03 HOW (Mesin &amp; Praktek)
+              03 HOW (Mesin &amp; 3 Praktek)
             </span>
           </motion.div>
 

@@ -142,7 +142,16 @@ export function Slide22Closing({ onRestart }: Slide22ClosingProps) {
             <div>{"}"}</div>
           </div>
 
-          <div className="flex items-center justify-end">
+          <div className="flex flex-wrap items-center justify-end gap-2.5">
+            <a
+              href="https://sepolia.etherscan.io/address/0x694AA1769357215DE4FAC081bf1f309aDC325306#readContract"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="liquid-pill inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#0F172A] hover:border-[#7DD3FC] px-4 py-2 rounded-full transition-colors"
+            >
+              <span>Intip Kontrak Asli (Sepolia)</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={1.75} />
+            </a>
             <a
               href="https://remix.ethereum.org/"
               target="_blank"

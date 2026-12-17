@@ -49,7 +49,7 @@ export function Slide20HowPraktek() {
   return (
     <div className="w-full flex flex-col justify-center">
       <SlideHeader
-        eyebrow="03 HOW / Hands-On"
+        eyebrow="Praktek 03 / 20 Menit"
         title="Misi: Kirim 0.001 ETH di Testnet"
         subtitle="Empat langkah mengirim transaksi Web3 pertamamu langsung dari browser."
         rightSlot={

@@ -8,6 +8,7 @@ import { Slide04Web3Own } from "./Slide04Web3Own";
 import { Slide05BlockchainJalanTol } from "./Slide05BlockchainJalanTol";
 import { Slide06BitcoinEthereum } from "./Slide06BitcoinEthereum";
 import { Slide07AnatomiDapp } from "./Slide07AnatomiDapp";
+import { SlideLab01ExploreWeb3 } from "./SlideLab01ExploreWeb3";
 import { Slide08WhyTrustProblem } from "./Slide08WhyTrustProblem";
 import { Slide09WhyDatabaseVsWeb3 } from "./Slide09WhyDatabaseVsWeb3";
 import { Slide10WhyHukumEtika } from "./Slide10WhyHukumEtika";
@@ -15,6 +16,7 @@ import { Slide11WhyForInformatics } from "./Slide11WhyForInformatics";
 import { Slide12HowNode } from "./Slide12HowNode";
 import { Slide13HowHashing } from "./Slide13HowHashing";
 import { Slide14HowBlockchain } from "./Slide14HowBlockchain";
+import { SlideLab02HackerSehari } from "./SlideLab02HackerSehari";
 import { Slide15HowConsensus } from "./Slide15HowConsensus";
 import { Slide16HowGasFee } from "./Slide16HowGasFee";
 import { Slide17HowWallet } from "./Slide17HowWallet";
@@ -47,34 +49,38 @@ export function SlideRenderer({ index, onNext, onRestart }: SlideRendererProps) 
     case 6:
       return <Slide07AnatomiDapp />;
     case 7:
-      return <Slide08WhyTrustProblem />;
+      return <SlideLab01ExploreWeb3 />;
     case 8:
-      return <Slide09WhyDatabaseVsWeb3 />;
+      return <Slide08WhyTrustProblem />;
     case 9:
-      return <Slide10WhyHukumEtika />;
+      return <Slide09WhyDatabaseVsWeb3 />;
     case 10:
-      return <Slide11WhyForInformatics />;
+      return <Slide10WhyHukumEtika />;
     case 11:
-      return <Slide12HowNode />;
+      return <Slide11WhyForInformatics />;
     case 12:
-      return <Slide13HowHashing />;
+      return <Slide12HowNode />;
     case 13:
-      return <Slide14HowBlockchain />;
+      return <Slide13HowHashing />;
     case 14:
-      return <Slide15HowConsensus />;
+      return <Slide14HowBlockchain />;
     case 15:
-      return <Slide16HowGasFee />;
+      return <SlideLab02HackerSehari />;
     case 16:
-      return <Slide17HowWallet />;
+      return <Slide15HowConsensus />;
     case 17:
-      return <Slide18HowSecurity />;
+      return <Slide16HowGasFee />;
     case 18:
-      return <Slide19HowTestnetFaucet />;
+      return <Slide17HowWallet />;
     case 19:
-      return <Slide20HowPraktek />;
+      return <Slide18HowSecurity />;
     case 20:
-      return <Slide21HowExplorer />;
+      return <Slide19HowTestnetFaucet />;
     case 21:
+      return <Slide20HowPraktek />;
+    case 22:
+      return <Slide21HowExplorer />;
+    case 23:
       return <Slide22Closing onRestart={onRestart} />;
     default:
       return <Slide01Cover onStart={onNext} />;
