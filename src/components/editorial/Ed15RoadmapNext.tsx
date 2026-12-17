@@ -12,21 +12,27 @@ interface Ed15RoadmapNextProps {
 
 const ROADMAP = [
   {
-    stage: "Tahap 01 / Hari ini",
-    title: "Coba transaksi pertama di Testnet",
-    desc: "Pasang MetaMask atau Rabby, aktifkan jaringan Sepolia Testnet (gratis), kirim 0.001 ETH uji ke teman, lalu cek Tx Hash di sepolia.etherscan.io.",
+    stage: "01 / Hari ini",
+    title: "Transaksi pertama di Testnet",
+    desc: "Pasang MetaMask atau Rabby, pilih Sepolia, kirim 0.001 ETH uji, lalu cek di Etherscan.",
+    linkLabel: "metamask.io",
+    linkHref: "https://metamask.io/download/",
     active: true,
   },
   {
-    stage: "Tahap 02 / Pertemuan berikutnya",
-    title: "Tulis Smart Contract dengan Solidity",
-    desc: "Pelajari variabel, mapping, require, dan fungsi di Remix IDE langsung lewat browser tanpa perlu install lingkungan lokal yang berat.",
+    stage: "02 / Berikutnya",
+    title: "Tulis Smart Contract di Remix",
+    desc: "Ubah logika dasar (variabel, require, fungsi) menjadi kontrak Solidity langsung di browser.",
+    linkLabel: "remix.ethereum.org",
+    linkHref: "https://remix.ethereum.org/",
     active: false,
   },
   {
-    stage: "Tahap 03 / Lanjutan",
-    title: "Hubungkan Frontend Web2 ke Blockchain",
-    desc: "Bangun halaman React / Next.js dan sambungkan tombol Connect Wallet ke Smart Contract milikmu menggunakan Viem atau Wagmi.",
+    stage: "03 / Lanjutan",
+    title: "Sambungkan Frontend ke Chain",
+    desc: "Hubungkan React / Next.js ke Smart Contract milikmu menggunakan Viem atau Wagmi.",
+    linkLabel: "sepolia.etherscan.io",
+    linkHref: "https://sepolia.etherscan.io/",
     active: false,
   },
 ] as const;
@@ -37,7 +43,7 @@ export function Ed15RoadmapNext({ onRestart }: Ed15RoadmapNextProps) {
       <EditorialHeader
         section="Bagian 5 / Langkah Lanjut"
         title="Roadmap belajar dari nol"
-        lead="Tiga langkah berurutan dari pengguna pertama hingga mampu membangun aplikasi Web3 pertamamu."
+        lead="Tiga tahap konkret dari transaksi pertama hingga membangun dApp milikmu sendiri."
         rightSlot={
           onRestart && (
             <button
@@ -58,7 +64,7 @@ export function Ed15RoadmapNext({ onRestart }: Ed15RoadmapNextProps) {
         initial="hidden"
         animate="visible"
         variants={EDITORIAL_ITEM}
-        className="liquid-glass rounded-[22px] p-6 sm:p-8 mb-5"
+        className="liquid-glass rounded-[22px] p-6 sm:p-7 mb-5"
       >
         <div className="relative hidden md:block mb-6">
           <div className="h-[1px] w-full bg-[#0F172A]/12" />
@@ -79,26 +85,38 @@ export function Ed15RoadmapNext({ onRestart }: Ed15RoadmapNextProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 divide-y md:divide-y-0 divide-[#0F172A]/10">
           {ROADMAP.map((item) => (
-            <div key={item.stage} className="pt-5 first:pt-0 md:pt-0">
-              <p
-                className={`font-mono text-[12px] font-medium mb-2 ${
-                  item.active ? "text-[#0284C7]" : "text-[#64748B]"
-                }`}
+            <div key={item.stage} className="pt-5 first:pt-0 md:pt-0 flex flex-col justify-between gap-4">
+              <div>
+                <p
+                  className={`font-mono text-[12px] font-medium mb-1.5 ${
+                    item.active ? "text-[#0284C7]" : "text-[#64748B]"
+                  }`}
+                >
+                  {item.stage}
+                </p>
+                <h3 className="text-[17px] font-semibold text-[#0F172A] leading-snug mb-1.5">
+                  {item.title}
+                </h3>
+                <p className="text-[14px] text-[#475569] leading-[1.55]">
+                  {item.desc}
+                </p>
+              </div>
+
+              <a
+                href={item.linkHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono text-[12px] font-medium text-[#0284C7] hover:text-[#0369A1] self-start"
               >
-                {item.stage}
-              </p>
-              <h3 className="text-[17px] font-semibold text-[#0F172A] leading-snug mb-2">
-                {item.title}
-              </h3>
-              <p className="text-[14px] text-[#475569] leading-[1.6]">
-                {item.desc}
-              </p>
+                <span>{item.linkLabel}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.6} />
+              </a>
             </div>
           ))}
         </div>
       </motion.div>
 
-      {/* Quiet Footer Action Bar: WA Group + Deep Dive /lengkap + Remix + Kickoff */}
+      {/* Quiet Footer Action Bar */}
       <motion.div
         custom={1}
         initial="hidden"
@@ -126,23 +144,12 @@ export function Ed15RoadmapNext({ onRestart }: Ed15RoadmapNextProps) {
           </Link>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 font-mono text-[12px] text-[#475569]">
-          <a
-            href="https://remix.ethereum.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-[#0284C7] transition-colors"
-          >
-            <span>remix.ethereum.org</span>
-            <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.6} />
-          </a>
-          <Link
-            href="/kickoff#slide-1"
-            className="hover:text-[#0284C7] transition-colors"
-          >
-            Deck Kickoff
-          </Link>
-        </div>
+        <Link
+          href="/kickoff#slide-1"
+          className="font-mono text-[12px] text-[#475569] hover:text-[#0284C7] transition-colors"
+        >
+          Deck Kickoff
+        </Link>
       </motion.div>
     </div>
   );

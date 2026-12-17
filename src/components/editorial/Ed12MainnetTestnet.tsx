@@ -1,107 +1,145 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { Droplets } from "lucide-react";
 import { EditorialHeader, EDITORIAL_ITEM } from "./EditorialPrimitives";
 
-const ENVIRONMENTS = [
-  {
-    env: "Mainnet",
-    web2: "Production Server",
-    dot: "bg-[#059669]",
-    status: "Aset bernilai uang asli",
-    network: "Ethereum Mainnet, Base Mainnet, Bitcoin",
-    cost: "Gas dibayar dengan koin asli yang punya nilai pasar",
-    usage: "Aplikasi produksi yang sudah diaudit dan digunakan publik secara nyata.",
-  },
-  {
-    env: "Testnet",
-    web2: "Staging / Dev Server",
-    dot: "bg-[#0284C7]",
-    status: "100% gratis untuk belajar",
-    network: "Sepolia, Base Sepolia",
-    cost: "Gas dibayar dengan koin uji tidak bernilai uang (diambil dari Faucet)",
-    usage: "Latihan kirim transaksi, menguji Smart Contract, dan demo Study Jam tanpa risiko rugi.",
-  },
-] as const;
+type NetMode = "sepolia" | "mainnet";
 
 export function Ed12MainnetTestnet() {
+  const [network, setNetwork] = useState<NetMode>("sepolia");
+  const [sepoliaBalance, setSepoliaBalance] = useState<number>(0);
+
+  const isTestnet = network === "sepolia";
+
   return (
     <div className="w-full flex flex-col justify-center">
       <EditorialHeader
         section="Bagian 4 / Istilah Harian Pemula"
         title="Mainnet, Testnet, dan Faucet"
-        lead="Sama seperti pengembangan web biasa yang memisahkan Production dan Staging, developer Web3 tidak pernah belajar langsung menggunakan uang asli."
+        lead="Sama seperti Production dan Staging di Web2. Latihan dan uji kode selalu dimulai di Testnet gratis."
       />
 
-      {/* Developer Environment Dashboard */}
       <motion.div
         custom={0}
         initial="hidden"
         animate="visible"
         variants={EDITORIAL_ITEM}
-        className="liquid-glass rounded-[22px] overflow-hidden mb-5"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center"
       >
-        <div className="divide-y divide-[#0F172A]/10">
-          {ENVIRONMENTS.map((item) => (
-            <div
-              key={item.env}
-              className="p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start"
-            >
-              <div className="lg:col-span-4 space-y-1.5">
-                <div className="flex items-center gap-2.5">
-                  <span className={`h-2.5 w-2.5 rounded-full ${item.dot}`} />
-                  <h3 className="text-[22px] font-semibold text-[#0F172A]">
-                    {item.env}
-                  </h3>
-                </div>
-                <p className="font-mono text-[12px] text-[#0284C7]">
-                  Padanan Web2: {item.web2}
-                </p>
-                <p className="font-mono text-[12px] text-[#64748B]">
-                  {item.status}
-                </p>
-              </div>
+        {/* Left 6 Cols: Interactive Realistic Wallet Network Switcher + Faucet */}
+        <div className="lg:col-span-6 liquid-glass rounded-[22px] p-5 sm:p-6 space-y-5">
+          {/* Network Switcher Bar */}
+          <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#0F172A]/10">
+            <span className="font-mono text-[11.5px] text-[#64748B]">
+              Pilih jaringan di Wallet
+            </span>
+            <div className="inline-flex rounded-xl bg-white/80 border border-[#0F172A]/12 p-1">
+              <button
+                type="button"
+                onClick={() => setNetwork("mainnet")}
+                className={`rounded-lg px-3 py-1 font-mono text-[11.5px] font-medium transition-colors cursor-pointer ${
+                  !isTestnet
+                    ? "bg-[#059669] text-white"
+                    : "text-[#475569] hover:text-[#0F172A]"
+                }`}
+              >
+                Mainnet
+              </button>
+              <button
+                type="button"
+                onClick={() => setNetwork("sepolia")}
+                className={`rounded-lg px-3 py-1 font-mono text-[11.5px] font-medium transition-colors cursor-pointer ${
+                  isTestnet
+                    ? "bg-[#0284C7] text-white"
+                    : "text-[#475569] hover:text-[#0F172A]"
+                }`}
+              >
+                Sepolia Testnet
+              </button>
+            </div>
+          </div>
 
-              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px]">
-                <div>
-                  <p className="font-mono text-[11.5px] text-[#64748B] mb-1">
-                    Contoh jaringan
-                  </p>
-                  <p className="text-[#0F172A] font-medium leading-[1.5]">
-                    {item.network}
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-[11.5px] text-[#64748B] mb-1">
-                    Biaya transaksi
-                  </p>
-                  <p className="text-[#475569] leading-[1.5]">{item.cost}</p>
-                </div>
-                <div className="sm:col-span-2 pt-2 border-t border-[#0F172A]/6">
-                  <p className="text-[#334155] leading-[1.55]">{item.usage}</p>
-                </div>
+          {/* Live Mock Wallet Balance Panel */}
+          <div className="rounded-[18px] bg-[#0F172A] p-5 text-white space-y-4">
+            <div className="flex items-center justify-between font-mono text-[11.5px]">
+              <span className="inline-flex items-center gap-2 text-[#E2E8F0]">
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    isTestnet ? "bg-[#38BDF8]" : "bg-[#34D399]"
+                  }`}
+                />
+                {isTestnet ? "Ethereum Sepolia (Testnet)" : "Ethereum Mainnet"}
+              </span>
+              <span className="text-[#94A3B8]">
+                {isTestnet ? "Chain ID: 11155111" : "Chain ID: 1"}
+              </span>
+            </div>
+
+            <div>
+              <p className="font-mono text-[11px] text-[#94A3B8] mb-1">Saldo dompet</p>
+              <p className="font-mono text-[28px] font-semibold tabular-nums tracking-tight">
+                {isTestnet ? `${sepoliaBalance.toFixed(2)} SepoliaETH` : "0.00 ETH"}
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+              {isTestnet ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSepoliaBalance((b) => Number((b + 0.05).toFixed(2)))
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0284C7] hover:bg-[#0EA5E9] text-white px-3.5 py-2 font-mono text-[12px] font-medium transition-colors cursor-pointer"
+                  >
+                    <Droplets className="w-3.5 h-3.5" strokeWidth={1.7} />
+                    <span>Klaim Faucet (+0.05 ETH)</span>
+                  </button>
+                  <span className="font-mono text-[11px] text-[#38BDF8]">
+                    Gratis / Tanpa uang asli
+                  </span>
+                </>
+              ) : (
+                <span className="font-mono text-[12px] text-[#94A3B8]">
+                  Jaringan produksi bernilai uang nyata. Jangan dipakai coba-coba.
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Right 6 Cols: Crisp 3-Term Web2 Parallel Table */}
+        <div className="lg:col-span-6 divide-y divide-[#0F172A]/10">
+          {[
+            {
+              term: "Mainnet",
+              web2: "Production Server",
+              desc: "Jaringan utama dengan aset bernilai nyata (Ethereum, Base, Bitcoin).",
+            },
+            {
+              term: "Testnet",
+              web2: "Staging / Dev Server",
+              desc: "Jaringan tiruan 100% gratis dengan aturan identik (Sepolia).",
+            },
+            {
+              term: "Faucet",
+              web2: "Seed Data / Dummy Balance",
+              desc: "Layanan web pembagi koin uji gratis khusus jaringan Testnet.",
+            },
+          ].map((row) => (
+            <div key={row.term} className="py-4 first:pt-0 last:pb-0">
+              <div className="flex items-baseline justify-between gap-2 mb-1">
+                <h3 className="text-[17px] font-semibold text-[#0F172A]">{row.term}</h3>
+                <span className="font-mono text-[12px] text-[#0284C7]">
+                  Web2: {row.web2}
+                </span>
               </div>
+              <p className="text-[14px] text-[#475569] leading-[1.55]">{row.desc}</p>
             </div>
           ))}
         </div>
-      </motion.div>
-
-      {/* Clean Faucet Definition Footer */}
-      <motion.div
-        custom={1}
-        initial="hidden"
-        animate="visible"
-        variants={EDITORIAL_ITEM}
-        className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 px-1"
-      >
-        <p className="text-[15px] text-[#0F172A]">
-          <strong>Apa itu Faucet?</strong> Layanan web pembagi saldo koin uji gratis khusus untuk jaringan Testnet (padanan Web2:{" "}
-          <span className="font-mono text-[13px] text-[#475569]">seed data / dummy balance</span>).
-        </p>
-        <span className="font-mono text-[12px] text-[#0284C7] shrink-0">
-          Contoh: Google Cloud Web3 Faucet / Alchemy
-        </span>
       </motion.div>
     </div>
   );

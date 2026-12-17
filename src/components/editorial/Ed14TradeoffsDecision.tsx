@@ -1,96 +1,151 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { EditorialHeader, EDITORIAL_ITEM } from "./EditorialPrimitives";
+import { EditorialHeader, EDITORIAL_EASE, EDITORIAL_ITEM } from "./EditorialPrimitives";
 
-const LIMITS = [
+const CASES = [
   {
-    num: "01",
-    title: "Lebih lambat dan berbiaya",
-    desc: "Setiap penulisan data harus diverifikasi jaringan dan membayar Gas Fee. Database biasa jauh lebih cepat dan murah.",
+    id: "kasir",
+    label: "Kasir Kantin / Toko",
+    verdict: "Pakai Database Web2",
+    isWeb3: false,
+    reason: "Dikelola satu pemilik, butuh transaksi milidetik dan biaya nol rupiah.",
+    bars: [
+      { name: "Butuh kecepatan tinggi", score: 95 },
+      { name: "Perlu edit / koreksi admin", score: 85 },
+      { name: "Banyak pihak tidak saling percaya", score: 15 },
+    ],
   },
   {
-    num: "02",
-    title: "Permanen tanpa tombol undo",
-    desc: "Salah kirim alamat tujuan, kehilangan Seed Phrase, atau bug pada Smart Contract tidak bisa dibatalkan oleh admin.",
+    id: "voting",
+    label: "Voting BEM / Organisasi",
+    verdict: "Cocok Blockchain / Web3",
+    isWeb3: true,
+    reason: "Banyak pihak berkepentingan; hasil suara harus transparan dan anti-manipulasi.",
+    bars: [
+      { name: "Butuh kecepatan tinggi", score: 35 },
+      { name: "Perlu edit / koreksi admin", score: 5 },
+      { name: "Banyak pihak tidak saling percaya", score: 95 },
+    ],
   },
   {
-    num: "03",
-    title: "Terbuka publik secara default",
-    desc: "Tidak cocok menyimpan data rahasia pribadi (seperti KTP atau rekam medis) secara mentah di atas blockchain.",
+    id: "catatan",
+    label: "Rekam Medis / Data KTP",
+    verdict: "Pakai Database Web2",
+    isWeb3: false,
+    reason: "Data pribadi rahasia tidak boleh ditaruh mentah di buku besar publik permanen.",
+    bars: [
+      { name: "Butuh kecepatan tinggi", score: 75 },
+      { name: "Perlu privasi tertutup", score: 98 },
+      { name: "Banyak pihak tidak saling percaya", score: 25 },
+    ],
+  },
+  {
+    id: "ijazah",
+    label: "Verifikasi Ijazah & Donasi",
+    verdict: "Cocok Blockchain / Web3",
+    isWeb3: true,
+    reason: "Bukti keaslian atau arus dana harus dapat diaudit publik kapan saja tanpa perantara.",
+    bars: [
+      { name: "Butuh kecepatan tinggi", score: 30 },
+      { name: "Perlu edit / koreksi admin", score: 10 },
+      { name: "Banyak pihak tidak saling percaya", score: 92 },
+    ],
   },
 ] as const;
 
 export function Ed14TradeoffsDecision() {
+  const [activeId, setActiveId] = useState<string>(CASES[0].id);
+  const current = CASES.find((c) => c.id === activeId) ?? CASES[0];
+
   return (
     <div className="w-full flex flex-col justify-center">
       <EditorialHeader
         section="Bagian 5 / Penilaian Teknis"
-        title="Batasan nyata & kapan tidak pakai blockchain"
-        lead="Memahami keterbatasan teknologi sama pentingnya dengan memahami kelebihannya. Engineer memilih alat sesuai masalahnya."
+        title="Kapan pakai Web2, kapan pakai Blockchain?"
+        lead="Uji empat kasus nyata di bawah. Engineer memilih alat sesuai masalahnya, bukan karena tren."
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
-        {/* Left 6 Cols: 3 Honest Technical Limitations */}
-        <motion.div
-          custom={0}
-          initial="hidden"
-          animate="visible"
-          variants={EDITORIAL_ITEM}
-          className="lg:col-span-6 divide-y divide-[#0F172A]/10"
-        >
-          {LIMITS.map((item) => (
-            <div key={item.num} className="py-4 first:pt-0 flex items-baseline gap-4">
-              <span className="font-mono text-[12px] text-[#64748B] tabular-nums shrink-0 w-5">
-                {item.num}
-              </span>
-              <div>
-                <h3 className="text-[16.5px] font-semibold text-[#0F172A] mb-1">
-                  {item.title}
-                </h3>
-                <p className="text-[14.5px] text-[#475569] leading-[1.55]">
-                  {item.desc}
-                </p>
+      <motion.div
+        custom={0}
+        initial="hidden"
+        animate="visible"
+        variants={EDITORIAL_ITEM}
+        className="liquid-glass rounded-[22px] p-6 sm:p-7 space-y-6 mb-5"
+      >
+        {/* Case Selector */}
+        <div className="flex flex-wrap gap-2">
+          {CASES.map((item) => {
+            const active = item.id === activeId;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveId(item.id)}
+                className={`rounded-xl px-3.5 py-2 text-[13.5px] font-medium border transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[#0F172A] border-[#0F172A] text-white"
+                    : "bg-white/80 border-[#0F172A]/12 text-[#334155] hover:border-[#0284C7]"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Visual Verdict & 3-Factor Meter */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2 border-t border-[#0F172A]/10">
+          <div className="lg:col-span-5 space-y-2">
+            <p className="font-mono text-[11.5px] text-[#64748B]">Rekomendasi arsitektur</p>
+            <h3
+              className={`text-[24px] font-semibold tracking-[-0.02em] ${
+                current.isWeb3 ? "text-[#0284C7]" : "text-[#0F172A]"
+              }`}
+            >
+              {current.verdict}
+            </h3>
+            <p className="text-[14.5px] text-[#475569] leading-[1.55]">
+              {current.reason}
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 space-y-3.5">
+            {current.bars.map((bar) => (
+              <div key={bar.name} className="space-y-1.5">
+                <div className="flex items-center justify-between font-mono text-[11.5px]">
+                  <span className="text-[#334155]">{bar.name}</span>
+                  <span className="text-[#64748B] tabular-nums">{bar.score}%</span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-[#0F172A]/8 overflow-hidden">
+                  <motion.div
+                    initial={false}
+                    animate={{ width: `${bar.score}%` }}
+                    transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+                    className={`h-full rounded-full ${
+                      current.isWeb3 ? "bg-[#0284C7]" : "bg-[#475569]"
+                    }`}
+                  />
+                </div>
               </div>
-            </div>
-          ))}
-        </motion.div>
-
-        {/* Right 6 Cols: Clean 2-Row Engineering Decision Matrix */}
-        <motion.div
-          custom={1}
-          initial="hidden"
-          animate="visible"
-          variants={EDITORIAL_ITEM}
-          className="lg:col-span-6 liquid-glass rounded-[22px] divide-y divide-[#0F172A]/10 overflow-hidden"
-        >
-          <div className="p-5 sm:p-6">
-            <p className="font-mono text-[12px] text-[#64748B] mb-1.5">
-              Tetap pakai Database Web2 (MySQL / Supabase)
-            </p>
-            <p className="text-[15px] text-[#0F172A] font-medium mb-2">
-              Saat sistem hanya dikelola satu pihak atau butuh kecepatan tinggi
-            </p>
-            <p className="text-[13.5px] text-[#475569] leading-[1.55]">
-              Contoh: kasir toko, sistem akademik internal, aplikasi catatan,
-              dan media sosial yang memerlukan edit/hapus data secara cepat.
-            </p>
+            ))}
           </div>
+        </div>
+      </motion.div>
 
-          <div className="p-5 sm:p-6 bg-[#E0F2FE]/45">
-            <p className="font-mono text-[12px] text-[#0284C7] font-medium mb-1.5">
-              Baru pertimbangkan Blockchain / Web3
-            </p>
-            <p className="text-[15px] text-[#0F172A] font-semibold mb-2">
-              Saat banyak pihak tidak saling percaya butuh satu sumber kebenaran
-            </p>
-            <p className="text-[13.5px] text-[#334155] leading-[1.55]">
-              Contoh: pemungutan suara transparan, pelacakan donasi publik,
-              verifikasi ijazah/sertifikat, dan pertukaran aset lintas negara.
-            </p>
+      {/* Quiet 3-Limit Reminder Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 px-1">
+        {[
+          { k: "Kecepatan & biaya", v: "Database biasa selalu lebih cepat dan gratis" },
+          { k: "Tanpa undo", v: "Salah alamat atau hilang kunci bersifat permanen" },
+          { k: "Data publik", v: "Jangan simpan data pribadi mentah di blockchain" },
+        ].map((item) => (
+          <div key={item.k} className="pt-2.5 border-t border-[#0F172A]/12">
+            <p className="font-mono text-[11.5px] text-[#64748B] mb-0.5">{item.k}</p>
+            <p className="text-[13.5px] text-[#334155]">{item.v}</p>
           </div>
-        </motion.div>
+        ))}
       </div>
     </div>
   );
