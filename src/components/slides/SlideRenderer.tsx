@@ -15,6 +15,7 @@ import { Slide10WhyHukumEtika } from "./Slide10WhyHukumEtika";
 import { Slide11WhyForInformatics } from "./Slide11WhyForInformatics";
 import { Slide12HowNode } from "./Slide12HowNode";
 import { Slide13HowHashing } from "./Slide13HowHashing";
+import { SlideHexAnatomy } from "./SlideHexAnatomy";
 import { Slide14HowBlockchain } from "./Slide14HowBlockchain";
 import { SlideLab02HackerSehari } from "./SlideLab02HackerSehari";
 import { Slide15HowConsensus } from "./Slide15HowConsensus";
@@ -64,26 +65,28 @@ export function SlideRenderer({ index, onNext, onRestart }: SlideRendererProps) 
     case 13:
       return <Slide13HowHashing />;
     case 14:
-      return <Slide14HowBlockchain />;
+      return <SlideHexAnatomy />;
     case 15:
-      return <SlideLab02HackerSehari />;
+      return <Slide14HowBlockchain />;
     case 16:
-      return <Slide15HowConsensus />;
+      return <SlideLab02HackerSehari />;
     case 17:
-      return <Slide16HowGasFee />;
+      return <Slide15HowConsensus />;
     case 18:
-      return <Slide17HowWallet />;
+      return <Slide16HowGasFee />;
     case 19:
-      return <Slide18HowSecurity />;
+      return <Slide17HowWallet />;
     case 20:
-      return <SlideWalletPrivacyAudit />;
+      return <Slide18HowSecurity />;
     case 21:
-      return <Slide19HowTestnetFaucet />;
+      return <SlideWalletPrivacyAudit />;
     case 22:
-      return <Slide20HowPraktek />;
+      return <Slide19HowTestnetFaucet />;
     case 23:
-      return <Slide21HowExplorer />;
+      return <Slide20HowPraktek />;
     case 24:
+      return <Slide21HowExplorer />;
+    case 25:
       return <Slide22Closing onRestart={onRestart} />;
     default:
       return <Slide01Cover onStart={onNext} />;

@@ -213,6 +213,23 @@ export const SLIDES: SlideMeta[] = [
   },
   {
     id: 15,
+    slug: "how-hex-anatomy",
+    chapter: "03 HOW",
+    chapterShort: "Kode 0x & Hex",
+    title: "Kenapa Kodenya Acak & Panjang Banget?",
+    summary: "Bedah format Hexadecimal 0x (ringkasan biner 0 & 1), alasan anti-tabrakan tanpa admin pusat, dan analogi IP vs Domain.",
+    interactiveBadge: "Biner vs Hex",
+    notes: {
+      duration: "00:56 - 00:59 (3 menit)",
+      goal: "Hilangkan rasa minder pemula saat melihat kode panjang 0x... di hash maupun wallet.",
+      talkingPoints: [
+        "Klik Lihat Biner Asli (0 & 1) untuk membuktikan kenapa Hexadecimal (0-9 dan a-f) dipakai.",
+        "Tekankan bahwa manusia tidak pernah disuruh menghafalnya: cukup Copy, QR, atau nama ENS seperti google.com untuk IP.",
+      ],
+    },
+  },
+  {
+    id: 16,
     slug: "how-blockchain",
     chapter: "03 HOW",
     chapterShort: "3. Rantai Blok",
@@ -220,7 +237,7 @@ export const SLIDES: SlideMeta[] = [
     summary: "Mining SHA-256 asli di browser: edit Block #2, lihat Block #3 rusak, lalu klik Mine sungguhan.",
     interactiveBadge: "Live PoW Mining",
     notes: {
-      duration: "00:56 - 01:02 (6 menit)",
+      duration: "00:59 - 01:05 (6 menit)",
       goal: "Buktikan Prev Hash dan Proof of Work langsung di layar dengan komputasi SHA-256 asli.",
       talkingPoints: [
         "Klik 1. Curangi Block #2 (atau ketik bebas di kotak data Block #2).",
@@ -229,7 +246,7 @@ export const SLIDES: SlideMeta[] = [
     },
   },
   {
-    id: 16,
+    id: 17,
     slug: "praktek-02-hacker-sehari",
     chapter: "Praktek 02",
     chapterShort: "Praktek 02",
@@ -237,7 +254,7 @@ export const SLIDES: SlideMeta[] = [
     summary: "Praktek 10 menit di andersbrownworth.com: Hash -> Blockchain -> Distributed Peer A/B/C.",
     interactiveBadge: "Praktek 02",
     notes: {
-      duration: "01:02 - 01:12 (10 menit)",
+      duration: "01:05 - 01:14 (9 menit)",
       goal: "Biarkan peserta sendiri mencoba mencurangi rantai blok dan merasakan kalah melawan mayoritas Peer.",
       talkingPoints: [
         "Arahkan peserta membuka Tab Hash, Tab Blockchain, lalu Tab Distributed di HP/laptop masing-masing.",
@@ -246,46 +263,46 @@ export const SLIDES: SlideMeta[] = [
     },
   },
   {
-    id: 17,
+    id: 18,
     slug: "how-consensus",
     chapter: "03 HOW",
     chapterShort: "4. Konsensus",
     title: "Konsensus: PoW vs. PoS",
     summary: "Beda mekanisme keamanan Bitcoin (listrik & hardware) vs. Ethereum (Staking & Slashing).",
     notes: {
-      duration: "01:12 - 01:17 (5 menit)",
+      duration: "01:14 - 01:18 (4 menit)",
       goal: "Sambungkan tombol Mine tadi ke konsep PoW, lalu perkenalkan PoS yang dipakai Ethereum sekarang.",
       talkingPoints: ["PoW adu hitung boros listrik; PoS setor jaminan dan 99% lebih hemat energi."],
     },
   },
   {
-    id: 18,
+    id: 19,
     slug: "how-gas-fee",
     chapter: "03 HOW",
     chapterShort: "5. Gas Fee",
     title: "Gas Fee: Tarif Ojol & Rem Anti-Spam",
     summary: "Analogi tarif ojol jam sibuk sebagai upah validator sekaligus rem anti-spam infinite loop.",
     notes: {
-      duration: "01:17 - 01:21 (4 menit)",
+      duration: "01:18 - 01:22 (4 menit)",
       goal: "Luruskan bahwa Gas Fee bukan pajak pemilik blockchain, tapi murni ongkos komputasi.",
       talkingPoints: ["Tanpa gas fee, orang iseng bisa menjalankan infinite loop sampai jaringan macet."],
     },
   },
   {
-    id: 19,
+    id: 20,
     slug: "how-wallet",
     chapter: "03 HOW",
     chapterShort: "Web3 Wallet",
     title: "Web3 Wallet: Gantungan Kunci, Bukan GoPay",
     summary: "Aset tetap tersimpan di blockchain; Wallet hanya menyimpan kunci akses dan tanda tangan.",
     notes: {
-      duration: "01:21 - 01:25 (4 menit)",
+      duration: "01:22 - 01:25 (3 menit)",
       goal: "Bongkar mitos bahwa koin disimpan di dalam aplikasi HP atau browser.",
       talkingPoints: ["Laptop rusak pun aset tetap aman selama kamu pegang 12 kata kuncinya."],
     },
   },
   {
-    id: 20,
+    id: 21,
     slug: "how-security",
     chapter: "03 HOW",
     chapterShort: "Keamanan",
@@ -298,7 +315,7 @@ export const SLIDES: SlideMeta[] = [
     },
   },
   {
-    id: 21,
+    id: 22,
     slug: "how-privasi-celah-wallet",
     chapter: "03 HOW",
     chapterShort: "Privasi & Celah",
@@ -316,7 +333,7 @@ export const SLIDES: SlideMeta[] = [
     },
   },
   {
-    id: 22,
+    id: 23,
     slug: "how-testnet-faucet",
     chapter: "03 HOW",
     chapterShort: "Testnet & Faucet",
@@ -329,7 +346,7 @@ export const SLIDES: SlideMeta[] = [
     },
   },
   {
-    id: 23,
+    id: 24,
     slug: "how-praktek",
     chapter: "Praktek 03",
     chapterShort: "Praktek 03",
@@ -343,7 +360,7 @@ export const SLIDES: SlideMeta[] = [
     },
   },
   {
-    id: 24,
+    id: 25,
     slug: "how-explorer",
     chapter: "Praktek 03",
     chapterShort: "Block Explorer",
@@ -357,7 +374,7 @@ export const SLIDES: SlideMeta[] = [
     },
   },
   {
-    id: 25,
+    id: 26,
     slug: "closing",
     chapter: "Penutup",
     chapterShort: "Lanjut Solidity",
