@@ -19,9 +19,14 @@
   --color-accent-azure: var(--accent-azure);
   --color-status-emerald: var(--status-emerald);
   --color-status-coral: var(--status-coral);
-  --font-plus-jakarta: var(--font-dm-sans);
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+body {
+  --font-dm-sans: var(--font-plus-jakarta);
+  --font-jetbrains-mono: var(--font-plus-jakarta);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 /* ==========================================================================

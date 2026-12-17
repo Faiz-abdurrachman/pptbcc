@@ -10,6 +10,7 @@ interface OverviewGridProps {
   slides?: SlideMeta[];
   title?: string;
   durationLabel?: string;
+  extraLinks?: React.ReactNode;
   isOpen: boolean;
   currentIndex: number;
   onSelect: (index: number) => void;
@@ -20,6 +21,7 @@ export function OverviewGrid({
   slides = SLIDES,
   title = "Ikhtisar Study Jam Blockchain Day 1",
   durationLabel = "120 Menit",
+  extraLinks,
   isOpen,
   currentIndex,
   onSelect,
@@ -40,25 +42,28 @@ export function OverviewGrid({
           className="fixed inset-0 z-50 bg-[#E0F2FE]/65 backdrop-blur-xl flex flex-col p-4 sm:p-6 lg:p-8"
         >
           {/* Header */}
-          <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-4 mb-5">
+          <div className="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 mb-5">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0284C7] mb-1">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#0284C7] mb-1">
                 <LayoutGrid className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>{slides.length} Slide, {durationLabel}</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
                 {title}
               </h2>
             </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Tutup ikhtisar slide"
-              className="liquid-glass-elevated h-10 w-10 rounded-full flex items-center justify-center text-[#0F172A] hover:scale-105 transition-transform cursor-pointer"
-            >
-              <X className="w-5 h-5" strokeWidth={1.5} />
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {extraLinks}
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Tutup ikhtisar slide"
+                className="liquid-glass-elevated h-10 w-10 rounded-full flex items-center justify-center text-[#0F172A] hover:scale-105 transition-transform cursor-pointer"
+              >
+                <X className="w-5 h-5" strokeWidth={1.5} />
+              </button>
+            </div>
           </div>
 
           {/* Grid */}

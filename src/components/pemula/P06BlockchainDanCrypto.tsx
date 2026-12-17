@@ -55,17 +55,17 @@ export function P06BlockchainDanCrypto() {
           <line x1="42" y1="121" x2="738" y2="121" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="12 10" strokeLinecap="round" />
 
           {/* Road Label */}
-          <text x="390" y="158" textAnchor="middle" fill="#0284C7" fontSize="13" fontWeight="600" fontFamily="var(--font-dm-sans), sans-serif">
+          <text x="390" y="158" textAnchor="middle" fill="#0284C7" fontSize="13" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
             Blockchain = Jalan tolnya (menyala 24 jam)
           </text>
 
           {/* Single Clean Truck */}
           <g>
             <rect x="86" y="42" width="166" height="62" rx="12" fill="#FFFFFF" stroke="#0284C7" strokeWidth="1.6" />
-            <text x="169" y="70" textAnchor="middle" fill="#0F172A" fontSize="14" fontWeight="600" fontFamily="var(--font-dm-sans), sans-serif">
+            <text x="169" y="70" textAnchor="middle" fill="#0F172A" fontSize="14" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
               {current.cargo}
             </text>
-            <text x="169" y="88" textAnchor="middle" fill="#64748B" fontSize="11" fontFamily="var(--font-dm-sans), sans-serif">
+            <text x="169" y="88" textAnchor="middle" fill="#64748B" fontSize="11" fontFamily="var(--font-plus-jakarta), sans-serif">
               Yang lewat di atasnya
             </text>
             <path d="M252 60 L282 60 C290 60 295 65 299 74 L306 86 L306 104 L252 104 Z" fill="#F0F9FF" stroke="#0284C7" strokeWidth="1.6" />
@@ -79,10 +79,10 @@ export function P06BlockchainDanCrypto() {
 
           {/* E-Toll Card = Crypto */}
           <rect x="466" y="38" width="144" height="66" rx="12" fill="#0284C7" />
-          <text x="538" y="64" textAnchor="middle" fill="#BAE6FD" fontSize="10.5" fontWeight="500" fontFamily="var(--font-dm-sans), sans-serif">
+          <text x="538" y="64" textAnchor="middle" fill="#BAE6FD" fontSize="10.5" fontWeight="500" fontFamily="var(--font-plus-jakarta), sans-serif">
             Kartu e-Toll (Crypto)
           </text>
-          <text x="538" y="86" textAnchor="middle" fill="#FFFFFF" fontSize="14.5" fontWeight="600" fontFamily="var(--font-jetbrains-mono), monospace">
+          <text x="538" y="86" textAnchor="middle" fill="#FFFFFF" fontSize="14.5" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
             Bitcoin / ETH
           </text>
 
@@ -90,7 +90,7 @@ export function P06BlockchainDanCrypto() {
           <rect x="646" y="48" width="16" height="62" rx="5" fill="#FFFFFF" stroke="#0284C7" strokeWidth="1.5" />
           <circle cx="654" cy="58" r="3.5" fill="#059669" />
           <line x1="662" y1="88" x2="718" y2="54" stroke="#0284C7" strokeWidth="4" strokeLinecap="round" />
-          <text x="706" y="100" textAnchor="middle" fill="#059669" fontSize="11" fontWeight="600" fontFamily="var(--font-dm-sans), sans-serif">
+          <text x="706" y="100" textAnchor="middle" fill="#059669" fontSize="11" fontWeight="600" fontFamily="var(--font-plus-jakarta), sans-serif">
             Gerbang buka
           </text>
         </svg>

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { PemulaHeader, CALM_EASE } from "./PemulaHeader";
@@ -94,33 +93,20 @@ export function P12CobaSendiri({ onRestart }: P12CobaSendiriProps) {
       </motion.div>
 
       {/* Calm Action Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-1">
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href="https://chat.whatsapp.com/DiWia9ImiSpJdgiLsra3x7"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white px-6 py-3 text-[15px] font-medium transition-colors"
-          >
-            <span>Gabung Grup WA UBIC</span>
-            <ArrowUpRight className="w-4 h-4" strokeWidth={1.7} />
-          </a>
-
-          <Link
-            href="/lengkap#slide-1"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/85 hover:bg-white border border-[#0F172A]/12 text-[#0F172A] px-5 py-3 text-[14.5px] font-medium transition-colors"
-          >
-            <span>Buka Versi Teknis Lengkap (26 Slide)</span>
-            <ArrowUpRight className="w-4 h-4 text-[#0284C7]" strokeWidth={1.7} />
-          </Link>
-        </div>
-
-        <Link
-          href="/kickoff#slide-1"
-          className="text-[14px] text-[#64748B] hover:text-[#0F172A] transition-colors"
+      <div className="flex flex-wrap items-center justify-between gap-4 px-1">
+        <a
+          href="https://chat.whatsapp.com/DiWia9ImiSpJdgiLsra3x7"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white px-6 py-3 text-[15px] font-medium transition-colors"
         >
-          Deck Kickoff
-        </Link>
+          <span>Gabung Grup WA UBIC</span>
+          <ArrowUpRight className="w-4 h-4" strokeWidth={1.7} />
+        </a>
+
+        <p className="text-[14px] text-[#64748B]">
+          Ada pertanyaan? Langsung tanya di grup atau sesi diskusi bareng mentor.
+        </p>
       </div>
     </div>
   );

@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { PresentationDeck } from "@/components/deck/PresentationDeck";
 import { PEMULA_SLIDES } from "@/data/pemulaSlides";
 import { P01Cover } from "./P01Cover";
@@ -23,6 +25,24 @@ export function PemulaDeck() {
       brandName="UBIC Study Jam Web3"
       overviewTitle="Kenalan dengan Web3 & Blockchain (12 Slide)"
       durationLabel="Panduan Pemula"
+      overviewExtra={
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/lengkap#slide-1"
+            className="liquid-glass-elevated inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium text-[#0F172A] hover:text-[#0284C7] transition-colors"
+          >
+            <span>Versi teknis lengkap (26 slide)</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={1.8} />
+          </Link>
+          <Link
+            href="/kickoff#slide-1"
+            className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium text-[#475569] hover:text-[#0F172A] transition-colors"
+          >
+            <span>Deck Kickoff</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#64748B]" strokeWidth={1.8} />
+          </Link>
+        </div>
+      }
       renderSlide={(index, { onNext, onRestart }) => {
         switch (index) {
           case 0:

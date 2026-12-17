@@ -1,9 +1,8 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CALM_EASE } from "./PemulaHeader";
 
 interface P01CoverProps {
@@ -26,7 +25,7 @@ export function P01Cover({ onStart }: P01CoverProps) {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.05, ease: CALM_EASE }}
-        className="text-[44px] sm:text-[62px] lg:text-[72px] font-medium tracking-[-0.035em] leading-[1.03] text-[#0F172A]"
+        className="text-[44px] sm:text-[62px] lg:text-[72px] font-semibold tracking-[-0.035em] leading-[1.05] text-[#0F172A]"
       >
         Kenalan dengan
         <br />
@@ -43,13 +42,13 @@ export function P01Cover({ onStart }: P01CoverProps) {
         Tanpa istilah ribet, baca sendiri langsung paham.
       </motion.p>
 
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: 0.15, ease: CALM_EASE }}
-        className="mt-10 flex flex-wrap items-center gap-5"
-      >
-        {onStart && (
+      {onStart && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.15, ease: CALM_EASE }}
+          className="mt-10"
+        >
           <button
             type="button"
             onClick={onStart}
@@ -58,23 +57,8 @@ export function P01Cover({ onStart }: P01CoverProps) {
             <span>Mulai belajar</span>
             <ArrowRight className="w-4.5 h-4.5" strokeWidth={1.7} />
           </button>
-        )}
-
-        <Link
-          href="/lengkap#slide-1"
-          className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#334155] hover:text-[#0284C7] transition-colors"
-        >
-          <span>Versi teknis lengkap (26 slide)</span>
-          <ArrowUpRight className="w-4 h-4 text-[#0284C7]" strokeWidth={1.7} />
-        </Link>
-
-        <Link
-          href="/kickoff#slide-1"
-          className="text-[15px] text-[#64748B] hover:text-[#0F172A] transition-colors"
-        >
-          Deck Kickoff
-        </Link>
-      </motion.div>
+        </motion.div>
+      )}
 
       <motion.div
         initial={{ opacity: 0 }}

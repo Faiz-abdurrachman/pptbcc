@@ -22,6 +22,7 @@ interface PresentationDeckProps {
   overviewTitle?: string;
   durationLabel?: string;
   headerAction?: React.ReactNode;
+  overviewExtra?: React.ReactNode;
   renderSlide?: (
     index: number,
     helpers: { onNext: () => void; onRestart: () => void }
@@ -58,6 +59,7 @@ export function PresentationDeck({
   overviewTitle = "Ikhtisar Tahap Pondasi Blockchain",
   durationLabel = "Tahap Pondasi",
   headerAction,
+  overviewExtra,
   renderSlide,
 }: PresentationDeckProps) {
   const totalSlides = slides.length;
@@ -370,6 +372,7 @@ export function PresentationDeck({
         slides={slides}
         title={overviewTitle}
         durationLabel={durationLabel}
+        extraLinks={overviewExtra}
         isOpen={isGridOpen}
         currentIndex={currentIndex}
         onSelect={goToSlide}
