@@ -16,11 +16,11 @@ const BASE_SLIDES: PemulaSlideBase[] = [
   {
     id: 2,
     slug: "web1-baca-saja",
-    title: "Web1: Internet Cuma Bisa Dibaca (Capture CERN 1991)",
+    title: "Web1: Internet Cuma Bisa Dibaca (Space Jam 1996)",
     chapter: "Evolusi Internet",
     chapterShort: "Babak 1: Web1",
     summary:
-      "Capture asli website pertama di dunia (info.cern.ch) dan ciri khas internet satu arah era 1990-2004.",
+      "Capture asli website Space Jam 1996 + trivia CERN 1991 dan ciri khas internet satu arah era 1990-2004.",
   },
   {
     id: 3,
@@ -35,12 +35,12 @@ const BASE_SLIDES: PemulaSlideBase[] = [
   {
     id: 4,
     slug: "apa-itu-web3",
-    title: "Web3: Miliki Identitas Sendiri (Capture ENS)",
+    title: "Web3: Miliki Identitas Sendiri (Proyek Hey.xyz)",
     chapter: "Evolusi Internet",
     chapterShort: "Babak 3: Web3",
     interactiveBadge: "Pindah App",
     summary:
-      "Capture asli app.ens.domains + simulasi pindah aplikasi membawa 100.000 followers utuh lewat kunci pribadi.",
+      "Capture asli sosial media Web3 Hey.xyz + simulasi pindah aplikasi membawa 100.000 followers utuh.",
   },
   {
     id: 5,

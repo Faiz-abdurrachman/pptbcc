@@ -18,11 +18,13 @@ interface FloatingDockProps {
   totalSlides: number;
   isGridOpen: boolean;
   isFullscreen: boolean;
+  isDesktopFrame?: boolean;
   onPrev: () => void;
   onNext: () => void;
   onJump: (index: number) => void;
   onToggleGrid: () => void;
   onToggleFullscreen: () => void;
+  onEnterDesktopLandscape?: () => void;
 }
 
 export function FloatingDock({
@@ -31,11 +33,13 @@ export function FloatingDock({
   totalSlides,
   isGridOpen,
   isFullscreen,
+  isDesktopFrame = false,
   onPrev,
   onNext,
   onJump,
   onToggleGrid,
   onToggleFullscreen,
+  onEnterDesktopLandscape,
 }: FloatingDockProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [isScrubbing, setIsScrubbing] = useState(false);
@@ -218,22 +222,40 @@ export function FloatingDock({
           <LayoutGrid className="w-[18px] h-[18px]" strokeWidth={1.5} />
         </motion.button>
 
+        {/* Mobile Perlebar (Landscape Desktop Mode) */}
+        {!isDesktopFrame && onEnterDesktopLandscape && (
+          <motion.button
+            type="button"
+            onClick={onEnterDesktopLandscape}
+            whileTap={{ scale: 0.94 }}
+            transition={SNAPPY_SPRING}
+            aria-label="Perlebar ke mode landscape desktop"
+            title="Perlebar (Mode Landscape Desktop)"
+            className="flex lg:hidden h-10 px-3 rounded-full items-center justify-center gap-1.5 bg-[#0284C7] text-white text-[12px] font-semibold shadow-sm cursor-pointer shrink-0"
+          >
+            <Maximize2 className="w-3.5 h-3.5" strokeWidth={2} />
+            <span>Perlebar</span>
+          </motion.button>
+        )}
+
         {/* Fullscreen Toggle (Desktop / supported browsers) */}
-        <motion.button
-          type="button"
-          onClick={onToggleFullscreen}
-          whileTap={{ scale: 0.94 }}
-          transition={SNAPPY_SPRING}
-          aria-label={isFullscreen ? "Keluar layar penuh (F)" : "Layar penuh (F)"}
-          title="Layar Penuh (F)"
-          className="hidden sm:flex h-9 w-9 rounded-full items-center justify-center text-[#0F172A] hover:bg-white/75 transition-colors cursor-pointer shrink-0"
-        >
-          {isFullscreen ? (
-            <Minimize2 className="w-[17px] h-[17px]" strokeWidth={1.5} />
-          ) : (
-            <Maximize2 className="w-[17px] h-[17px]" strokeWidth={1.5} />
-          )}
-        </motion.button>
+        {!isDesktopFrame && (
+          <motion.button
+            type="button"
+            onClick={onToggleFullscreen}
+            whileTap={{ scale: 0.94 }}
+            transition={SNAPPY_SPRING}
+            aria-label={isFullscreen ? "Keluar layar penuh (F)" : "Layar penuh (F)"}
+            title="Layar Penuh (F)"
+            className="hidden lg:flex h-9 w-9 rounded-full items-center justify-center text-[#0F172A] hover:bg-white/75 transition-colors cursor-pointer shrink-0"
+          >
+            {isFullscreen ? (
+              <Minimize2 className="w-[17px] h-[17px]" strokeWidth={1.5} />
+            ) : (
+              <Maximize2 className="w-[17px] h-[17px]" strokeWidth={1.5} />
+            )}
+          </motion.button>
+        )}
       </div>
     </nav>
   );

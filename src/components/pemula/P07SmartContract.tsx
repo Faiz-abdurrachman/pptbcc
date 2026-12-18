@@ -2,21 +2,27 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, RotateCcw } from "lucide-react";
+import { ArrowUpRight, Check, RotateCcw } from "lucide-react";
 import { PemulaHeader, CALM_EASE } from "./PemulaHeader";
 
 const REAL_USES = [
   {
     label: "Uniswap (sejak 2018)",
     desc: "Tukar aset digital otomatis 24 jam tanpa kasir atau kantor cabang.",
+    sourceLabel: "Kode SC di Etherscan",
+    sourceHref: "https://etherscan.io/address/0x7a250d5630b4cf539739df2c5dacb4c659f2488d#code",
   },
   {
-    label: "Asuransi pesawat otomatis (AXA Fizzy / Etherisc)",
+    label: "Asuransi pesawat otomatis (Etherisc)",
     desc: "Radar mencatat pesawat telat -> dana ganti rugi langsung cair tanpa formulir.",
+    sourceLabel: "Kode SC di GitHub",
+    sourceHref: "https://github.com/etherisc",
   },
   {
     label: "Voting & kas organisasi terbuka",
-    desc: "Aturan 1-orang-1-suara dikunci di program, saldo kas bisa dicek semua.",
+    desc: "Aturan suara dan transparansi organisasi dikunci terbuka untuk semua anggota.",
+    sourceLabel: "snapshot.box",
+    sourceHref: "https://snapshot.box/",
   },
 ] as const;
 
@@ -158,12 +164,23 @@ export function P07SmartContract() {
             {REAL_USES.map((item, idx) => (
               <div
                 key={item.label}
-                className="rounded-2xl bg-white/85 border border-white px-4 py-3.5"
+                className="rounded-2xl bg-white/85 border border-white px-4 py-3 space-y-1.5"
               >
-                <p className="text-[14.5px] font-semibold text-[#0F172A]">
-                  0{idx + 1}. {item.label}
-                </p>
-                <p className="text-[13.5px] text-[#475569] mt-0.5 leading-snug">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[14px] font-semibold text-[#0F172A]">
+                    0{idx + 1}. {item.label}
+                  </p>
+                  <a
+                    href={item.sourceHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#0284C7] hover:text-[#0369A1] shrink-0"
+                  >
+                    <span>{item.sourceLabel}</span>
+                    <ArrowUpRight className="w-3 h-3" strokeWidth={2} />
+                  </a>
+                </div>
+                <p className="text-[12.5px] text-[#475569] leading-snug">
                   {item.desc}
                 </p>
               </div>

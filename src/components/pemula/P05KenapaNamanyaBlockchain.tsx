@@ -2,11 +2,13 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { RotateCcw } from "lucide-react";
+import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { PemulaHeader, CALM_EASE } from "./PemulaHeader";
+import { RealSiteFrame } from "./RealSiteFrame";
 
 export function P05KenapaNamanyaBlockchain() {
   const [changed, setChanged] = useState(false);
+  const [view, setView] = useState<"sim" | "real">("sim");
 
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
@@ -16,38 +18,104 @@ export function P05KenapaNamanyaBlockchain() {
         title='Kenapa namanya "Block-Chain"?'
         subtitle="Setiap Blok menyimpan segel kode Blok sebelumnya hingga saling mengunci."
         action={
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setChanged((v) => !v)}
-              className={`rounded-full px-5 py-2.5 text-[14px] font-medium transition-colors cursor-pointer ${
-                changed
-                  ? "bg-[#E11D48] text-white"
-                  : "bg-white/90 border border-[#0F172A]/12 text-[#0F172A] hover:border-[#E11D48]"
-              }`}
-            >
-              {changed ? "Isi Blok 2 sudah diubah" : "Coba ubah isi Blok 2"}
-            </button>
-            {changed && (
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center rounded-full bg-white/90 border border-[#0F172A]/12 p-1 text-[12px] font-medium">
               <button
                 type="button"
-                onClick={() => setChanged(false)}
-                aria-label="Kembalikan semula"
-                className="rounded-full p-2.5 bg-white/85 border border-[#0F172A]/12 text-[#475569] hover:text-[#0F172A] cursor-pointer"
+                onClick={() => setView("sim")}
+                className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
+                  view === "sim"
+                    ? "bg-[#0F172A] text-white"
+                    : "text-[#475569] hover:text-[#0F172A]"
+                }`}
               >
-                <RotateCcw className="w-4 h-4" strokeWidth={1.6} />
+                Simulasi
               </button>
+              <button
+                type="button"
+                onClick={() => setView("real")}
+                className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
+                  view === "real"
+                    ? "bg-[#0284C7] text-white"
+                    : "text-[#475569] hover:text-[#0F172A]"
+                }`}
+              >
+                Blok Asli Ethereum
+              </button>
+            </div>
+            {view === "sim" && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setChanged((v) => !v)}
+                  className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                    changed
+                      ? "bg-[#E11D48] text-white"
+                      : "bg-white/90 border border-[#0F172A]/12 text-[#0F172A] hover:border-[#E11D48]"
+                  }`}
+                >
+                  {changed ? "Blok 2 diubah" : "Coba ubah Blok 2"}
+                </button>
+                {changed && (
+                  <button
+                    type="button"
+                    onClick={() => setChanged(false)}
+                    aria-label="Kembalikan semula"
+                    className="rounded-full p-2 bg-white/85 border border-[#0F172A]/12 text-[#475569] hover:text-[#0F172A] cursor-pointer"
+                  >
+                    <RotateCcw className="w-4 h-4" strokeWidth={1.6} />
+                  </button>
+                )}
+              </>
             )}
           </div>
         }
       />
 
       <motion.div
+        key={view}
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: CALM_EASE }}
-        className="liquid-glass rounded-[28px] p-6 sm:p-8 space-y-5"
+        className="liquid-glass rounded-[28px] p-6 sm:p-7 space-y-5"
       >
+        {view === "real" ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7">
+              <RealSiteFrame
+                urlLabel="eth.blockscout.com/blocks"
+                href="https://eth.blockscout.com/blocks"
+                imageSrc="/screenshots/eth-blocks.png"
+                imageAlt="Capture asli daftar Blok yang baru saja dicetak di jaringan utama Ethereum lengkap dengan nomor blok, jumlah transaksi, dan validator"
+                badge="Blok Asli Ethereum"
+                caption="Setiap ~12 detik, jaringan Ethereum mencetak 1 Blok baru yang menampung ratusan transaksi dan terhubung permanen ke Blok sebelumnya."
+              />
+            </div>
+            <div className="lg:col-span-5 space-y-3">
+              <p className="text-[13px] font-semibold text-[#0284C7]">
+                Apa yang terlihat di tiap Blok asli?
+              </p>
+              <div className="rounded-2xl bg-white/85 border border-white px-4 py-3.5">
+                <p className="text-[14px] font-semibold text-[#0F172A]">
+                  Nomor Blok berurutan + 200+ transaksi
+                </p>
+                <p className="text-[12.5px] text-[#475569] mt-0.5 leading-snug">
+                  Di dalam tiap nomor blok (misal #26655850) tersimpan ratusan transaksi sekaligus beserta segel Hash dan Parent Hash.
+                </p>
+              </div>
+              <a
+                href="https://eth.blockscout.com/blocks"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white px-4 py-2 text-[12.5px] font-semibold transition-colors"
+              >
+                <span>Lihat Blok Live di Blockscout</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        ) : (
+          <>
         {/* Precision Interlocking Block-Chain SVG */}
         <svg
           viewBox="0 0 820 245"
@@ -232,6 +300,8 @@ export function P05KenapaNamanyaBlockchain() {
             ? "Segel Blok 2 berubah jadi #X99, sementara Blok 3 masih mencatat #B47 sehingga rantai langsung putus."
             : "Segel Blok 2 (#B47) langsung dikunci ke dalam Blok 3."}
         </p>
+          </>
+        )}
       </motion.div>
     </div>
   );

@@ -8,7 +8,7 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
-import { Layers } from "lucide-react";
+import { Layers, Maximize2, X } from "lucide-react";
 import { SLIDES, type SlideMeta } from "@/data/slides";
 import { SLIDE_VARIANTS } from "@/lib/motion";
 import { FluidBackdrop } from "./FluidBackdrop";
@@ -31,6 +31,9 @@ interface PresentationDeckProps {
     helpers: { onNext: () => void; onRestart: () => void }
   ) => React.ReactNode;
 }
+
+const VIRTUAL_DESKTOP_W = 1360;
+const VIRTUAL_DESKTOP_H = 820;
 
 function parseSlideHash(hash: string, totalSlides: number): number | null {
   const match = /^#slide-(\d+)$/.exec(hash.trim());
@@ -56,6 +59,19 @@ function getCoarsePointerServerSnapshot(): boolean {
   return false;
 }
 
+function subscribeNoop(): () => void {
+  return () => {};
+}
+
+function getDesktopFrameSnapshot(): boolean {
+  if (typeof window === "undefined") return false;
+  return new URLSearchParams(window.location.search).get("desktopPreview") === "1";
+}
+
+function getDesktopFrameServerSnapshot(): boolean {
+  return false;
+}
+
 export function PresentationDeck({
   slides = SLIDES,
   brandName = "UBIC Study Jam Web3",
@@ -74,6 +90,12 @@ export function PresentationDeck({
   const [isGridOpen, setIsGridOpen] = useState(false);
   const [isNotesOpen, setIsNotesOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isDesktopLandscape, setIsDesktopLandscape] = useState(false);
+  const [desktopIframeSrc, setDesktopIframeSrc] = useState("");
+  const [viewportSize, setViewportSize] = useState<{ w: number; h: number }>({
+    w: 844,
+    h: 390,
+  });
 
   const isTouchDevice = useSyncExternalStore(
     subscribeCoarsePointer,
@@ -81,8 +103,15 @@ export function PresentationDeck({
     getCoarsePointerServerSnapshot
   );
 
+  const isDesktopFrame = useSyncExternalStore(
+    subscribeNoop,
+    getDesktopFrameSnapshot,
+    getDesktopFrameServerSnapshot
+  );
+
   const stageScrollRef = useRef<HTMLDivElement>(null);
   const hasInitializedHashRef = useRef(false);
+  const enteredNativeFsRef = useRef(false);
 
   const currentIndex = slideState.index;
   const currentSlide = slides[currentIndex];
@@ -128,6 +157,55 @@ export function PresentationDeck({
     }
   }, []);
 
+  const enterDesktopLandscape = useCallback(async () => {
+    if (typeof window === "undefined") return;
+    setViewportSize({ w: window.innerWidth, h: window.innerHeight });
+    const basePath = window.location.pathname || "/";
+    setDesktopIframeSrc(`${basePath}?desktopPreview=1#slide-${currentIndex + 1}`);
+    setIsDesktopLandscape(true);
+    enteredNativeFsRef.current = false;
+
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+        enteredNativeFsRef.current = true;
+      }
+    } catch {
+      // iOS Safari or restricted contexts still render full-viewport scaled landscape overlay
+    }
+
+    try {
+      const orientation = screen.orientation as ScreenOrientation & {
+        lock?: (mode: string) => Promise<void>;
+      };
+      if (orientation && typeof orientation.lock === "function") {
+        await orientation.lock("landscape");
+      }
+    } catch {
+      // Graceful fallback: overlay auto-rotates 90deg while phone is held upright
+    }
+  }, [currentIndex]);
+
+  const exitDesktopLandscape = useCallback(async () => {
+    setIsDesktopLandscape(false);
+    enteredNativeFsRef.current = false;
+    try {
+      const orientation = screen.orientation as ScreenOrientation & {
+        unlock?: () => void;
+      };
+      orientation?.unlock?.();
+    } catch {
+      // ignore
+    }
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
   // Sync URL hash after mount and on external hash changes without SSR mismatch
   useEffect(() => {
     const rafId = window.requestAnimationFrame(() => {
@@ -157,16 +235,58 @@ export function PresentationDeck({
       if (window.location.hash !== desiredHash) {
         window.history.replaceState(null, "", desiredHash);
       }
+      if (isDesktopFrame && window.parent !== window) {
+        window.parent.postMessage(
+          { type: "UBIC_SLIDE_SYNC", slide: currentIndex + 1 },
+          window.location.origin
+        );
+      }
     }
     if (stageScrollRef.current) {
       stageScrollRef.current.scrollTo({ top: 0, behavior: "instant" });
     }
-  }, [currentIndex]);
+  }, [currentIndex, isDesktopFrame]);
+
+  // Keep parent synced with slide navigation inside scaled Desktop Landscape overlay + track live viewport size
+  useEffect(() => {
+    if (!isDesktopLandscape) return;
+    const onResize = () => {
+      setViewportSize({ w: window.innerWidth, h: window.innerHeight });
+    };
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin) return;
+      const data = e.data as { type?: string; slide?: number } | null;
+      if (data?.type === "UBIC_SLIDE_SYNC" && typeof data.slide === "number") {
+        goToSlide(data.slide - 1);
+      }
+    };
+    window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onResize);
+    window.addEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
+      window.removeEventListener("message", onMessage);
+    };
+  }, [isDesktopLandscape, goToSlide]);
 
   // Listen to browser fullscreen state changes
   useEffect(() => {
     const onFullscreenChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
+      const active = Boolean(document.fullscreenElement);
+      setIsFullscreen(active);
+      if (!active && enteredNativeFsRef.current) {
+        enteredNativeFsRef.current = false;
+        setIsDesktopLandscape(false);
+        try {
+          const orientation = screen.orientation as ScreenOrientation & {
+            unlock?: () => void;
+          };
+          orientation?.unlock?.();
+        } catch {
+          // ignore
+        }
+      }
     };
     document.addEventListener("fullscreenchange", onFullscreenChange);
     return () =>
@@ -190,7 +310,9 @@ export function PresentationDeck({
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.key === "Escape") {
-        if (isGridOpen) {
+        if (isDesktopLandscape) {
+          void exitDesktopLandscape();
+        } else if (isGridOpen) {
           setIsGridOpen(false);
         } else if (isNotesOpen) {
           setIsNotesOpen(false);
@@ -265,9 +387,11 @@ export function PresentationDeck({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [
+    exitDesktopLandscape,
     goNext,
     goPrev,
     goToSlide,
+    isDesktopLandscape,
     isGridOpen,
     isNotesOpen,
     presenterScripts,
@@ -296,6 +420,15 @@ export function PresentationDeck({
     }
   };
 
+  // Compute exact Desktop Canvas scale (auto-rotates 90deg on iOS/portrait so Perlebar is always landscape desktop)
+  const needsPortraitRotate = viewportSize.h > viewportSize.w;
+  const availableW = needsPortraitRotate ? viewportSize.h : viewportSize.w;
+  const availableH = needsPortraitRotate ? viewportSize.w : viewportSize.h;
+  const desktopScale = Math.min(
+    availableW / VIRTUAL_DESKTOP_W,
+    availableH / VIRTUAL_DESKTOP_H
+  );
+
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden flex flex-col lg:flex-row">
       <FluidBackdrop />
@@ -318,22 +451,36 @@ export function PresentationDeck({
               </span>
             </button>
 
-            {/* Right: Optional deck switcher + quiet desktop shortcut cues */}
+            {/* Right: Mobile Perlebar button + quiet desktop shortcut cues */}
             <div className="flex items-center gap-3 sm:gap-5 shrink-0">
-              <div className="hidden lg:flex items-center gap-4 text-[11.5px] text-[#475569]">
-                <span>
-                  <strong className="text-[#0F172A]">G</strong> Grid
-                </span>
-                <span>
-                  <strong className="text-[#0F172A]">F</strong> Fullscreen
-                </span>
-                <span>
-                  <strong className="text-[#0F172A]">
-                    {totalSlides >= 9 ? "1-9" : `1-${totalSlides}`}
-                  </strong>{" "}
-                  Lompat
-                </span>
-              </div>
+              {!isDesktopFrame && (
+                <button
+                  type="button"
+                  onClick={() => void enterDesktopLandscape()}
+                  aria-label="Perlebar ke tampilan landscape desktop"
+                  className="inline-flex lg:hidden items-center gap-1.5 rounded-full bg-white/90 border border-[#7DD3FC] px-3 py-1.5 text-[12px] font-semibold text-[#0284C7] shadow-sm active:scale-95 transition-transform cursor-pointer"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" strokeWidth={2} />
+                  <span>Perlebar</span>
+                </button>
+              )}
+
+              {!isDesktopFrame && (
+                <div className="hidden lg:flex items-center gap-4 text-[11.5px] text-[#475569]">
+                  <span>
+                    <strong className="text-[#0F172A]">G</strong> Grid
+                  </span>
+                  <span>
+                    <strong className="text-[#0F172A]">F</strong> Fullscreen
+                  </span>
+                  <span>
+                    <strong className="text-[#0F172A]">
+                      {totalSlides >= 9 ? "1-9" : `1-${totalSlides}`}
+                    </strong>{" "}
+                    Lompat
+                  </span>
+                </div>
+              )}
               {headerAction}
             </div>
           </div>
@@ -386,11 +533,13 @@ export function PresentationDeck({
           totalSlides={totalSlides}
           isGridOpen={isGridOpen}
           isFullscreen={isFullscreen}
+          isDesktopFrame={isDesktopFrame}
           onPrev={goPrev}
           onNext={goNext}
           onJump={goToSlide}
           onToggleGrid={() => setIsGridOpen((prev) => !prev)}
           onToggleFullscreen={() => void toggleFullscreen()}
+          onEnterDesktopLandscape={() => void enterDesktopLandscape()}
         />
       </div>
 
@@ -415,6 +564,58 @@ export function PresentationDeck({
         onSelect={goToSlide}
         onClose={() => setIsGridOpen(false)}
       />
+
+      {/* True 1280x760 Scaled Desktop Landscape Mode Overlay for Mobile */}
+      {isDesktopLandscape && desktopIframeSrc && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mode Landscape Desktop"
+          className="fixed inset-0 z-[100] bg-[#E8F3FC] flex items-center justify-center overflow-hidden"
+        >
+          <div
+            style={{
+              width: VIRTUAL_DESKTOP_W,
+              height: VIRTUAL_DESKTOP_H,
+              transform: needsPortraitRotate
+                ? `rotate(90deg) scale(${desktopScale})`
+                : `scale(${desktopScale})`,
+              transformOrigin: "center center",
+            }}
+            className="shrink-0 overflow-hidden shadow-2xl"
+          >
+            <iframe
+              src={desktopIframeSrc}
+              title="Tampilan Slide Mode Desktop"
+              className="w-full h-full border-0 block bg-[#F2F7FC]"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => void exitDesktopLandscape()}
+            aria-label="Keluar dari mode landscape desktop"
+            style={
+              needsPortraitRotate
+                ? {
+                    position: "fixed",
+                    bottom: 14,
+                    right: 14,
+                    transform: "rotate(90deg)",
+                  }
+                : {
+                    position: "fixed",
+                    top: 10,
+                    right: 12,
+                  }
+            }
+            className="z-[110] inline-flex items-center gap-1.5 rounded-full bg-[#0F172A]/85 hover:bg-[#0F172A] backdrop-blur-md text-white px-3.5 py-1.5 text-[12px] font-semibold shadow-lg cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" strokeWidth={2.2} />
+            <span>Keluar</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

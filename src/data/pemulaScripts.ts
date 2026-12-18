@@ -166,14 +166,17 @@ export const PEMULA_SCRIPTS: Record<number, SlideScript> = {
   },
   11: {
     slideId: 11,
-    duration: "2 menit",
-    analogy: "Definisi aslinya: kode aturan Jika-Maka yang terkunci di Blockchain",
+    duration: "2,5 menit",
+    analogy: "Kode aturan Jika-Maka yang terkunci di Blockchain + bukti kode WETH9.sol asli",
     opening:
       "Secara definisi, Smart Contract adalah program komputer berbentuk aturan Jika-Maka yang disimpan permanen di jaringan Blockchain.",
     paragraphs: [
       "Alurnya selalu terdiri dari tiga tahap: syarat masuk yang disepakati di awal, pengecekan otomatis oleh kode program di Blockchain, lalu eksekusi hasil secara pasti begitu syarat terpenuhi.",
-      "Tiga sifat utamanya: berjalan otomatis tanpa menunggu admin, tidak bisa diubah sepihak setelah dipasang, dan aktif 24 jam nonstop.",
+      "Kalau kalian penasaran bentuk asli Smart Contract yang sudah berjalan di Blockchain Ethereum itu kayak gimana, klik tab 'Kode SC Asli di Blockchain' di kanan atas.",
+      "Di situ kita lihat langsung capture kode Solidity asli bernama WETH9.sol yang sudah aktif sejak 2017 dan mengelola miliaran dolar ETH otomatis, lengkap dengan link Etherscan untuk WETH9 dan Uniswap V2 Router yang bisa kalian baca sendiri baris demi baris.",
     ],
+    interactionCue:
+      "Klik tab 'Kode SC Asli di Blockchain' di pojok kanan atas untuk menunjukkan wujud asli kode Solidity WETH9.sol yang terbuka dan terkunci di Ethereum.",
     bridgeToNext:
       "Biar definisi program Jika-Maka tadi langsung nempel, yuk lihat analogi sehari-harinya beserta studi kasus nyata Smart Contract.",
   },

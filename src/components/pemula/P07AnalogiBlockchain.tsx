@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { PemulaHeader, CALM_EASE } from "./PemulaHeader";
+import { RealSiteFrame } from "./RealSiteFrame";
 
 const REAL_EXAMPLES = [
   {
@@ -31,6 +32,8 @@ const REAL_EXAMPLES = [
 ] as const;
 
 export function P07AnalogiBlockchain() {
+  const [view, setView] = useState<"analogy" | "mit">("analogy");
+
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
@@ -39,24 +42,99 @@ export function P07AnalogiBlockchain() {
         title="Bayangkan seperti buku kas kelas"
         subtitle="Daripada buku kas cuma dipegang 1 bendahara, setiap transaksi langsung difotokopi ke seluruh anak kelas."
         action={
-          <Link
-            href="/kas"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white px-5 py-2.5 text-[13.5px] font-semibold transition-colors"
-          >
-            <span>Buka Aplikasi Kas Nyata</span>
-            <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center rounded-full bg-white/90 border border-[#0F172A]/12 p-1 text-[12px] font-medium">
+              <button
+                type="button"
+                onClick={() => setView("analogy")}
+                className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
+                  view === "analogy"
+                    ? "bg-[#0F172A] text-white"
+                    : "text-[#475569] hover:text-[#0F172A]"
+                }`}
+              >
+                Analogi
+              </button>
+              <button
+                type="button"
+                onClick={() => setView("mit")}
+                className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
+                  view === "mit"
+                    ? "bg-[#0284C7] text-white"
+                    : "text-[#475569] hover:text-[#0F172A]"
+                }`}
+              >
+                Foto Bukti MIT
+              </button>
+            </div>
+            <Link
+              href="/kas"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white px-4 py-2 text-[12.5px] font-semibold transition-colors"
+            >
+              <span>Aplikasi Kas Nyata</span>
+              <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} />
+            </Link>
+          </div>
         }
       />
 
       <motion.div
+        key={view}
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: CALM_EASE }}
         className="liquid-glass rounded-[28px] p-6 sm:p-7 space-y-5"
       >
+        {view === "mit" ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7">
+              <RealSiteFrame
+                urlLabel="registrar.mit.edu/transcripts-records/diplomas/digital-diplomas"
+                href="https://registrar.mit.edu/transcripts-records/diplomas/digital-diplomas"
+                imageSrc="/screenshots/case-mit-diplomas.png"
+                imageAlt="Capture asli situs resmi MIT Registrar Office yang menjelaskan penggunaan Blockchain dan Blockcerts untuk ijazah digital lulusan MIT"
+                badge="Situs Resmi MIT Registrar"
+                caption="Bukti resmi langsung di domain registrar.mit.edu: MIT memakai Blockchain (Blockcerts) untuk melindungi dan memverifikasi ijazah digital."
+              />
+            </div>
+            <div className="lg:col-span-5 space-y-3">
+              <p className="text-[13px] font-semibold text-[#0284C7]">
+                Tautan verifikasi resmi MIT
+              </p>
+              <a
+                href="https://credentials.mit.edu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block rounded-2xl bg-white/85 border border-white hover:border-[#7DD3FC] px-4 py-3.5 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[14px] font-semibold text-[#0F172A]">Portal Verifikasi MIT</p>
+                  <ArrowUpRight className="w-4 h-4 text-[#0284C7] shrink-0" />
+                </div>
+                <p className="text-[12.5px] text-[#475569] mt-0.5">
+                  credentials.mit.edu untuk mengecek keaslian ijazah terhadap catatan Blockchain.
+                </p>
+              </a>
+              <a
+                href="https://news.mit.edu/2017/mit-debuts-secure-digital-diploma-using-bitcoin-blockchain-technology-1017"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block rounded-2xl bg-white/85 border border-white hover:border-[#7DD3FC] px-4 py-3.5 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[14px] font-semibold text-[#0F172A]">Berita Resmi MIT News (2017)</p>
+                  <ArrowUpRight className="w-4 h-4 text-[#0284C7] shrink-0" />
+                </div>
+                <p className="text-[12.5px] text-[#475569] mt-0.5">
+                  Rilis resmi peluncuran ijazah digital Blockchain buatan MIT Media Lab.
+                </p>
+              </a>
+            </div>
+          </div>
+        ) : (
+          <>
         {/* Precision SVG: 1 Bendahara Book vs Photocopied to Entire Class */}
         <svg
           viewBox="0 0 820 190"
@@ -158,6 +236,8 @@ export function P07AnalogiBlockchain() {
             </div>
           ))}
         </div>
+          </>
+        )}
       </motion.div>
     </div>
   );
