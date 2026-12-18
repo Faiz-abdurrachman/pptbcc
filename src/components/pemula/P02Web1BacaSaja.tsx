@@ -23,19 +23,19 @@ export function P02Web1BacaSaja() {
         className="liquid-glass rounded-[28px] p-6 sm:p-7 space-y-5"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          {/* Left 7 cols: Real 1991 CERN First Website Capture */}
+          {/* Left 7 cols: Real 1996 Space Jam Classic Web1 Capture */}
           <div className="lg:col-span-7">
             <RealSiteFrame
-              urlLabel="info.cern.ch/hypertext/WWW/TheProject.html"
-              href="http://info.cern.ch/hypertext/WWW/TheProject.html"
-              imageSrc="/screenshots/web1-cern.png"
-              imageAlt="Capture asli website pertama di dunia oleh CERN (1991) yang hanya berisi teks dan link biru"
-              badge="Capture web asli (1991)"
-              caption="Website pertama di dunia karya Tim Berners-Lee di CERN, masih aktif sampai hari ini."
+              urlLabel="www.spacejam.com/1996/"
+              href="https://www.spacejam.com/1996/"
+              imageSrc="/screenshots/web1-spacejam.png"
+              imageAlt="Capture asli website resmi Space Jam tahun 1996 dengan tampilan grafis retro namun murni satu arah tanpa login atau komentar"
+              badge="Capture web asli (1996)"
+              caption="Website resmi Space Jam (1996): tampilannya sudah bergrafis utuh, tapi tetap murni satu arah tanpa login atau komentar."
             />
           </div>
 
-          {/* Right 5 cols: Minimal crisp Web1 traits + second live example */}
+          {/* Right 5 cols: Minimal crisp Web1 traits + historical CERN link */}
           <div className="lg:col-span-5 space-y-3">
             <p className="text-[13px] font-semibold text-[#0284C7]">
               Ciri khas tampilan Web1 asli
@@ -43,7 +43,7 @@ export function P02Web1BacaSaja() {
             {[
               {
                 title: "Cuma bisa baca & klik link",
-                desc: "Isi halaman hanya ditentukan pemilik website seperti papan pengumuman.",
+                desc: "Isi halaman hanya ditentukan pemilik website seperti brosur atau papan pengumuman.",
               },
               {
                 title: "Tanpa login, komen, atau upload",
@@ -66,14 +66,14 @@ export function P02Web1BacaSaja() {
             <div className="rounded-2xl bg-[#F0F9FF] border border-[#BAE6FD] px-4 py-3 flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-[12px] text-[#0369A1] font-medium">
-                  Contoh web bergaya Web1 lainnya
+                  Website pertama di dunia (1991, sebelum CSS ada)
                 </p>
                 <p className="text-[13.5px] font-semibold text-[#0F172A] truncate">
-                  Berkshire Hathaway
+                  CERN World Wide Web
                 </p>
               </div>
               <a
-                href="https://www.berkshirehathaway.com/"
+                href="http://info.cern.ch/hypertext/WWW/TheProject.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-full bg-white border border-[#7DD3FC] px-3 py-1.5 text-[12px] font-semibold text-[#0284C7] hover:bg-[#E0F2FE] shrink-0 transition-colors"

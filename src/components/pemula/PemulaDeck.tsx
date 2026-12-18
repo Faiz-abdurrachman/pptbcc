@@ -38,6 +38,13 @@ export function PemulaDeck() {
       overviewExtra={
         <div className="flex flex-wrap items-center gap-2">
           <Link
+            href="/kas"
+            className="liquid-glass-azure inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold text-[#0284C7] hover:bg-[#E0F2FE] transition-colors"
+          >
+            <span>Lab Aplikasi Kas (Web2 vs Web3)</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#0284C7]" strokeWidth={1.9} />
+          </Link>
+          <Link
             href="/lengkap#slide-1"
             className="liquid-glass-elevated inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium text-[#0F172A] hover:text-[#0284C7] transition-colors"
           >

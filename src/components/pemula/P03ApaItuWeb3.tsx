@@ -50,15 +50,15 @@ export function P03ApaItuWeb3() {
         className="liquid-glass rounded-[28px] p-6 sm:p-7 space-y-5"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          {/* Left 6 cols: Real ENS Web3 Website Capture */}
+          {/* Left 6 cols: Real Hey.xyz Web3 Social Media Project Capture */}
           <div className="lg:col-span-6">
             <RealSiteFrame
-              urlLabel="app.ens.domains"
-              href="https://app.ens.domains"
-              imageSrc="/screenshots/web3-ens.png"
-              imageAlt="Capture asli ENS (Ethereum Name Service) yang menyatakan satu username Web3 menjadi milik pengguna sendiri lintas aplikasi"
-              badge="Capture web asli (Web3)"
-              caption="ENS (contoh nyata Web3): satu nama .eth milikmu sendiri, bukan milik satu platform."
+              urlLabel="hey.xyz"
+              href="https://hey.xyz/"
+              imageSrc="/screenshots/web3-hey.png"
+              imageAlt="Capture asli Hey.xyz, proyek sosial media Web3 di jaringan Lens di mana akun, postingan, dan aset tersimpan di dompet pengguna sendiri"
+              badge="Proyek Web3 asli (Hey.xyz)"
+              caption="Hey.xyz (sosmed Web3 mirip X): profil, postingan, dan followers tersimpan di dompetmu sendiri, bisa dibawa ke aplikasi lain."
             />
           </div>
 

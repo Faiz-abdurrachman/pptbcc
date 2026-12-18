@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { PemulaHeader, CALM_EASE } from "./PemulaHeader";
@@ -95,17 +96,28 @@ export function P12CobaSendiri({ onRestart }: P12CobaSendiriProps) {
 
       {/* Calm Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 px-1">
-        <a
-          href="https://chat.whatsapp.com/DiWia9ImiSpJdgiLsra3x7"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white px-6 py-3 text-[15px] font-medium transition-colors"
-        >
-          <span>Gabung Grup WA UBIC</span>
-          <ArrowUpRight className="w-4 h-4" strokeWidth={1.7} />
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/kas"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white px-5 py-3 text-[14.5px] font-medium transition-colors"
+          >
+            <span>Buka Lab Aplikasi Kas (Web2 vs Web3)</span>
+            <ArrowUpRight className="w-4 h-4" strokeWidth={1.7} />
+          </Link>
+          <a
+            href="https://chat.whatsapp.com/DiWia9ImiSpJdgiLsra3x7"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white px-5 py-3 text-[14.5px] font-medium transition-colors"
+          >
+            <span>Gabung Grup WA UBIC</span>
+            <ArrowUpRight className="w-4 h-4" strokeWidth={1.7} />
+          </a>
+        </div>
 
-        <p className="text-[14px] text-[#64748B]">
+        <p className="text-[13.5px] text-[#64748B]">
           Ada pertanyaan? Langsung tanya di grup atau sesi diskusi bareng mentor.
         </p>
       </div>

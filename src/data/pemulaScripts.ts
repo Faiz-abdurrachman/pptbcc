@@ -26,16 +26,15 @@ export const PEMULA_SCRIPTS: Record<number, SlideScript> = {
   2: {
     slideId: 2,
     duration: "2 menit",
-    analogy: "Seperti koran pagi atau papan pengumuman di kampus",
+    analogy: "Seperti koran pagi atau brosur di papan pengumuman kampus",
     opening:
-      "Yang kalian lihat di sebelah kiri layar ini bukan gambar ilustrasi bikinan ya, tapi capture asli dari website pertama di dunia yang dibuat di CERN tahun 1991 dan sampai sekarang masih bisa dibuka.",
+      "Yang kalian lihat di sebelah kiri layar ini adalah capture asli website resmi Space Jam tahun 1996 yang sampai sekarang masih hidup utuh dengan grafis retro-nya.",
     paragraphs: [
-      "Perhatikan tampilannya: cuma teks hitam, latar putih, dan link biru bergaris bawah. Persis kayak koran atau papan pengumuman di lorong kampus.",
-      "Sifatnya benar-benar satu arah. Di era Web1 tidak ada tombol login, tidak ada kolom komentar, dan kita tidak bisa upload foto atau video. Pengunjung cuma bisa membaca dan klik link.",
-      "Kalau nanti kalian klik tombol 'Buka asli' atau klik contoh Berkshire Hathaway di kanan, kalian bisa langsung rasain gimana rasanya browsing di era Web1.",
+      "Sifatnya benar-benar satu arah seperti brosur atau papan pengumuman di lorong kampus. Meskipun sudah punya gambar dan tombol planet warna-warni, coba perhatikan: tidak ada tombol login, tidak ada kolom komentar, dan kita tidak bisa upload apa pun.",
+      "Sebagai trivia seru, di sebelah kanan juga ada link website pertama di dunia dari CERN tahun 1991. Kalau nanti kalian buka dan kaget kok cuma teks polos tanpa warna, itu bukan rusak ya, tapi karena di tahun 1991 bahasa CSS memang belum diciptakan (CSS baru lahir Desember 1996).",
     ],
     interactionCue:
-      "Opsional: klik 'Buka asli' pada frame info.cern.ch untuk menunjukkan langsung website pertama di dunia ke audiens.",
+      "Opsional: klik 'Buka asli' pada frame spacejam.com/1996 untuk menunjukkan langsung website Web1 sungguhan ke audiens.",
     bridgeToNext:
       "Karena cuma bisa baca itu terasa pasif, internet masuk ke babak kedua di mana kita semua bisa ikut bikin konten, yaitu Web2.",
   },
@@ -46,7 +45,7 @@ export const PEMULA_SCRIPTS: Record<number, SlideScript> = {
     opening:
       "Nah, ini wujud asli Web2 yang tiap hari kita pakai. Contoh di kiri adalah capture asli YouTube channel 3Blue1Brown yang punya 8,84 juta subscribers.",
     paragraphs: [
-      "Bandingin sama CERN tadi: di Web2 sekarang ada tombol Sign In, ada Subscribe, bisa upload video, bisa komen, dan bangun jutaan audiens. Kita tidak cuma baca, tapi juga bisa menulis dan berkarya.",
+      "Bandingin sama Web1 tadi: di Web2 sekarang ada tombol Sign In, ada Subscribe, bisa upload video, bisa komen, dan bangun jutaan audiens. Kita tidak cuma baca, tapi juga bisa menulis dan berkarya.",
       "Cuma ada satu kenyataan di balik kenyamanannya: semua data akun dan subscribers itu dititipkan di server milik satu perusahaan. Persis kayak ngekos, kita yang capek ngisi kamar tapi kuncinya tetap dipegang pemilik kos.",
       "Kasus nyatanya pernah kejadian waktu aplikasi Vine ditutup tahun 2017: jutaan kreator kehilangan akun dan komunitasnya dalam sekejap karena tidak bisa dibawa pindah.",
     ],
@@ -60,9 +59,9 @@ export const PEMULA_SCRIPTS: Record<number, SlideScript> = {
     duration: "2,5 menit",
     analogy: "Pindah rumah bawa koper dan kunci sendiri",
     opening:
-      "Sekarang masuk ke babak ketiga: Web3. Di sebelah kiri ada capture asli website Web3 sungguhan bernama ENS atau Ethereum Name Service.",
+      "Sekarang masuk ke babak ketiga: Web3. Di sebelah kiri ada capture asli proyek sosial media Web3 sungguhan bernama Hey.xyz yang tampilannya persis seperti Twitter atau X.",
     paragraphs: [
-      "Coba baca langsung tulisan di halaman web aslinya itu: 'A name you own that goes wherever you do. One username everywhere.' Artinya satu identitas milikmu sendiri yang ikut ke mana pun kamu pindah aplikasi, bukan milik satu perusahaan.",
+      "Lihat menu di sebelah kirinya: ada Home, Search, Communities, Create Post, tapi juga ada menu Wallet, dan di postingannya tertulis 'Your tokens stay in your own wallet.' Artinya profil, postingan, dan followers kamu tersimpan di dompetmu sendiri lewat protokol Lens, bukan dikunci satu perusahaan.",
       "Di sebelah kanan kita lihat simulasi bedanya: di Web2 kalau kamu punya 100 ribu followers di TikTok lalu pindah ke aplikasi baru, kamu mulai dari 0 lagi.",
       "Di Web3, identitas dan daftar followers menempel pada kunci pribadimu sendiri kayak koper yang kamu bawa saat pindah rumah.",
     ],
@@ -115,21 +114,23 @@ export const PEMULA_SCRIPTS: Record<number, SlideScript> = {
     interactionCue:
       "Klik tombol 'Coba curangi Komputer 2'. Tunjuk Komputer 2 yang mengubah angkanya sendiri jadi Rp 50 juta lalu langsung kalah suara 2 lawan 1 dan ditolak.",
     bridgeToNext:
-      "Biar makin gampang dibayangin plus lihat contoh penerapannya di dunia nyata, kita lanjut ke slide analogi dan studi kasus Blockchain.",
+      "Biar makin gampang dibayangin plus langsung praktik di aplikasi kas sungguhan, kita lanjut ke slide analogi dan studi kasus Blockchain.",
   },
   8: {
     slideId: 8,
-    duration: "2,5 menit",
-    analogy: "Buku kas difotokopi sekelas + bukti nyata di PBB, MIT & Bitcoin",
+    duration: "4 menit",
+    analogy: "Buku kas difotokopi sekelas + demo aplikasi kas nyata Web2 vs Web3",
     opening:
       "Kalau dianalogikan di kehidupan sehari-hari, Blockchain itu persis seperti buku kas kelas yang difotokopi ke seluruh anak sekelas.",
     paragraphs: [
-      "Cara lama di kiri: buku kas cuma dipegang satu bendahara, jadi kalau angkanya dicoret diam-diam, teman lain tidak tahu. Cara Blockchain di kanan: setiap transaksi langsung difotokopi ke Buku Ani, Budi, Sari, dan Dito. Kalau satu orang mencoba bohong, seisi kelas tinggal buka bukunya masing-masing.",
-      "Dan ini sudah dipakai sungguhan di dunia nyata. Lihat tiga studi kasus di bawah: pertama, PBB lewat program Building Blocks memakai Blockchain untuk menyalurkan bantuan pangan ke lebih dari 1 juta pengungsi tiap bulan tanpa perantara bank.",
-      "Kedua, kampus MIT sejak 2017 menerbitkan ijazah digital Blockcerts di Blockchain supaya perusahaan bisa mengecek keaslian ijazah seketika. Ketiga, jaringan Bitcoin sendiri sudah menyala nonstop lebih dari 15 tahun sejak Januari 2009 tanpa satu pun kantor pusat atau CEO.",
+      "Cara lama di kiri: buku kas cuma dipegang satu bendahara, jadi kalau angkanya dicoret diam-diam, teman lain tidak tahu. Cara Blockchain di kanan: setiap transaksi langsung difotokopi ke Buku Ani, Budi, Sari, dan Dito.",
+      "Di bawah ada tiga bukti nyata lengkap dengan link resminya: PBB (UN WFP Building Blocks) menyalurkan bantuan ke 1 juta lebih pengungsi tiap bulan, kampus MIT lewat situs resmi registrar.mit.edu sejak 2017 menerbitkan ijazah digital Blockcerts yang bukti hash-nya ditanam ke Blockchain, dan jaringan Bitcoin yang menyala nonstop sejak Januari 2009.",
+      "Biar kalian tidak cuma membayangkan, klik tombol biru 'Buka Aplikasi Kas Nyata' di kanan atas. Di situ kita punya aplikasi pencatatan keuangan Web2 dan Web3 sungguhan berdampingan untuk diuji langsung.",
     ],
+    interactionCue:
+      "Klik 'Buka Aplikasi Kas Nyata' di kanan atas: demo ubah angka diam-diam + matikan server di Web2, lalu bandingkan dengan segel SHA-256, Curangi Node 1, dan Matikan Node 1 di Web3.",
     bridgeToNext:
-      "Sekarang kalian sudah tahu apa itu Blockchain beserta contoh nyatanya. Pertanyaan berikutnya: kenapa sih namanya harus Block-Chain?",
+      "Sekarang kalian sudah merasakan sendiri bedanya di aplikasi nyata. Pertanyaan berikutnya: kenapa sih namanya harus Block-Chain?",
   },
   9: {
     slideId: 9,
@@ -298,12 +299,12 @@ export const PEMULA_SCRIPTS: Record<number, SlideScript> = {
   20: {
     slideId: 20,
     duration: "2 menit",
-    analogy: "Praktik pakai uang mainan, 0 rupiah keluar",
+    analogy: "Praktik pakai uang mainan + uji langsung di Lab Aplikasi Kas",
     opening:
       "Supaya semua materi hari ini benar-benar nempel, yuk coba langsung dalam lima menit tanpa keluar uang sepeser pun.",
     paragraphs: [
       "Langkah pertama, pasang MetaMask atau Rabby di browser, buat dompet latihan baru, dan biasakan catat 12 kata rahasianya di kertas.",
-      "Langkah kedua, aktifkan jaringan Testnet Sepolia yang gratis, minta saldo ETH mainan di grup WA UBIC, lalu kirim 0,001 ETH ke alamat temanmu.",
+      "Langkah kedua, aktifkan jaringan Testnet Sepolia yang gratis, minta saldo ETH mainan di grup WA UBIC, lalu coba hubungkan MetaMask langsung ke Lab Aplikasi Kas Web2 vs Web3 di tombol bawah untuk mencatat transaksi permanen ke Sepolia.",
       "Langkah ketiga, buka link bukti transaksinya di Sepolia Etherscan untuk melihat langsung catatan transaksi pertamamu di Blockchain.",
       "Kalau ada pertanyaan atau mau lanjut ngulik sisi teknis lebih dalam bareng komunitas, langsung gabung grup WA UBIC. Terima kasih semuanya.",
     ],
