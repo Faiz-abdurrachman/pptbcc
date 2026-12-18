@@ -37,7 +37,7 @@ export function P12CobaSendiri({ onRestart }: P12CobaSendiriProps) {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="14 / Saatnya mencoba langsung"
+        step="18 / Saatnya mencoba langsung"
         analogy="Praktik gratis pakai uang mainan"
         title="Coba sendiri dalam 5 menit"
         subtitle="Tidak perlu keluar uang sepeser pun. Ikuti tiga langkah ini supaya semua yang barusan dibaca langsung terasa nyata."

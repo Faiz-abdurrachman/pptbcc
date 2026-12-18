@@ -12,11 +12,15 @@ import { P02InternetSekarang } from "./P02InternetSekarang";
 import { P03ApaItuWeb3 } from "./P03ApaItuWeb3";
 import { P05MasalahPusat } from "./P05MasalahPusat";
 import { P04ApaItuBlockchain } from "./P04ApaItuBlockchain";
+import { P07AnalogiBlockchain } from "./P07AnalogiBlockchain";
 import { P05KenapaNamanyaBlockchain } from "./P05KenapaNamanyaBlockchain";
 import { P06BlockchainDanCrypto } from "./P06BlockchainDanCrypto";
+import { P10DefinisiSmartContract } from "./P10DefinisiSmartContract";
 import { P07SmartContract } from "./P07SmartContract";
 import { P08AplikasiWeb3 } from "./P08AplikasiWeb3";
+import { P13AnalogiDapp } from "./P13AnalogiDapp";
 import { P09Web3Wallet } from "./P09Web3Wallet";
+import { P15AnalogiWallet } from "./P15AnalogiWallet";
 import { P10DuaHalDiDompetmu } from "./P10DuaHalDiDompetmu";
 import { P13AlurTransaksi } from "./P13AlurTransaksi";
 import { P11TigaIstilahPenting } from "./P11TigaIstilahPenting";
@@ -27,7 +31,7 @@ export function PemulaDeck() {
     <PresentationDeck
       slides={PEMULA_SLIDES}
       brandName="UBIC Study Jam Web3"
-      overviewTitle="Kenalan dengan Web3 & Blockchain (15 Slide)"
+      overviewTitle="Kenalan dengan Web3 & Blockchain (19 Slide)"
       durationLabel="Panduan Pemula"
       presenterScripts={PEMULA_SCRIPTS}
       overviewExtra={
@@ -63,22 +67,30 @@ export function PemulaDeck() {
           case 5:
             return <P04ApaItuBlockchain />;
           case 6:
-            return <P05KenapaNamanyaBlockchain />;
+            return <P07AnalogiBlockchain />;
           case 7:
-            return <P06BlockchainDanCrypto />;
+            return <P05KenapaNamanyaBlockchain />;
           case 8:
-            return <P07SmartContract />;
+            return <P06BlockchainDanCrypto />;
           case 9:
-            return <P08AplikasiWeb3 />;
+            return <P10DefinisiSmartContract />;
           case 10:
-            return <P09Web3Wallet />;
+            return <P07SmartContract />;
           case 11:
-            return <P10DuaHalDiDompetmu />;
+            return <P08AplikasiWeb3 />;
           case 12:
-            return <P13AlurTransaksi />;
+            return <P13AnalogiDapp />;
           case 13:
-            return <P11TigaIstilahPenting />;
+            return <P09Web3Wallet />;
           case 14:
+            return <P15AnalogiWallet />;
+          case 15:
+            return <P10DuaHalDiDompetmu />;
+          case 16:
+            return <P13AlurTransaksi />;
+          case 17:
+            return <P11TigaIstilahPenting />;
+          case 18:
             return <P12CobaSendiri onRestart={onRestart} />;
           default:
             return <P01Cover onStart={onNext} />;

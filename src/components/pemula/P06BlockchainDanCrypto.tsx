@@ -32,7 +32,7 @@ export function P06BlockchainDanCrypto() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="07 / Biar tidak tertukar lagi"
+        step="08 / Biar tidak tertukar lagi"
         analogy="Jalan tol dan kartu e-Toll"
         title="Bedanya Blockchain dan Crypto"
         subtitle="Blockchain adalah jalannya, Crypto adalah saldo e-Toll untuk bayar lewat."

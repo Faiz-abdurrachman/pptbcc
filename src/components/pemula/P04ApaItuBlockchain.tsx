@@ -11,10 +11,9 @@ export function P04ApaItuBlockchain() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="05 / Solusi buku catatan bersama"
-        analogy="Buku kas difotokopi sekelas"
+        step="05 / Definisi Blockchain"
         title="Apa itu Blockchain?"
-        subtitle="Buku catatan bersama yang salinannya dipegang banyak komputer sekaligus."
+        subtitle="Sistem pencatatan data bersama yang salinannya disimpan dan dicocokkan otomatis oleh ribuan komputer."
         action={
           <div className="flex items-center gap-2">
             <button

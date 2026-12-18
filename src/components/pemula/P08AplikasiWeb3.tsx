@@ -8,10 +8,9 @@ export function P08AplikasiWeb3() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="09 / Wujud aslinya di layar"
-        analogy="Dapur tertutup vs open kitchen"
+        step="11 / Definisi Aplikasi Web3 (dApp)"
         title="Apa itu Aplikasi Web3 (dApp)?"
-        subtitle="Tampilan luarnya tetap website biasa, hanya mesin belakangnya yang terbuka."
+        subtitle="Aplikasi yang tampilannya tetap website biasa, tapi mesin belakangnya berjalan di Blockchain dan Smart Contract."
       />
 
       <motion.div
@@ -20,12 +19,12 @@ export function P08AplikasiWeb3() {
         transition={{ duration: 0.35, ease: CALM_EASE }}
         className="liquid-glass rounded-[28px] p-6 sm:p-8"
       >
-        {/* Precision Side-by-Side Architecture SVG: Web2 Closed Kitchen vs Web3 Open Kitchen */}
+        {/* Precision Side-by-Side Architecture SVG: Web2 vs dApp */}
         <svg
           viewBox="0 0 820 265"
           className="w-full h-auto max-h-[285px]"
           role="img"
-          aria-label="Perbandingan Website Web2 memakai Login Google ke server tertutup versus Aplikasi Web3 memakai Hubungkan Dompet ke Blockchain terbuka"
+          aria-label="Perbandingan Website Web2 memakai Login Google ke server 1 perusahaan versus Aplikasi Web3 memakai Hubungkan Dompet ke Blockchain"
         >
           {/* LEFT: Web2 Website */}
           <g>
@@ -60,10 +59,10 @@ export function P08AplikasiWeb3() {
             <rect x="55" y="207" width="14" height="11" rx="2.5" fill="#64748B" />
             <path d="M58 207 V203 C58 200 66 200 66 203 V207" fill="none" stroke="#64748B" strokeWidth="1.8" />
             <text x="94" y="206" fill="#334155" fontSize="14.5" fontWeight="700" fontFamily="var(--font-plus-jakarta), sans-serif">
-              Server 1 Perusahaan (Tertutup)
+              Server 1 Perusahaan
             </text>
             <text x="94" y="226" fill="#64748B" fontSize="12" fontFamily="var(--font-plus-jakarta), sans-serif">
-              Seperti dapur tertutup di belakang restoran
+              Data &amp; aturan dikelola tertutup di kantor pusat
             </text>
           </g>
 
@@ -106,7 +105,7 @@ export function P08AplikasiWeb3() {
               Blockchain &amp; Smart Contract
             </text>
             <text x="510" y="226" fill="#CBD5E1" fontSize="11.5" fontFamily="var(--font-plus-jakarta), sans-serif">
-              Open kitchen: transparan &amp; jalan 24 jam
+              Data &amp; aturan terbuka, jalan otomatis 24 jam
             </text>
           </g>
         </svg>

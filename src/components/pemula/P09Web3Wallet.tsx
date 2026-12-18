@@ -8,10 +8,9 @@ export function P09Web3Wallet() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="10 / Alat masuk ke Web3"
-        analogy="Gantungan kunci loker bank"
+        step="13 / Definisi Web3 Wallet"
         title="Apa itu Web3 Wallet?"
-        subtitle="Bukan dompet tempat uang disimpan di HP, tapi gantungan kunci pembuka lokermu di Blockchain."
+        subtitle="Aplikasi pengelola kunci digital (seperti MetaMask atau Rabby) untuk membuka akses dApp dan menyetujui transaksi di Blockchain."
       />
 
       <motion.div
