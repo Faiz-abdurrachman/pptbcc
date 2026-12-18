@@ -11,7 +11,7 @@ export function P05KenapaNamanyaBlockchain() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="07 / Kenapa data lama sulit diubah?"
+        step="08 / Kenapa data lama sulit diubah?"
         analogy="Segel kuitansi berantai"
         title='Kenapa namanya "Block-Chain"?'
         subtitle="Setiap Blok menyimpan segel kode Blok sebelumnya hingga saling mengunci."

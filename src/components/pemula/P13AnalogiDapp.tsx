@@ -8,7 +8,7 @@ export function P13AnalogiDapp() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="12 / Analogi Aplikasi Web3 di dunia nyata"
+        step="13 / Analogi Aplikasi Web3 di dunia nyata"
         analogy="Dapur tertutup vs open kitchen"
         title="Bayangkan dua jenis restoran"
         subtitle="Meja makan di depan sama-sama nyaman. Yang membedakan adalah apakah dapurnya tertutup atau bisa dilihat langsung."

@@ -11,7 +11,7 @@ export function P15AnalogiWallet() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="14 / Analogi Web3 Wallet di dunia nyata"
+        step="15 / Analogi Web3 Wallet di dunia nyata"
         analogy="Dompet kulit vs loker bank"
         title="Dompet kulit vs loker bank"
         subtitle="Di dunia nyata, coba bandingkan apa yang terjadi saat barang di kantongmu hilang atau HP kamu rusak."

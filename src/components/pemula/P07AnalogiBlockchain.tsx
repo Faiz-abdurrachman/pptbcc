@@ -6,16 +6,19 @@ import { PemulaHeader, CALM_EASE } from "./PemulaHeader";
 
 const REAL_EXAMPLES = [
   {
-    title: "Donasi sosial terbuka",
-    desc: "Setiap rupiah yang masuk dan keluar bisa dicek semua donatur.",
+    tag: "PBB (UN WFP, 2016-kini)",
+    title: "Building Blocks",
+    desc: "Salurkan bantuan pangan ke 1+ juta pengungsi/bulan lewat Blockchain tanpa perantara bank.",
   },
   {
-    title: "Keaslian ijazah",
-    desc: "Kampus dan perusahaan bisa memverifikasi ijazah tanpa takut palsu.",
+    tag: "Kampus MIT (2017)",
+    title: "Ijazah Digital Blockcerts",
+    desc: "Lulusan MIT memegang bukti ijazah di Blockchain yang bisa diverifikasi perusahaan seketika.",
   },
   {
-    title: "Voting organisasi",
-    desc: "Total suara tercatat bersama dan tidak bisa diubah panitia mana pun.",
+    tag: "Sejak Januari 2009",
+    title: "Jaringan Bitcoin",
+    desc: "Nyala nonstop lebih dari 15 tahun tanpa satu pun kantor pusat atau CEO, dijaga ribuan komputer.",
   },
 ] as const;
 
@@ -23,7 +26,7 @@ export function P07AnalogiBlockchain() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="06 / Analogi Blockchain di dunia nyata"
+        step="07 / Analogi & studi kasus Blockchain"
         analogy="Buku kas difotokopi sekelas"
         title="Bayangkan seperti buku kas kelas"
         subtitle="Daripada buku kas cuma dipegang 1 bendahara, setiap transaksi langsung difotokopi ke seluruh anak kelas."
@@ -112,11 +115,11 @@ export function P07AnalogiBlockchain() {
           </g>
         </svg>
 
-        {/* 3 Real-World Adoption Examples */}
+        {/* 3 Real-World Adoption Case Studies */}
         <div className="pt-4 border-t border-[#0F172A]/10 grid grid-cols-1 md:grid-cols-3 gap-4">
-          {REAL_EXAMPLES.map((ex, idx) => (
+          {REAL_EXAMPLES.map((ex) => (
             <div key={ex.title} className="rounded-2xl bg-white/80 border border-white px-4 py-3.5">
-              <p className="text-[12px] font-semibold text-[#0284C7]">Contoh nyata 0{idx + 1}</p>
+              <p className="text-[11.5px] font-semibold text-[#0284C7]">{ex.tag}</p>
               <p className="text-[14.5px] font-semibold text-[#0F172A] mt-0.5">{ex.title}</p>
               <p className="text-[13px] text-[#475569] mt-1 leading-snug">{ex.desc}</p>
             </div>

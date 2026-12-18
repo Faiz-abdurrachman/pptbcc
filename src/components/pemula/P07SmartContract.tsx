@@ -6,9 +6,18 @@ import { Check, RotateCcw } from "lucide-react";
 import { PemulaHeader, CALM_EASE } from "./PemulaHeader";
 
 const REAL_USES = [
-  { label: "Belanja online", desc: "Uang cair ke penjual begitu paket diterima." },
-  { label: "Voting kampus", desc: "Setiap mahasiswa otomatis cuma pilih satu kali." },
-  { label: "Patungan kas", desc: "Total saldo terbuka dan bisa dicek seluruh kelas." },
+  {
+    label: "Uniswap (sejak 2018)",
+    desc: "Tukar aset digital otomatis 24 jam tanpa kasir atau kantor cabang.",
+  },
+  {
+    label: "Asuransi pesawat otomatis (AXA Fizzy / Etherisc)",
+    desc: "Radar mencatat pesawat telat -> dana ganti rugi langsung cair tanpa formulir.",
+  },
+  {
+    label: "Voting & kas organisasi terbuka",
+    desc: "Aturan 1-orang-1-suara dikunci di program, saldo kas bisa dicek semua.",
+  },
 ] as const;
 
 export function P07SmartContract() {
@@ -17,7 +26,7 @@ export function P07SmartContract() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="10 / Analogi Smart Contract di dunia nyata"
+        step="11 / Analogi & studi kasus Smart Contract"
         analogy="Mesin minuman otomatis"
         title="Bayangkan mesin minuman otomatis"
         subtitle="Masukkan uang pas Rp 10.000, minuman langsung keluar otomatis tanpa kasir dan tanpa bisa diakali."

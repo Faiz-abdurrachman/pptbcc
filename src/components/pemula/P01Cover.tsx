@@ -66,8 +66,8 @@ export function P01Cover({ onStart }: P01CoverProps) {
         transition={{ duration: 0.4, delay: 0.22, ease: CALM_EASE }}
         className="mt-14 pt-6 border-t border-[#0F172A]/10 w-full flex flex-wrap items-center justify-between gap-4 text-[13.5px] text-[#64748B]"
       >
-        <span>19 slide ringan</span>
-        <span>Definisi + analogi dunia nyata</span>
+        <span>20 slide ringan</span>
+        <span>Capture web asli &amp; studi kasus nyata</span>
         <span>Tekan panah kanan atau geser layar</span>
       </motion.div>
     </div>

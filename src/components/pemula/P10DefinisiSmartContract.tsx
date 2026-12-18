@@ -23,7 +23,7 @@ export function P10DefinisiSmartContract() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="09 / Definisi Smart Contract"
+        step="10 / Definisi Smart Contract"
         title="Apa itu Smart Contract?"
         subtitle="Program aturan berbentuk Jika-Maka yang disimpan permanen di Blockchain dan berjalan otomatis tanpa perantara."
       />

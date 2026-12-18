@@ -42,7 +42,7 @@ export function P13AlurTransaksi() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="16 / Cara kerja dari awal sampai akhir"
+        step="17 / Cara kerja dari awal sampai akhir"
         analogy="Kirim paket ber-resi"
         title='Apa yang terjadi saat klik "Kirim"?'
         subtitle="Semua bagian yang barusan kita pelajari bekerja berurutan dalam empat langkah ini."

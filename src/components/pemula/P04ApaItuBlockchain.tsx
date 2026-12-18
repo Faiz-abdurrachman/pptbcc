@@ -11,7 +11,7 @@ export function P04ApaItuBlockchain() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="05 / Definisi Blockchain"
+        step="06 / Definisi Blockchain"
         title="Apa itu Blockchain?"
         subtitle="Sistem pencatatan data bersama yang salinannya disimpan dan dicocokkan otomatis oleh ribuan komputer."
         action={

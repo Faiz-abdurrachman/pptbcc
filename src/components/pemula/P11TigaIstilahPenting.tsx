@@ -8,7 +8,7 @@ export function P11TigaIstilahPenting() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="17 / Kamus super singkat"
+        step="18 / Kamus super singkat"
         analogy="Ongkir, uang Monopoli, cek resi"
         title="Tiga istilah yang sering muncul"
         subtitle="Cukup ingat padanan sehari-harinya supaya tidak bingung saat mencoba."

@@ -8,7 +8,7 @@ export function P09Web3Wallet() {
   return (
     <div className="w-full max-w-[960px] mx-auto flex flex-col justify-center">
       <PemulaHeader
-        step="13 / Definisi Web3 Wallet"
+        step="14 / Definisi Web3 Wallet"
         title="Apa itu Web3 Wallet?"
         subtitle="Aplikasi pengelola kunci digital (seperti MetaMask atau Rabby) untuk membuka akses dApp dan menyetujui transaksi di Blockchain."
       />
